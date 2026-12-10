@@ -6,68 +6,71 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {1.1}决策时点与状态}{1}{subsection.1.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {1.2}需求异质性与数据}{2}{subsection.1.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {1.3}局部化方法与应用需求}{2}{subsection.1.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.4}研究问题}{2}{subsection.1.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.4}研究问题}{3}{subsection.1.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {2}指标与局部化方法的选择依据}{3}{section.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}预测指标}{3}{subsection.2.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}决策指标}{3}{subsection.2.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}误差如何传导到利润}{3}{subsection.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}为什么用局部化方法}{3}{subsection.2.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3}算法：三个要素}{4}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}统一任务与特征}{4}{subsection.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}分割估计}{4}{subsection.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}核估计}{5}{subsection.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}K 近邻}{5}{subsection.3.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}全局基线与复杂度}{5}{subsection.3.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}实验结果与讨论}{5}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}实验设置}{5}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}主结果与稳定性}{5}{subsection.4.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces 四种方法的验证集与测试集 MAE（按验证集排序）}}{6}{table.caption.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}选型主要考虑的指标}{4}{subsection.2.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces 选择局部化方法考虑的指标与权重}}{4}{table.caption.1}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{tab:main}{{1}{6}{四种方法的验证集与测试集 MAE（按验证集排序）}{table.caption.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces （a）四种方法的测试集 MAE；（b）训练天数从 30 增至 120 时各方法的 MAE。}}{6}{figure.caption.2}\protected@file@percent }
-\newlabel{fig:pred}{{1}{6}{（a）四种方法的测试集 MAE；（b）训练天数从 30 增至 120 时各方法的 MAE。}{figure.caption.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}分 SKU 误差与 KNN 消融}{6}{subsection.4.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces 分 SKU 的测试 MAE：GBM 与验证集选出的 KNN}}{6}{table.caption.3}\protected@file@percent }
-\newlabel{tab:sku}{{2}{6}{分 SKU 的测试 MAE：GBM 与验证集选出的 KNN}{table.caption.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces 分 SKU 的 MAE：GBM 与 KNN。KNN 仅在法棍上略低，三明治与欧包持平。}}{7}{figure.caption.4}\protected@file@percent }
-\newlabel{fig:sku}{{2}{7}{分 SKU 的 MAE：GBM 与 KNN。KNN 仅在法棍上略低，三明治与欧包持平。}{figure.caption.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces KNN 三组消融的测试 MAE（$k$ 由验证集选）}}{7}{table.caption.5}\protected@file@percent }
-\newlabel{tab:knn}{{3}{7}{KNN 三组消融的测试 MAE（$k$ 由验证集选）}{table.caption.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}参数敏感性}{7}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}样本规模}{7}{subsection.4.5}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces 不同训练规模下的测试 MAE}}{8}{table.caption.6}\protected@file@percent }
-\newlabel{tab:samp}{{4}{8}{不同训练规模下的测试 MAE}{table.caption.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}标签口径}{8}{subsection.4.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}定价回放}{8}{subsection.4.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{回放设定。}{8}{paragraph*.7}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces 定价回放结果（30 天，3{,}360 个时段）}}{8}{table.caption.8}\protected@file@percent }
-\newlabel{tab:pricing}{{5}{8}{定价回放结果（30 天，3{,}360 个时段）}{table.caption.8}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces 六种策略的 30 天累计利润（同库存、同随机数、同约束）。}}{9}{figure.caption.9}\protected@file@percent }
-\newlabel{fig:pricing}{{3}{9}{六种策略的 30 天累计利润（同库存、同随机数、同约束）。}{figure.caption.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.8}单时段的预测差异}{9}{subsection.4.8}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces 同一记录在七个折扣档上的预测需求（件）与期望毛利（元）}}{9}{table.caption.10}\protected@file@percent }
-\newlabel{tab:example}{{6}{9}{同一记录在七个折扣档上的预测需求（件）与期望毛利（元）}{table.caption.10}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.9}方法探索与取舍}{10}{subsection.4.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.10}由结果到定价规则}{10}{subsection.4.10}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces 分时段、分剩余库存率的建议折扣档（阈值待真实门店校准）}}{10}{table.caption.11}\protected@file@percent }
-\newlabel{tab:rules}{{7}{10}{分时段、分剩余库存率的建议折扣档（阈值待真实门店校准）}{table.caption.11}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}结论与局限}{11}{section.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}结论}{11}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}局限}{11}{subsection.5.2}\protected@file@percent }
+\newlabel{tab:criteria}{{1}{4}{选择局部化方法考虑的指标与权重}{table.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}为什么用局部化方法}{4}{subsection.2.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}算法：三个要素}{5}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}统一任务与特征}{5}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}分割估计}{5}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}核估计}{5}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}K 近邻}{6}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}全局基线与复杂度}{6}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}实验结果与讨论}{6}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}实验设置}{6}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}主结果与稳定性}{6}{subsection.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces 四种方法的验证集与测试集 MAE（按验证集排序）}}{6}{table.caption.2}\protected@file@percent }
+\newlabel{tab:main}{{2}{6}{四种方法的验证集与测试集 MAE（按验证集排序）}{table.caption.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces （a）四种方法的测试集 MAE；（b）训练天数从 30 增至 120 时各方法的 MAE。}}{7}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:pred}{{1}{7}{（a）四种方法的测试集 MAE；（b）训练天数从 30 增至 120 时各方法的 MAE。}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}分 SKU 误差与 KNN 消融}{7}{subsection.4.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces 分 SKU 的测试 MAE：GBM 与验证集选出的 KNN}}{7}{table.caption.4}\protected@file@percent }
+\newlabel{tab:sku}{{3}{7}{分 SKU 的测试 MAE：GBM 与验证集选出的 KNN}{table.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces 分 SKU 的 MAE：GBM 与 KNN。KNN 仅在法棍上略低，三明治与欧包持平。}}{7}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:sku}{{2}{7}{分 SKU 的 MAE：GBM 与 KNN。KNN 仅在法棍上略低，三明治与欧包持平。}{figure.caption.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces KNN 三组消融的测试 MAE（$k$ 由验证集选）}}{8}{table.caption.6}\protected@file@percent }
+\newlabel{tab:knn}{{4}{8}{KNN 三组消融的测试 MAE（$k$ 由验证集选）}{table.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}参数敏感性}{8}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}样本规模}{8}{subsection.4.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces 不同训练规模下的测试 MAE}}{8}{table.caption.7}\protected@file@percent }
+\newlabel{tab:samp}{{5}{8}{不同训练规模下的测试 MAE}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}标签口径}{9}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}定价回放}{9}{subsection.4.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{回放设定。}{9}{paragraph*.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces 定价回放结果（30 天，3{,}360 个时段）}}{9}{table.caption.9}\protected@file@percent }
+\newlabel{tab:pricing}{{6}{9}{定价回放结果（30 天，3{,}360 个时段）}{table.caption.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces 六种策略的 30 天累计利润（同库存、同随机数、同约束）。}}{9}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:pricing}{{3}{9}{六种策略的 30 天累计利润（同库存、同随机数、同约束）。}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8}单时段的预测差异}{10}{subsection.4.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces 同一记录在七个折扣档上的预测需求（件）与期望毛利（元）}}{10}{table.caption.11}\protected@file@percent }
+\newlabel{tab:example}{{7}{10}{同一记录在七个折扣档上的预测需求（件）与期望毛利（元）}{table.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.9}方法探索与取舍}{11}{subsection.4.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.10}由结果到定价规则}{11}{subsection.4.10}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces 分时段、分剩余库存率的建议折扣档（阈值待真实门店校准）}}{11}{table.caption.12}\protected@file@percent }
+\newlabel{tab:rules}{{8}{11}{分时段、分剩余库存率的建议折扣档（阈值待真实门店校准）}{table.caption.12}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}结论与局限}{12}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}结论}{12}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}局限}{12}{subsection.5.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {A}实现过程中的问题与处理}{12}{appendix.A}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {B}补充结果}{12}{appendix.B}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces 分门店与分时段的测试 MAE}}{12}{table.caption.12}\protected@file@percent }
-\newlabel{tab:groups}{{8}{12}{分门店与分时段的测试 MAE}{table.caption.12}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}全部配置}{12}{subsection.B.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}补充结果}{13}{appendix.B}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces 分门店与分时段的测试 MAE}}{13}{table.caption.13}\protected@file@percent }
+\newlabel{tab:groups}{{9}{13}{分门店与分时段的测试 MAE}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}全部配置}{13}{subsection.B.1}\protected@file@percent }
 \bibcite{stone1977}{1}
 \bibcite{nadaraya1964}{2}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces 全部配置的验证集与测试集 MAE}}{13}{table.caption.13}\protected@file@percent }
-\newlabel{tab:all}{{9}{13}{全部配置的验证集与测试集 MAE}{table.caption.13}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {C}复现说明}{13}{appendix.C}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces 全部配置的验证集与测试集 MAE}}{14}{table.caption.14}\protected@file@percent }
+\newlabel{tab:all}{{10}{14}{全部配置的验证集与测试集 MAE}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}复现说明}{14}{appendix.C}\protected@file@percent }
 \bibcite{watson1964}{3}
 \bibcite{cover1967}{4}
 \bibcite{gyorfi2002}{5}
 \bibcite{hastie2009}{6}
 \bibcite{ke2017}{7}
 \bibcite{gallego1994}{8}
-\gdef \@abspage@last{14}
+\gdef \@abspage@last{15}
