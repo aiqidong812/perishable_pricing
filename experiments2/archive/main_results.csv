@@ -1,0 +1,5 @@
+﻿model,config,test_MAE,test_RMSE,test_WAPE
+GBM,leaves=31,2.399,3.623,0.4367
+KNN,k=20;w=uniform,2.455,3.9,0.447
+KERNEL,h=0.4,2.511,3.872,0.4572
+PART,PART(sku×slot×discount),2.694,4.277,0.4904

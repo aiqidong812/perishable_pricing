@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\caption{时段护栏与晚市剩余库存率分档折扣规则}
+\label{tab:rules}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+时段（钟点） & 剩余库存率 $>0.4$（高库存） & $0.2$--$0.4$（中库存） & $<0.2$（低库存） \\
+\midrule
+07--17（时段 1--5） & 1.0 & 1.0 & 1.0 \\
+17--19（时段 6） & 0.7 & 0.8 & 0.9 \\
+19--21（时段 7） & 0.5 & 0.7 & 0.8 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\footnotesize\raggedright
+注：剩余库存率为当期期初库存与当日初始上架量之比；若目标档低于 15\% 毛利下限，则上调至最低可行档。
+\end{table}

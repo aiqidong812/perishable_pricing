@@ -1,0 +1,47 @@
+name: Build Assignment 2 PDF
+
+on:
+  push:
+    branches:
+      - assignment2
+    paths:
+      - 'paper2/*.tex'
+      - 'figures/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install LuaLaTeX and CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-luatex \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-lang-chinese \
+            fonts-noto-cjk
+          fc-cache -fv
+
+      - name: Compile paper2/main.tex
+        working-directory: paper2
+        run: |
+          lualatex -interaction=nonstopmode -halt-on-error main.tex
+          lualatex -interaction=nonstopmode -halt-on-error main.tex
+
+      - name: Commit and push updated PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add paper2/main.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-build paper2/main.pdf"
+            git push
+          fi

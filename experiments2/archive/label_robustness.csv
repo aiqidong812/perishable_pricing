@@ -1,0 +1,5 @@
+﻿label,model,test_MAE,test_WAPE
+units_sold,GBM,2.085,0.4094
+units_sold,PART,2.507,0.4921
+units_sold,KERNEL,2.23,0.4379
+units_sold,KNN,2.24,0.4397

@@ -1,0 +1,52 @@
+{
+  "n_train": 11061,
+  "n_val": 2725,
+  "n_test": 2705,
+  "n_features": 35,
+  "best": {
+    "GBM": {
+      "config": "leaves=31"
+    },
+    "PART": {
+      "config": "PART(sku×slot×discount)"
+    },
+    "KERNEL": {
+      "config": "h=0.4"
+    },
+    "KNN": {
+      "config": "k=20;w=uniform"
+    }
+  },
+  "main": [
+    {
+      "model": "GBM",
+      "config": "leaves=31",
+      "test_MAE": 2.399,
+      "test_RMSE": 3.623,
+      "test_WAPE": 0.4367
+    },
+    {
+      "model": "KNN",
+      "config": "k=20;w=uniform",
+      "test_MAE": 2.455,
+      "test_RMSE": 3.9,
+      "test_WAPE": 0.447
+    },
+    {
+      "model": "KERNEL",
+      "config": "h=0.4",
+      "test_MAE": 2.511,
+      "test_RMSE": 3.872,
+      "test_WAPE": 0.4572
+    },
+    {
+      "model": "PART",
+      "config": "PART(sku×slot×discount)",
+      "test_MAE": 2.694,
+      "test_RMSE": 4.277,
+      "test_WAPE": 0.4904
+    }
+  ],
+  "label_mean_train": 5.994,
+  "label_mean_test": 5.493
+}

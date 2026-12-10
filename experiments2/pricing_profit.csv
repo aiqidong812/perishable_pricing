@@ -1,0 +1,10 @@
+﻿policy,profit
+logged,67118.9
+status_quo,69559.6
+tiered_rule,71353.4
+guardrail_gbm,69731.9
+guardrail_knn,68573.0
+myopic_gbm,61756.5
+myopic_knn,66646.8
+myopic_kernel,61543.0
+myopic_part,62373.2

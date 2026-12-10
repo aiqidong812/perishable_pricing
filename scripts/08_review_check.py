@@ -47,8 +47,7 @@ out["P17_slot_share_sim"] = sim
 summ = json.load(open("perishable_pricing/data/processed/sim_summary.json", encoding="utf-8"))
 out["P18_summary_units_produced"] = summ.get("units_produced")
 out["P18_summary_waste_rate"] = summ.get("waste_rate")
-out["P18_summary_stockout_share_all"] = summ.get("stockout_row_share_all")
-out["P18_summary_stockout_share_valid"] = summ.get("stockout_row_share_valid")
+out["P18_summary_stockout_share"] = summ.get("stockout_row_share")
 out["P18_actual_produced"] = int(df.loc[df.slot_id == 1, "inventory_start"].sum())
 out["P18_actual_stockout_valid"] = round(float(valid.stockout_flag.mean()), 4)
 
@@ -105,11 +104,7 @@ def coef(d, y):
 
 d = valid.copy()
 out["P4_elasticity_log1p"] = round(coef(d, np.log1p(d.demand_realized.values)), 3)
-# Plain log needs a strictly positive outcome, so the zero-demand rows are dropped;
-# log1p keeps them, hence the two coefficients are estimated on different samples.
-dpos = d[d.demand_realized > 0]
-out["P4_rows_zero_demand_dropped"] = int(len(d) - len(dpos))
-out["P4_elasticity_log"] = round(coef(dpos, np.log(dpos.demand_realized.values)), 3)
+out["P4_elasticity_log"] = round(coef(d, np.log(d.demand_realized.values)), 3)
 out["P4_elasticity_latent_log"] = round(coef(d, np.log(d.demand_mean_latent.values)), 3)
 out["P4_elasticity_log1p_sold"] = round(coef(d, np.log1p(d.units_sold.values)), 3)
 

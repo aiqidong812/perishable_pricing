@@ -152,4 +152,35 @@ xelatex main.tex                                       # 第二遍解析交叉�
 4. **晚市份额依赖混合假设**：19—21 时段真实份额 0.41%，目标 7.35%，约 97% 来自均匀混合。
    论文已声明，敏感性实验（0.25/0.5/0.75）列入第 4.5 节。
 5. 仿真未纳入竞品定价、消费者策略性等待、跨店库存调拨。
-6. 测试集需求均值 4.42 低于训练集 4.93（全部行的 `demand_realized` 均值），源于 8 月季节性回落，是有意的分布漂移。
+6. 测试集需求均值 4.51 低于训练集 5.01，源于 8 月季节性回落，是有意的分布漂移。
+
+## 8. 第二次作业：局部化需求估计（新增）
+
+第二次作业在不改动第一次作业任何文件的前提下新增：
+
+- `paper2/main.tex` / `paper2/main.pdf`：10 页、单栏、五个 Section（应用场景、指标、算法三要素、实验、结论）
+- `src2/data.py`：读取、有效行过滤、one-hot/标准化（只在训练集拟合）、切分
+- `src2/models.py`：分割估计、核估计、KNN、LightGBM 四个统一接口
+- `src2/run_experiments.py`：主比较、参数敏感性、分组误差、样本规模、标签稳健性
+- `src2/pricing.py`：短视定价回放（同一库存、同一随机数、同一约束）
+- `src2/figures.py`：论文插图
+- `experiments2/`：全部结果 CSV/JSON 与图表
+- `reports/audit_report.md`、`reports/feature_audit.md`、`reports/research_design.md`：阶段 A/B 审查与设计
+
+运行（在仓库根目录，脚本内部用绝对路径定位项目）：
+
+```powershell
+pip install -r requirements.txt
+python src2/run_all.py
+cd paper2; xelatex main.tex; xelatex main.tex
+```
+
+主要结果：全局 GBM 测试 MAE 2.399、WAPE 43.67%；KNN（26 维，k=50）2.455；核估计（h=0.6）2.499；分割估计 2.694。
+30 天小样本时 KNN 2.571 低于 GBM 2.598，但只适用于同门店同 SKU。按营业日配对 bootstrap，GBM−KNN 的 MAE 差
+−0.059，95% 区间 [−0.121, 0.008] 跨 0，不能宣称显著。
+修复后的定价回放覆盖完整 7 个时段：现状 8 折 73,263 元最高，短视 KNN 69,079 元，行为策略 68,168 元，短视 GBM 63,488 元。
+预测更准的 GBM 反而少赚，说明预测精度不等于决策质量。旧结果、旧口径与新结果的逐项对照见
+`perishable_pricing/experiments2/changes.md`，旧文件在 `perishable_pricing/experiments2/archive/`。
+
+注意：GitHub 仓库的 `paper/main.tex` 比本地副本新（作者已补“三个要素”并复算正文数字），
+第二次作业以仓库版本为基线，未覆盖任何第一次作业文件。

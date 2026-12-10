@@ -1,0 +1,39 @@
+\begin{table}[!htbp]
+\centering
+\caption{全部配置的验证集与测试集 MAE}
+\label{tab:all}
+\footnotesize
+\begin{tabular}{@{}llcc@{}}
+\toprule
+配置 & 参数 & 验证 MAE & 测试 MAE \\
+\midrule
+GBM(leaves=31) & leaves=31 & 2.451 & 2.399 \\
+GBM(leaves=63) & leaves=63 & 2.507 & 2.445 \\
+KERNEL(h=0.6) & h=0.6 & 2.543 & 2.499 \\
+KERNEL(h=0.4) & h=0.4 & 2.547 & 2.511 \\
+KERNEL(h=0.8) & h=0.8 & 2.553 & 2.504 \\
+KERNEL(h=1.0) & h=1.0 & 2.578 & 2.519 \\
+KERNEL(h=1.2) & h=1.2 & 2.613 & 2.545 \\
+KERNEL(h=1.5) & h=1.5 & 2.693 & 2.624 \\
+KNN-reduced(k=50) & k=50;reduced & 2.536 & 2.455 \\
+KNN-reduced(k=20) & k=20;reduced & 2.541 & 2.457 \\
+KNN-all(k=20,uniform) & k=20;w=uniform & 2.548 & 2.455 \\
+KNN-all(k=50,uniform) & k=50;w=uniform & 2.563 & 2.464 \\
+KNN-block(k=20) & k=20;block & 2.568 & 2.496 \\
+KNN-all(k=10,uniform) & k=10;w=uniform & 2.581 & 2.479 \\
+KNN-reduced(k=10) & k=10;reduced & 2.592 & 2.479 \\
+KNN-block(k=10) & k=10;block & 2.609 & 2.536 \\
+KNN-all(k=100,uniform) & k=100;w=uniform & 2.610 & 2.489 \\
+KNN-all(k=50,distance) & k=50;w=distance & 2.651 & 2.590 \\
+KNN-block(k=50) & k=50;block & 2.654 & 2.576 \\
+KNN-all(k=100,distance) & k=100;w=distance & 2.674 & 2.598 \\
+KNN-all(k=20,distance) & k=20;w=distance & 2.678 & 2.603 \\
+KNN-all(k=5,uniform) & k=5;w=uniform & 2.692 & 2.586 \\
+KNN-all(k=10,distance) & k=10;w=distance & 2.740 & 2.661 \\
+KNN-all(k=5,distance) & k=5;w=distance & 2.841 & 2.752 \\
+PART(sku×slot×discount) & sku\_id;slot\_id;discount\_bin & 2.735 & 2.694 \\
+PART(sku×slot×weekend) & sku\_id;slot\_id;is\_weekend & 2.951 & 2.936 \\
+PART(sku×slot×inventory) & sku\_id;slot\_id;inv\_bin & 2.996 & 2.965 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,53 @@
+{
+  "n_train": 11061,
+  "n_val": 2725,
+  "n_test": 2705,
+  "n_features": 35,
+  "best_local_by_val": "KNN",
+  "main": [
+    {
+      "model": "GBM",
+      "config": "leaves=31",
+      "val_MAE": 2.451,
+      "test_MAE": 2.399,
+      "test_RMSE": 3.623,
+      "test_WAPE": 0.4367
+    },
+    {
+      "model": "KNN",
+      "config": "reduced;k=50",
+      "val_MAE": 2.536,
+      "test_MAE": 2.455,
+      "test_RMSE": 3.909,
+      "test_WAPE": 0.447
+    },
+    {
+      "model": "KERNEL",
+      "config": "h=0.6",
+      "val_MAE": 2.543,
+      "test_MAE": 2.499,
+      "test_RMSE": 3.8,
+      "test_WAPE": 0.455
+    },
+    {
+      "model": "PART",
+      "config": "PART(sku×slot×discount)",
+      "val_MAE": 2.735,
+      "test_MAE": 2.694,
+      "test_RMSE": 4.277,
+      "test_WAPE": 0.4904
+    }
+  ],
+  "bootstrap": {
+    "local_model": "KNN",
+    "mean_mae_diff_gbm_minus_local": -0.059,
+    "ci95": [
+      -0.121,
+      0.008
+    ],
+    "n_days": 30,
+    "note": "positive means GBM has larger absolute error on that day"
+  },
+  "label_mean_train": 5.994,
+  "label_mean_test": 5.493
+}

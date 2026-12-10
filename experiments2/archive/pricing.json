@@ -1,0 +1,74 @@
+[
+  {
+    "policy": "logged",
+    "profit": 63965.6,
+    "revenue": 121400.0,
+    "margin": 0.5269,
+    "units_sold": 13174,
+    "units_waste": 2027,
+    "waste_rate": 0.1333,
+    "stockout_rate": 0.0621,
+    "mean_discount": 0.909,
+    "n_decisions": 2546
+  },
+  {
+    "policy": "status_quo",
+    "profit": 61337.8,
+    "revenue": 118772.2,
+    "margin": 0.5164,
+    "units_sold": 11344,
+    "units_waste": 3857,
+    "waste_rate": 0.2537,
+    "stockout_rate": 0.0301,
+    "mean_discount": 0.9636,
+    "n_decisions": 2626
+  },
+  {
+    "policy": "myopic_gbm",
+    "profit": 54119.5,
+    "revenue": 111553.9,
+    "margin": 0.4851,
+    "units_sold": 14038,
+    "units_waste": 1163,
+    "waste_rate": 0.0765,
+    "stockout_rate": 0.1504,
+    "mean_discount": 0.7837,
+    "n_decisions": 1915
+  },
+  {
+    "policy": "myopic_knn",
+    "profit": 56531.5,
+    "revenue": 113965.9,
+    "margin": 0.496,
+    "units_sold": 13242,
+    "units_waste": 1959,
+    "waste_rate": 0.1289,
+    "stockout_rate": 0.1042,
+    "mean_discount": 0.8521,
+    "n_decisions": 2121
+  },
+  {
+    "policy": "myopic_kernel",
+    "profit": 54022.1,
+    "revenue": 111456.5,
+    "margin": 0.4847,
+    "units_sold": 14281,
+    "units_waste": 920,
+    "waste_rate": 0.0605,
+    "stockout_rate": 0.1557,
+    "mean_discount": 0.7732,
+    "n_decisions": 1901
+  },
+  {
+    "policy": "myopic_part",
+    "profit": 54180.8,
+    "revenue": 111615.2,
+    "margin": 0.4854,
+    "units_sold": 14677,
+    "units_waste": 524,
+    "waste_rate": 0.0345,
+    "stockout_rate": 0.1831,
+    "mean_discount": 0.7193,
+    "n_decisions": 1851
+  }
+]

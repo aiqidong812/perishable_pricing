@@ -1,0 +1,10 @@
+{
+  "local_model": "KNN",
+  "mean_mae_diff_gbm_minus_local": -0.059,
+  "ci95": [
+    -0.121,
+    0.008
+  ],
+  "n_days": 30,
+  "note": "positive means GBM has larger absolute error on that day"
+}

@@ -1,0 +1,17 @@
+﻿variant,k,weights,val_MAE,test_MAE
+all-35d,5,uniform,2.692,2.586
+all-35d,5,distance,2.841,2.752
+all-35d,10,uniform,2.581,2.479
+all-35d,10,distance,2.74,2.661
+all-35d,20,uniform,2.548,2.455
+all-35d,20,distance,2.678,2.603
+all-35d,50,uniform,2.563,2.464
+all-35d,50,distance,2.651,2.59
+all-35d,100,uniform,2.61,2.489
+all-35d,100,distance,2.674,2.598
+reduced-26d,10,uniform,2.592,2.479
+reduced-26d,20,uniform,2.541,2.457
+reduced-26d,50,uniform,2.536,2.455
+block-2d,10,uniform,2.609,2.536
+block-2d,20,uniform,2.568,2.496
+block-2d,50,uniform,2.654,2.576
