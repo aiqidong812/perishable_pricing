@@ -168,7 +168,7 @@ xelatex main.tex                                       # 第二遍解析交叉�
 
 第二次作业在不改动第一次作业任何文件的前提下新增：
 
-- `paper2/main.tex` / `paper2/main.pdf`：14 页、单栏、五个 Section（应用场景、指标、算法三要素、实验、结论）加附录
+- `paper2/main.tex` / `paper2/main.pdf`：14 页、单栏、六个 Section（引言、问题描述与评价指标、需求估计方法、定价回放与策略设计、数值实验与结果分析、结论）加附录
 - `src2/data.py`：读取、有效行过滤、one-hot/标准化（只在训练集拟合）、切分
 - `src2/models.py`：分割估计、核估计、KNN、LightGBM 四个统一接口
 - `src2/run_experiments.py`：主比较、参数敏感性、分组误差、样本规模、标签稳健性
