@@ -128,11 +128,19 @@ tests/
 
 脚本 `src3/evaluate.py`：
 
-1. 过滤 4 折行；按 `date` 分组，计算每日平均绝对误差 `e_nw_d`、`e_ll_d`；
-2. `Δ_d = e_ll_d − e_nw_d`；只保留有 4 折行的日；
-3. 对日索引有放回抽样 2,000 次，`Δ*_b = mean(Δ_d sampled)`；
-4. 95% CI = [2.5%, 97.5%]；单侧 p = share(`Δ*_b ≥ 0`)；
-5. 输出 `results/bootstrap_boundary.json`：n_days、每日行数、mean Δ、CI、p。
+1. 过滤 4 折行；按 `date` 分组，记日期 $d$ 的行集合为 $S_d$、行数为 $n_d$；只保留 $n_d>0$ 的日；
+2. 对日期索引有放回抽样，得到 $D^*$；把 $D^*$ 中所有日期的行合并，**同一日期被抽中多次时其行重复计入**；
+3. 在合并行上按行级定义计算两个模型的 MAE，再取差：
+
+$$
+\Delta^*=\frac{\sum_{d\in D^*}\sum_{i\in S_d}|y_i-\hat y_{LL,i}|}{\sum_{d\in D^*}n_d}
+-\frac{\sum_{d\in D^*}\sum_{i\in S_d}|y_i-\hat y_{NW,i}|}{\sum_{d\in D^*}n_d};
+$$
+
+4. 重复 2,000 次，95% CI = [2.5%, 97.5%]；单侧 p = share(`Δ*_b ≥ 0`)；
+5. 输出 `results/bootstrap_boundary.json`：n_days、每日行数、每次重采样的总行数、pooled MAE_LL、pooled MAE_NW、Δ*、CI、p；另存 `results/bootstrap_boundary_replicates.csv` 便于复核。
+
+**禁止**先算每日 MAE 再对日等权平均：每日 4 折行数不同时，这会改变统计对象，与主指标“全部 4 折行的 MAE”不一致。
 
 边界（a≤0.5）重复同一流程；**不得**用整体 MAE 的 CI 代替。
 
