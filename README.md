@@ -2,9 +2,9 @@
 
 主题：基于强化学习的烘焙鲜品动态定价决策研究——考虑保质期与需求不确定性的降价清仓优化
 
-本目录包含第一次作业的完整可复现材料：两个真实数据源、一份校准仿真定价日志（20,160 行 × 38 列）、
-数据字典与校验报告、论文插图、LaTeX 源文件与编译好的 PDF（9 页，单栏）。固定随机种子 20240301，
-重跑可逐列复现。
+本目录包含两次作业的完整可复现材料：两个真实数据源、一份校准仿真定价日志（20,160 行 × 38 列）、
+第一次作业论文（`paper/`，9 页）与第二次作业论文（`paper2/`，13 页），以及全部代码、结果与校验文件。
+第一次作业的数据字典、校验报告与插图保留；固定随机种子 20240301，重跑可逐列复现。
 
 ## 1. 目录结构
 
@@ -29,11 +29,21 @@ perishable_pricing/
 │           ├── sku_summary.csv     # 分 SKU 描述统计
 │           └── slot_profile.csv    # 分时段折扣与销量
 ├── figures/
-│   └── fig_main.png               # 图 1：(a) 时段校准 (b) 价格—需求弹性
+│   ├── fig_main.png               # 第一次作业图 1：(a) 时段校准 (b) 价格—需求弹性
+│   ├── fig2_pred.png              # 第二次作业图 1：(a) 四种模型 MAE (b) 样本规模
+│   ├── fig2_sku.png               # 第二次作业图 2：分 SKU 误差
+│   └── fig2_pricing.png           # 第二次作业图 3：九种策略利润
 ├── paper/
 │   ├── main.tex                   # LaTeX 源文件（ctexart，单栏）
 │   ├── main.pdf                   # 编译结果，9 页
 │   └── main.log                   # 编译日志
+├── paper2/                        # 第二次作业：局部化需求估计与定价回放（13 页）
+│   ├── main.tex / main.pdf        # 论文源码与编译结果
+│   ├── tab_all.tex                # 27 组配置的验证/测试 MAE
+│   └── tab_rules.tex              # 时段与库存分档折扣规则
+├── src2/                          # 第二次作业代码：数据、四个模型、主实验、九策略回放、作图
+├── experiments2/                  # 第二次作业结果 CSV/JSON、图数据与 changes.md
+├── tests/                         # 10 项回归测试
 ├── scripts/
 │   ├── 01_inspect_raw.py          # 原始数据结构检查
 │   ├── 02_profile_raw.py          # 真实数据画像
@@ -158,13 +168,14 @@ xelatex main.tex                                       # 第二遍解析交叉�
 
 第二次作业在不改动第一次作业任何文件的前提下新增：
 
-- `paper2/main.tex` / `paper2/main.pdf`：10 页、单栏、五个 Section（应用场景、指标、算法三要素、实验、结论）
+- `paper2/main.tex` / `paper2/main.pdf`：13 页、单栏、五个 Section（应用场景、指标、算法三要素、实验、结论）加附录
 - `src2/data.py`：读取、有效行过滤、one-hot/标准化（只在训练集拟合）、切分
 - `src2/models.py`：分割估计、核估计、KNN、LightGBM 四个统一接口
 - `src2/run_experiments.py`：主比较、参数敏感性、分组误差、样本规模、标签稳健性
-- `src2/pricing.py`：短视定价回放（同一库存、同一随机数、同一约束）
+- `src2/pricing.py`：九种策略的定价回放（行为、现状 8 折、库存分档规则、晚市护栏 + GBM/KNN、四种全天短视），同一库存、同一随机数、同一毛利约束
 - `src2/figures.py`：论文插图
-- `experiments2/`：全部结果 CSV/JSON 与图表
+- `experiments2/`：全部结果 CSV/JSON、图数据与 `changes.md`
+- `tests/test_pipeline.py`：10 项回归测试（样本行数、特征维度、回退、七时段完整性、回放库存一致、成本守恒）
 - `reports/audit_report.md`、`reports/feature_audit.md`、`reports/research_design.md`：阶段 A/B 审查与设计
 
 运行（在仓库根目录，脚本内部用绝对路径定位项目）：
@@ -178,9 +189,15 @@ cd paper2; xelatex main.tex; xelatex main.tex
 主要结果：全局 GBM 测试 MAE 2.399、WAPE 43.67%；KNN（26 维，k=50）2.455；核估计（h=0.6）2.499；分割估计 2.694。
 30 天小样本时 KNN 2.571 低于 GBM 2.598，但只适用于同门店同 SKU。按营业日配对 bootstrap，GBM−KNN 的 MAE 差
 −0.059，95% 区间 [−0.121, 0.008] 跨 0，不能宣称显著。
-修复后的定价回放覆盖完整 7 个时段：现状 8 折 73,263 元最高，短视 KNN 69,079 元，行为策略 68,168 元，短视 GBM 63,488 元。
-预测更准的 GBM 反而少赚，说明预测精度不等于决策质量。旧结果、旧口径与新结果的逐项对照见
-`perishable_pricing/experiments2/changes.md`，旧文件在 `perishable_pricing/experiments2/archive/`。
+
+定价回放覆盖测试期 3,360 个时段、总上架 15,201 件，九种策略的隐含总成本守恒为 57,434.4 元。累计利润为：
+库存分档规则 71,353.4 > 晚市护栏+GBM 69,731.9 > 现状 8 折 69,559.6 > 晚市护栏+KNN 68,573.0 >
+日志行为 67,118.9 > 全天短视 KNN 66,646.8 > 全天短视分割 62,373.2 > 全天短视 GBM 61,756.5 >
+全天短视核估计 61,543.0。四种全天短视均低于行为与现状；加入原价护栏后 GBM 反超 KNN；
+按晚市剩余库存率分档的清仓规则取得最高利润，并把报废率从 19.12% 降到 16.03%。
+
+本 README 已于 2026-12-14 按 `paper2/main.pdf` 校准，论文 PDF 为最终口径；历史轮次的新旧值对照见
+`experiments2/changes.md`，旧文件在 `experiments2/archive/`。
 
 注意：GitHub 仓库的 `paper/main.tex` 比本地副本新（作者已补“三个要素”并复算正文数字），
 第二次作业以仓库版本为基线，未覆盖任何第一次作业文件。
