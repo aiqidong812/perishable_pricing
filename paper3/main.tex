@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.3cm,right=2.3cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={深折边界的局部线性核需求估计：偏差修正与稳定性检验},
+  pdfauthor={},
+  pdfkeywords={核回归, 局部线性, Nadaraya-Watson, 带宽选择, 易腐品定价, 负结果}
+}
+
+\captionsetup{font=small,labelsep=quad,skip=4pt}
+\setlist{nosep,leftmargin=2em}
+\linespread{1.32}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.08}
+\pagestyle{plain}
+
+\title{\vspace{-1.2cm}\Large\bfseries 深折边界的局部线性核需求估计：\\[2pt]
+偏差修正与稳定性检验}
+\author{}
+\date{\normalsize 2026 年 12 月}
+
+\begin{document}
+\maketitle
+\vspace{-0.7cm}
+
+\begin{abstract}
+\noindent 烘焙鲜品在闭店前需要对剩余库存做深折清仓，而深折档的样本极少，固定带宽 Nadaraya--Watson（NW）核在折扣支撑边界容易把相邻价格档的样本混入，产生系统性偏差。本文在同一仿真经营日志上把 NW 推进为局部线性核（LL）：以 SKU$\times$时段分块，在标准化折扣率与期初库存两维上做高斯加权，局部拟合截距与斜率，斜率加轻度 ridge，并按验证集边界 MAE 选择带宽。为避免测试集复用，本文用新种子生成独立确认数据 B（20{,}160 行，训练/验证/测试有效行 11{,}085/2{,}779/2{,}720），在配置冻结后只评价一次。B 测试集上，4 折 MAE 由 NW 的 12.3458 降至 LL 的 11.7230（相对 $-5.04\%$），边界 MAE 由 7.6381 降至 7.6080（$-0.39\%$），a=0.4 的平均偏差由 $-4.06$ 收窄到 $-2.66$；但整体 MAE 由 2.5360 升至 2.5585，5/6 折 MAE 由 4.4871 升至 4.7421。按日聚类、合并行的 2{,}000 次 bootstrap 给出 4 折 MAE 差的 95\% 区间 $[-1.320,+0.083]$，上界为正；边界区间为 $[-0.396,+0.321]$。带宽在 $\pm20\%$ 内变化使 4 折 MAE 变化 0.252，超过预设的 0.05；只有 4 个 SKU 有 4 折测试行，无法完成预设的 6/8 SKU 方向检验。按冻结阈值，主判定为 \texttt{not\_supported}。本文如实保留这一负结果：局部线性项确实改变了边界估计行为，但在当前样本量与选参稳定性下，尚不足以证明它达到预设的性能要求。
+\end{abstract}
+
+\vspace{2pt}
+\noindent\textbf{关键词：}核回归；局部线性；Nadaraya--Watson；带宽选择；易腐品定价；负结果
+
+\section{应用场景与核方法需求}
+
+\subsection{决策场景}
+
+门店每天清晨完成上架，白天不补货，闭店时未售出的鲜品全部报废。营业时间被划为 7 个两小时时段；每个时段开始时，经营者观察各 SKU 的剩余库存与剩余保质期，从折扣档 $\{1.0,0.9,0.8,0.7,0.6,0.5,0.4\}$ 中选择一档。需求在该时段内实现，未售出库存结转到下一时段，保质期归零的库存立即下架。售价不得低于单位成本的 1.15 倍，因此部分 SKU 的可行档位少于 7 个。此类动态定价与清仓问题在收益管理文献中有系统讨论\cite{gallego1994,elmaghraby2003,talluri2004}；与经典模型不同的是，本文不假设需求曲线已知，也不估计全局价格弹性，而是把需求视为价格、库存与情境的未知函数，用局部核方法在历史样本内做非参数估计；不需要需求函数先验的动态定价研究也强调学习与风险界\cite{besbes2009}。
+
+对定价决策而言，需求估计误差通过两条路径进入利润。其一，若原价需求被高估，经营者会延迟降价，闭店报废增加；其二，若降价需求被高估，库存过早清空，后续时段失去原价销售机会。深折档的估计偏差尤其关键：4 折通常是最后清仓档，样本最少，且正处在折扣支撑的边界。若边界需求被系统性低估，经营者会少降价、少清仓；若被高估，则会过早清空。本文只研究需求估计误差，不把预测改善直接解释为利润改善，也不做定价回放。
+
+\subsection{深折样本稀疏与 NW 的边界问题}
+
+确认数据 B 共 20{,}160 行（2 家门店 $\times$ 8 个 SKU $\times$ 180 天 $\times$ 7 个时段），其中有效决策行 16{,}584 条。按时间切分后，测试集有效行 2{,}720 条；4 折（$a=0.4$）只有 33 条（1.21\%），边界（$a\le0.5$）116 条（4.26\%）。4 折样本分布在 20 个营业日，边界样本分布在 30 个营业日；大量 SKU$\times$时段$\times$折扣单元只有个位数样本。这样的数据结构使任何局部估计都面临方差与偏差的权衡。
+
+NW 核估计\cite{nadaraya1964,watson1964}在目标点 $x$ 处取邻域样本的加权平均：
+\begin{equation}
+\hat m_{\mathrm{NW}}(x)=\frac{\sum_{i=1}^{n}K_h(x_i-x)y_i}{\sum_{i=1}^{n}K_h(x_i-x)},
+\label{eq:nw}
+\end{equation}
+其中 $K_h(\cdot)=K(\cdot/h)/h$，本文 $K$ 为高斯核，$x$ 只包含标准化后的折扣率与期初库存两维。NW 的假设空间是局部常数：在 $x$ 附近，它把条件均值近似为常数。当 $x$ 位于折扣支撑内部时，左右邻域样本大致对称，偏差较小；当 $x$ 位于 $a=0.4$ 这样的边界时，邻域只有单侧样本，加权平均会把 $a=0.5,0.6$ 的较高需求混入，产生向内的系统性偏差。非参数回归教材把这一现象称为边界偏倚，并指出局部多项式可以通过引入斜率项降低它\cite{fan1996,loader1999,li2007}。
+
+本文不假设真实需求函数具有某个参数形式。原因有三：第一，折扣与需求的关系在深折区间明显非线性，全局弹性模型容易把边界拉平；第二，不同 SKU、不同时段的需求形态不同，用一个全局函数折中会掩盖局部差异；第三，经营者需要能追溯“这个预测由哪些邻近样本支持”，局部核的权重结构比黑箱树模型更容易解释。核方法因此不是装饰性的方法替换，而是与“深折边界、小样本、局部可解释”这三个场景需求直接对应。
+
+\subsection{研究问题与贡献}
+
+本文回答三个问题。RQ1：固定带宽 NW 在深折边界是否存在系统性偏差，方向与幅度如何？RQ2：局部线性核能否降低 4 折 MAE 与符号偏差，同时不显著损害 5--6 折和 0.7--1.0 内部档？RQ3：边界改善在按日 bootstrap、带宽扰动、SKU 留一和折扣置换下是否稳定？
+
+本文的贡献不在于证明 LL 优于 NW，而在于给出一个可复核的负结果。具体做法是：用新种子生成独立确认数据 B，把带宽、正则化强度和验收阈值在测试前冻结；只评价一次；把 4 折、边界、5/6 折、内部档、ESS、最大权重、按日聚类 bootstrap、SKU 留一和置换负对照全部报告；最后按预注册规则判定 \texttt{not\_supported}。这一安排使“局部线性项改变了边界行为”与“它是否达到预设性能”成为两个可以分开回答的问题。
+
+\section{指标讨论与为什么用核方法}
+
+\subsection{评价指标}
+
+设测试集第 $i$ 条记录的真实需求为 $D_i$，预测为 $\hat D_i$，样本量为 $n$。主指标为平均绝对误差
+\begin{equation}
+\mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|\hat D_i-D_i\right|,
+\label{eq:mae}
+\end{equation}
+单位为件/时段。MAE 与“平均每个时段估偏几件”的经营直觉一致，且不被少数大误差的平方放大。辅助指标包括均方根误差 $\mathrm{RMSE}$、相对口径 $\mathrm{WAPE}=\sum|\hat D_i-D_i|/\sum D_i$，以及分档 MAE。
+
+分档比整体更能暴露边界问题。本文预先指定 4 折（$a=0.4$）为主档，边界（$a\le0.5$）为扩展档，5/6 折（$a\in\{0.5,0.6\}$）为代价档，0.7--1.0 为内部档。这样安排的原因是：整体 MAE 由占多数的原价与 9 折样本主导，边界改善即使存在，也可能被整体平均淹没；反过来，只看 4 折又会忽略方法在中间档的代价。符号偏差定义为
+\begin{equation}
+\mathrm{Bias}_{0.4}=\frac{1}{n_{0.4}}\sum_{i:a_i=0.4}\left(\hat D_i-D_i\right),
+\label{eq:bias}
+\end{equation}
+负值表示平均低估。它回答的是“误差方向是否被纠正”，与 MAE 回答的“误差大小”不同。
+
+核方法还需要报告权重结构。对目标点 $x$，令归一化权重 $w_i(x)=K_h(x_i-x)/\sum_jK_h(x_j-x)$，有效样本量定义为
+\begin{equation}
+\mathrm{ESS}(x)=\frac{\left(\sum_i w_i(x)\right)^2}{\sum_i w_i^2(x)},
+\label{eq:ess}
+\end{equation}
+最大核权重为 $\max_i w_i(x)$。ESS 越小，预测越依赖少数邻近样本，方差风险越高；最大权重越接近 1，越接近“最近邻复制”。这两个量不直接进入验收，但用于解释误差来源。
+
+\subsection{推断口径}
+
+测试集只有 33 条 4 折记录，且分布在 20 个营业日，日间样本量从 1 到 4 不等。若先算每日 MAE 再对日等权平均，会把只有 1 条记录的日期与有 4 条记录的日期赋予相同权重，统计对象就不再是“全部 4 折行的 MAE”。本文因此采用按日聚类、合并行的 bootstrap：对日期有放回抽样得到 $D^*$，把抽中日的所有行合并（同一日期被抽中多次时其行重复计入），在合并行上计算
+\begin{equation}
+\Delta^*=\frac{\sum_{d\in D^*}\sum_{i\in S_d}|y_i-\hat y^{\mathrm{LL}}_i|}{\sum_{d\in D^*}n_d}
+-\frac{\sum_{d\in D^*}\sum_{i\in S_d}|y_i-\hat y^{\mathrm{NW}}_i|}{\sum_{d\in D^*}n_d},
+\label{eq:boot}
+\end{equation}
+重复 2{,}000 次，取 2.5\% 与 97.5\% 分位为 95\% 区间。4 折与边界分别计算；不用整体 MAE 的区间代替边界区间。置换检验则在训练集每个 SKU$\times$时段块内置换折扣列 200 次，重拟合两个模型，在固定测试集上重算 4 折增益，用于检验“忽略折扣--需求关系也能得到同样增益”的零假设。
+
+\subsection{为什么用核方法，而不是只比整体精度}
+
+本文的主对照是 NW 与 LL，而不是 GBM。原因不是 GBM 不重要，而是研究问题不同：本文要问的是“在深折边界，局部常数假设是否产生可修正的偏差”，这需要两个共享同一块结构、同一核、同一特征的模型，只改变局部假设空间。若把 GBM 作为主对照，模型类别、特征交互和正则化同时变化，无法把差异归因于边界修正。前两次作业已经比较过全局模型与局部化方法；本文不要求整体 MAE 超过 GBM，也不把“预测更准”等同于“定价更好”。
+
+选择 LL 而不是自适应带宽，是基于阶段 2 的探索性证据：逐点 kNN 距离带宽在 4 折上显著恶化（floor/clip 20/50/100 的 4 折 MAE 为 15.26--21.23），分块 LOO 带宽也没有超过固定 NW。自适应带宽试图用局部密度调节平滑度，但在深折边界，邻域本身已经单侧，放大或缩小带宽不能消除“没有右侧样本”的结构性偏差；局部线性项则直接在局部拟合斜率，理论上更对症。需要强调，这一选择来自探索性试点，正式确证仍以 B 测试集为准。
+
+\section{算法设计：三个要素}
+
+\subsection{任务与记号}
+
+记训练集为 $\{(x_i,y_i)\}_{i=1}^{n}$，$y_i$ 为 \texttt{demand\_realized}，不是 \texttt{units\_sold}；后者受库存截断影响，不能直接当作需求标签。特征矩阵共 35 维（门店、SKU、品类、时段、星期、天气的 one-hot，加上原价、折扣率、期初库存、剩余保质期），但核只在前两个标准化数值维上计算：折扣率与期初库存。这样做的原因是：one-hot 维度若直接进入距离，会把“同一 SKU、同一时段”的样本推远，而业务上最可比的是同块内价格与库存相近的样本。分块键为 SKU$\times$时段，块内再做两维核加权。
+
+\subsection{假设空间}
+
+NW 的假设空间是局部常数：
+\begin{equation}
+m_{\mathrm{NW}}(x)=\beta_0,
+\label{eq:space-nw}
+\end{equation}
+预测为加权平均 \eqref{eq:nw}。LL 的假设空间是局部仿射：
+\begin{equation}
+m_{\mathrm{LL}}(x)=\beta_0+\beta_1^\top(x_i-x),
+\label{eq:space-ll}
+\end{equation}
+在目标点附近用一阶泰勒展开近似条件均值。LL 的预测取截距 $\hat\beta_0$，斜率 $\hat\beta_1$ 只用于修正局部趋势，不直接外推。两者共享同一块、同一高斯核、同一特征；差别只在假设空间，因此可以把测试差异归因于“局部常数 vs 局部仿射”。
+
+\subsection{优化策略}
+
+LL 通过加权最小二乘求解：
+\begin{equation}
+(\hat\beta_0,\hat\beta_1)=\arg\min_{\beta_0,\beta_1}\sum_{i=1}^{n}K_h(x_i-x)\left[y_i-\beta_0-\beta_1^\top(x_i-x)\right]^2+\lambda\|\beta_1\|^2.
+\label{eq:ll}
+\end{equation}
+ridge 只加在斜率上，截距不惩罚。这样做是刻意的：截距是我们要预测的水平，惩罚截距会把预测系统性拉向 0；斜率只是局部趋势的修正项，在样本少、设计矩阵接近奇异时更需要稳定。正则化强度取相对形式
+\begin{equation}
+\lambda=\lambda_{\mathrm{rel}}\cdot\frac{\operatorname{tr}(A_{11})}{2},\qquad \lambda_{\mathrm{rel}}=10^{-3},
+\label{eq:lambda}
+\end{equation}
+其中 $A_{11}$ 是斜率部分的加权设计矩阵。相对形式使 $\lambda$ 随样本尺度变化，而不是依赖折扣与库存的绝对单位。
+
+实现上，对每个查询点构造设计矩阵 $X=[\mathbf{1},x_i-x]$，计算 $A=X^\top WX$、$b=X^\top Wy$，在斜率块加 \eqref{eq:lambda} 后解 3 元线性方程组。若块内样本少于 4、设计矩阵秩小于 3、条件数超过 $10^{12}$、权重和小于 $10^{-8}$，或求解失败，则回退到该块的样本均值；块不存在时回退到全局均值。回退不是“失败即删除”，而是保留一个可解释的保守预测，并逐条记录回退标记。
+
+\subsection{学习算法}
+
+训练阶段只做一件事：把训练样本按块存储，记录每块的标准化特征与标签。预测阶段对每个测试点计算核权重、ESS、最大权重，并解一个 3 元方程组。设查询数为 $n_q$、平均块大小为 $\bar n_b$，朴素实现的时间复杂度为 $O(n_q\bar n_b)$，空间为 $O(n)$；本文测试集 2{,}720 行，单次预测在普通笔记本上为秒级。带宽不通过测试集选择：NW 固定 $h=0.6$（第二次作业的基线），LL 在验证集网格 $\{0.8,1.0,1.2,1.5\}$ 上按边界 MAE 最小选择，选中 $h=1.2$。阈值、$\lambda$、数据哈希和代码版本在读取 B 测试标签之前写入 \texttt{frozen\_config.json}。
+
+三个要素可以概括为表~\ref{tab:three}。
+
+\begin{table}[H]
+\centering
+\caption{NW 与 LL 的三个算法要素对比}
+\label{tab:three}
+\small
+\begin{tabular}{p{2.3cm}p{5.6cm}p{5.6cm}}
+\toprule
+要素 & NW & LL \\
+\midrule
+假设空间 & 块内局部常数 $m(x)=\beta_0$ & 块内局部仿射 $m(x)=\beta_0+\beta_1^\top(x_i-x)$ \\
+优化策略 & 加权平均，闭式解 & 加权最小二乘，斜率加相对 ridge，闭式解 \\
+学习算法 & 存块样本；固定 $h=0.6$ & 存块样本；验证集选 $h$；逐点解 $3\times3$ 方程；退化回退块均值 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{NW 与 LL 的数学区别}
+
+NW 的偏差来自局部常数近似。在支撑内部，标准渐近展开为
+\begin{equation}
+\operatorname{Bias}[\hat m_{\mathrm{NW}}(x)]=\frac{h^2}{2}\mu_2(K)\left[m''(x)+2m'(x)\frac{f'(x)}{f(x)}\right]+o(h^2),
+\label{eq:bias-nw}
+\end{equation}
+其中 $f$ 是设计密度，$\mu_2(K)=\int u^2K(u)\,du$。在边界，$f$ 单侧截断，展开中出现 $O(h)$ 项，不能靠缩小 $h$ 消除；缩小平滑窗口会同时放大方差。LL 通过局部斜率吸收一阶项，在光滑性与连续支撑条件下，边界偏差可降到 $O(h^2)$\cite{fan1992,fan1996,loader1999}。必须说明：本文的折扣是离散档位，不是连续支撑，上述渐近性质不能直接当作当前样本上已经成立的事实；它只提供方向性理由，是否真的降低误差要由实验检验。
+
+LL 的代价也来自这里。局部斜率需要块内有足够的方向变化；在样本极少的 4 折块内，斜率估计方差大，ridge 只能缓解不能消除。ESS 与最大权重因此是必要的诊断：若 LL 的 ESS 骤降、最大权重接近 1，说明它只是复制的最近邻，边界修正不可信。本文在测试集上同时报告这两个量，而不是只看 MAE。
+
+\section{实验结果与讨论}
+
+\subsection{确认数据与冻结}
+
+B 由与 A 相同的生成器、不同的随机种子（20250601）生成，只改种子与三个输出路径；生成器逐行 diff 见 \texttt{reports3/replication\_sim\_diff.md}。B 的 20{,}160 行、38 列、缺失 0、重复主键 0、每组 7 行、账实差 0，十项校验全部通过。按日期前 120/30/30 天切分，表~\ref{tab:data} 给出规模。切分、标准化参数、块结构均只在 B 训练集拟合；测试标签在配置冻结前未参与任何选参。
+
+\begin{table}[H]
+\centering
+\caption{B 确认数据的切分与关键计数}
+\label{tab:data}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+切分 & 日期范围 & 行数 & 有效行 & 4 折行 \\
+\midrule
+训练 & 03-01--06-28 & 13{,}440 & 11{,}085 & --- \\
+验证 & 06-29--07-28 & 3{,}360 & 2{,}779 & 21 \\
+测试 & 07-29--08-27 & 3{,}360 & 2{,}720 & 33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+测试集 4 折 33 行、20 天；边界 116 行、30 天；5/6 折 203 行；内部档 2{,}484 行。样本量决定了本文的推断只能是“方向 + 区间”，不能追求小标准误。NW 与 LL 的回退数均为 0，说明在本数据上块样本量与矩阵条件数没有触发回退；这不代表换数据后不会触发，回退率仍需在部署时监控。
+
+\subsection{验证集选参}
+
+表~\ref{tab:selection} 与图~\ref{fig:selection} 给出验证集结果。NW 的边界 MAE 为 7.0163；LL 在 $h=1.0$ 与 $h=1.2$ 分别为 6.8859 与 6.8853，曲线在这一段几乎平。按“边界 MAE 最小”选中 $h=1.2$，但它与 $h=1.0$ 的差只有 0.0006，说明验证集对带宽的区分能力很弱。LL 在验证集上的整体 MAE（2.6820）已经比 NW（2.6042）差，4 折 MAE（8.5457）也比 NW（8.1816）差；只有边界均值略好。这一“边界略好、整体变差”的格局在测试集上被放大，而不是被消除。
+
+\begin{table}[H]
+\centering
+\caption{验证集上的带宽选择（NW 固定 $h=0.6$）}
+\label{tab:selection}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+模型 & $h$ & 整体 MAE & 4 折 MAE & 边界 MAE & a=0.4 偏差 \\
+\midrule
+NW & 0.6 & 2.6042 & 8.1816 & 7.0163 & $-4.6333$ \\
+LL & 0.8 & 2.6482 & 9.3866 & 7.0170 & $-0.9944$ \\
+LL & 1.0 & 2.6634 & 8.7142 & 6.8859 & $-1.9075$ \\
+LL & 1.2 & 2.6820 & 8.5457 & \textbf{6.8853} & $-2.9348$ \\
+LL & 1.5 & 2.7070 & 8.6269 & 6.9502 & $-4.0578$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_selection.png}
+\caption{验证集上的带宽选择。左：边界 MAE；右：整体 MAE。蓝线为 LL，红色虚线为 NW $h=0.6$，灰色点线为选中的 $h=1.2$。}
+\label{fig:selection}
+\end{figure}
+
+\subsection{测试集主结果}
+
+表~\ref{tab:main} 给出 B 测试集的一次性结果。4 折 MAE 从 12.3458 降到 11.7230，绝对改善 0.6228，相对改善 5.04\%；边界 MAE 从 7.6381 降到 7.6080，只改善 0.39\%。a=0.4 的平均偏差从 $-4.0635$ 收窄到 $-2.6635$，说明 LL 确实把边界低估纠正了一部分。代价出现在中间档和整体：5/6 折 MAE 从 4.4871 升到 4.7421（+0.2551），整体 MAE 从 2.5360 升到 2.5585（+0.0225），0.7--1.0 内部档只恶化 0.0120。RMSE 反而略降（3.9854 到 3.9739），说明 LL 减少了一些大误差，但平均绝对误差的代价仍然存在。
+
+\begin{table}[H]
+\centering
+\caption{B 测试集的 NW 与 LL 主结果（$n=2{,}720$）}
+\label{tab:main}
+\small
+\begin{tabular}{lrrr}
+\toprule
+指标 & NW $h=0.6$ & LL $h=1.2$ & LL$-$NW \\
+\midrule
+整体 MAE & 2.5360 & 2.5585 & +0.0225 \\
+整体 RMSE & 3.9854 & 3.9739 & $-0.0115$ \\
+WAPE & 0.4559 & 0.4600 & +0.0040 \\
+4 折 MAE（33 行） & 12.3458 & 11.7230 & $-0.6228$（$-5.04\%$） \\
+5/6 折 MAE（203 行） & 4.4871 & 4.7421 & +0.2551 \\
+边界 MAE（116 行） & 7.6381 & 7.6080 & $-0.0301$（$-0.39\%$） \\
+内部 MAE（2{,}484 行） & 2.2462 & 2.2583 & +0.0120 \\
+a=0.4 偏差 & $-4.0635$ & $-2.6635$ & +1.4000 \\
+4 折 ESS 中位数 & 7.10 & 19.94 & +12.84 \\
+最大核权重 & 0.6083 & 0.1750 & $-0.4333$ \\
+回退数 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+图~\ref{fig:bins} 把测试误差拆到七个折扣档。4 折是唯一 LL 均值低于 NW 的档；5 折、6 折、7 折、8 折、9 折的 LL 都不如 NW，原价档 LL 略好。也就是说，LL 的收益集中在最深的边界，代价分散在中间档。逐行比较 4 折：LL 更好 16 行、NW 更好 17 行，均值改善主要由少数大误差行驱动，而不是每一行都变好。这与“边界修正”的解释一致，也提醒我们不能把 5.04\% 的均值差当作普遍优势。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/fig3_bins.png}
+\caption{B 测试集分折扣档 MAE；柱上数字为该档样本数。红柱为 NW，蓝柱为 LL。}
+\label{fig:bins}
+\end{figure}
+
+ESS 与最大权重解释了 LL 的行为。4 折 ESS 中位数从 7.10 升到 19.94，最大权重从 0.6083 降到 0.1750：LL 把权重摊得更开，预测不再依赖极少数最近邻。这一方面降低了方差风险，另一方面也说明它并非“只复制最近的 4 折样本”。但 LL 使用的 $h=1.2$ 比 NW 的 $0.6$ 大，ESS 上升不能全部归因于局部线性项；第~\ref{sec:discuss} 节的事后诊断把带宽与假设空间分开看。
+
+\subsection{按日聚类 bootstrap}
+
+表~\ref{tab:boot} 与图~\ref{fig:boot} 给出合并行 bootstrap。4 折观测差为 $-0.6228$，95\% 区间 $[-1.3203,+0.0832]$，上界为正；单侧 $p(\Delta\ge0)=0.045$。边界观测差只有 $-0.0301$，区间 $[-0.3957,+0.3213]$，单侧 $p=0.43$。按预注册标准“区间上界小于 0”，两者都不通过；4 折的单侧 p 值略低于 0.05，但这是单侧尾部比例，不能替代双侧区间上界的判定。
+
+\begin{table}[H]
+\centering
+\caption{按日聚类、合并行的 2{,}000 次 bootstrap}
+\label{tab:boot}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+子集 & 行数/日数 & 观测 $\Delta$ & 95\% 区间 & 单侧 $p$ \\
+\midrule
+4 折 & 33/20 & $-0.6228$ & $[-1.3203,+0.0832]$ & 0.045 \\
+边界 & 116/30 & $-0.0301$ & $[-0.3957,+0.3213]$ & 0.430 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_bootstrap.png}
+\caption{按日聚类、合并行的 bootstrap 分布。黑线为观测差，红虚线为 0，灰色点线为 95\% 区间；左：4 折，右：边界。}
+\label{fig:boot}
+\end{figure}
+
+区间宽的直接原因是样本少。4 折只有 33 行，重采样时每次抽中的行数在 23--47 之间；边界 116 行，重采样行数在 91--149 之间。日间行数不均衡（4 折单日 1--4 行），若按日等权平均，统计对象会偏离“全部 4 折行的 MAE”，这也是本文坚持合并行口径的原因。
+
+\subsection{稳定性、负对照与判定}
+
+表~\ref{tab:decision} 汇总冻结判定。4 折相对改善 5.04\%，低于 8\%；bootstrap 区间上界 +0.083，未小于 0；a=0.4 偏差 2.66，低于 3.3 的上限；5/6 折恶化 0.255，超过 0.10；内部恶化 0.012，在 0.03 内；整体恶化 0.0225，略超 0.02；带宽 $\pm20\%$ 使 4 折 MAE 变化 0.252，超过 0.05；SKU 方向只有 4 个可评价 SKU（4/4 改善），无法满足预设的 6/8；置换检验 $p=0.00498$，通过。主判定为 \texttt{not\_supported}。
+
+\begin{table}[H]
+\centering
+\caption{冻结判定（\texttt{decision.json}）}
+\label{tab:decision}
+\small
+\begin{tabular}{p{4.2cm}rrl}
+\toprule
+检查 & 数值 & 阈值 & 结果 \\
+\midrule
+4 折相对改善 & 0.0504 & $\ge0.08$ & 否 \\
+4 折 bootstrap 区间上界 & +0.0832 & $<0$ & 否 \\
+4 折 $|$偏差$|$ & 2.6635 & $\le3.3$ & 是 \\
+5/6 折 MAE 恶化 & +0.2551 & $\le0.10$ & 否 \\
+内部 MAE 恶化 & +0.0120 & $\le0.03$ & 是 \\
+整体 MAE 恶化 & +0.0225 & $\le0.02$ & 否 \\
+$h\pm20\%$ 4 折变化 & 0.2519 & $\le0.05$ & 否 \\
+SKU 方向数 & 4（仅 4 个可评价） & $\ge6$ & 不可评价 \\
+SKU 最大恶化 & $-0.4900$ & $\le0.2$ & 是 \\
+折扣置换 $p$ & 0.00498 & $<0.05$ & 是 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+带宽扰动值得单独说明。LL 在 $h=0.96$ 时 4 折 MAE 为 11.4710，在 $h=1.44$ 时为 11.9417，相对冻结的 $h=1.2$（11.7230）最大变化 0.2519。验证集曲线在 1.0--1.2 几乎平，测试集最优点却落在 0.96；这说明当前验证集不足以稳定选参，而不是“LL 一定需要 1.2”。SKU 留一只有 4 个 SKU 有 4 折行（BAG、BGL、CRO、DAN），排除任一 SKU 后差值分别为 $-0.6385$、$-0.4900$、$-0.9588$、$-0.4974$，方向都是 LL 更好；另外 4 个 SKU 没有 4 折行，因此 6/8 的标准无法评价。置换检验的观测增益为 0.6228，零分布均值 $-0.3426$、95\% 分位 0.2638，$p=0.00498$；它说明增益不是“完全忽略折扣”也能轻易复现的，但不能替代抽样区间。
+
+负对照进一步支持“不要用自适应带宽”。在 B 测试集上，adaptive floor/clip 20/50/100 的 4 折 MAE 为 15.26--21.23，分块 LOO 为 12.49，均不优于固定 NW（12.35）或 LL（11.72）。这些结果与阶段 2 的探索一致：在深折边界，邻域单侧是结构性的，逐点调带宽不能解决“没有右侧样本”的问题。
+
+\subsection{讨论：负结果说明了什么}
+\label{sec:discuss}
+
+第一，局部线性项确实改变了边界估计行为。a=0.4 的平均低估从 $-4.06$ 收窄到 $-2.66$，4 折 ESS 与最大权重也发生了方向一致的变化；置换检验表明，这种变化依赖折扣--需求关系，不是随机噪声。第二，改变行为不等于达到预设性能。4 折相对改善只有 5.04\%，未达到 8\%；边界均值只改善 0.39\%，区间跨 0；5/6 折与整体的代价超过非劣阈值。第三，稳定性不足。验证集边界曲线太平，选出的 1.2 不是测试集最优点；$h=0.96$ 的 4 折改善为 7.1\%，仍低于 8\%，但整体 2.5347 已略优于 NW，边界 7.4702，说明“选参噪声”比“局部线性无效”更接近当前的问题。这个事后诊断不改变主判定，只用于解释为什么负结果不能简单归因于方法本身。
+
+第四，SKU 稀疏使稳定性检验不完整。8 个 SKU 中只有 4 个在测试集有 4 折行，预设的 6/8 无法评价；4/4 方向为正只能作为弱支持，不能写成“通过”。第五，回退数为 0 只说明本数据没有触发退化，不代表矩阵条件数永远安全；部署时应继续监控回退率、ESS 与最大权重。第六，本文没有做定价回放，也没有把预测误差换算成利润；即使 4 折误差下降，5/6 折与整体的代价也可能改变定价规则，不能据此宣称利润提升。
+
+这些限制不削弱负结果的价值。相反，它们把“局部线性在边界有用”与“当前样本量、选参方案和验收标准下足以证明它有用”分开：前者有方向性证据，后者没有。对课程作业而言，如实报告后者，比把 5.04\% 包装成成功更接近可复现研究的要求。
+
+\section{结论}
+
+本文在烘焙鲜品深折清仓场景下，把固定带宽 NW 推进为局部线性核，并用独立确认数据 B、冻结配置和一次性测试评价检验其边界偏差修正与稳定性。B 测试集上，4 折 MAE 下降 5.04\%，a=0.4 平均偏差从 $-4.06$ 收窄到 $-2.66$，说明局部线性项确实改变了边界估计；但 4 折改善未达到预设的 8\%，按日聚类 bootstrap 区间上界为正，边界 MAE 仅改善 0.39\%，5/6 折与整体 MAE 出现超过非劣阈值的代价，带宽在 $\pm20\%$ 内变化即超过稳定性阈值。按冻结规则，主判定为 \texttt{not\_supported}。
+
+因此，本文不能宣称“局部线性核在深折边界显著优于 NW”。可以支持的较弱结论是：局部线性项改变了边界偏差的方向与幅度，且在置换零假设下不是随机假象；但在 33 条 4 折测试行、20 个营业日的样本量下，估计精度不足以把这一方向性证据转化为稳定的性能优势。当前更紧迫的问题不是继续加模型，而是扩大独立样本、改进带宽选择的稳定性（例如按日分块嵌套 CV、分层收缩或对 $h$ 做模型平均），并在更大样本上复核 5/6 折的代价是否仍然存在。
+
+后续工作有三条。其一，增加独立种子或扩大门店/SKU 维度，使 4 折测试行从几十条增加到可支撑窄区间的规模；其二，把带宽选择从单点最小改为对验证曲线做平滑或模型平均，降低“1.0 与 1.2 几乎持平”时的选参噪声；其三，在需求估计稳定后，再把预测接入定价回放，单独检验误差方向与利润的关系。本文不把这三条写成已经完成的结果，只把它们作为负结果之后的研究议程。
+
+\begin{thebibliography}{99}
+\small
+\bibitem{nadaraya1964} Nadaraya E A. On estimating regression. \emph{Theory of Probability and Its Applications}, 1964, 9(1): 141--142.
+\bibitem{watson1964} Watson G S. Smooth regression analysis. \emph{Sankhy\=a: The Indian Journal of Statistics, Series A}, 1964, 26(4): 359--372.
+\bibitem{fan1992} Fan J. Design-adaptive nonparametric regression. \emph{Journal of the American Statistical Association}, 1992, 87(420): 998--1004.
+\bibitem{fan1996} Fan J, Gijbels I. \emph{Local Polynomial Modelling and Its Applications}. London: Chapman \& Hall, 1996.
+\bibitem{loader1999} Loader C. \emph{Local Regression and Likelihood}. New York: Springer, 1999.
+\bibitem{li2007} Li Q, Racine J S. \emph{Nonparametric Econometrics: Theory and Practice}. Princeton: Princeton University Press, 2007.
+\bibitem{gallego1994} Gallego G, van Ryzin G. Optimal dynamic pricing of inventories with stochastic demand over finite horizons. \emph{Management Science}, 1994, 40(8): 999--1020.
+\bibitem{elmaghraby2003} Elmaghraby W, Keskinocak P. Dynamic pricing in the presence of inventory considerations: Research overview, current practices, and future directions. \emph{Management Science}, 2003, 49(10): 1287--1309.
+\bibitem{talluri2004} Talluri K T, van Ryzin G J. \emph{The Theory and Practice of Revenue Management}. Boston: Kluwer Academic Publishers, 2004.
+\bibitem{besbes2009} Besbes O, Zeevi A. Dynamic pricing without knowing the demand function: Risk bounds and near-optimal algorithms. \emph{Operations Research}, 2009, 57(6): 1407--1420.
+\end{thebibliography}
+
+\end{document}
