@@ -93,7 +93,7 @@
 
 ## 8. 最终版：九策略回放（2026-12-14）
 
-论文 `paper2/main.pdf`（13 页）是本轮最终成果。回放新增“晚市护栏 + 模型”和“时段护栏 + 库存分档”两类策略，
+论文 `paper2/main.pdf`（14 页）是本轮最终成果。回放新增“晚市护栏 + 模型”和“时段护栏 + 库存分档”两类策略，
 并把需求重建统一为：以有效行 `demand_mean_latent` 反解日因子，按
 $a^{-\varepsilon}[1+0.12(1-a)]$ 与时段份额重建条件均值，再以共同随机数做负二项抽样。全部策略在同一库存轨迹、
 同一随机数、同一动作集与 15% 毛利下限下比较。前几节的 73,263 / 68,168 / 69,079 / 63,488 等数字属于中间口径，
@@ -119,4 +119,4 @@ $a^{-\varepsilon}[1+0.12(1-a)]$ 与时段份额重建条件均值，再以共同
 
 核对记录：表 3、表 4、表 5、表 6、表 8、表 9 分别与 `results.json`、`knn_ablation.csv`、`pricing.json`、
 `mechanism_example.json`、`group_errors.csv`、`results_all.csv` 逐项一致；`python -m unittest discover -s tests`
-的 10 项测试通过；`paper2/main.tex` 重编译得到 13 页且与 `main.pdf` 文本一致。README 已按 PDF 同步。
+的 10 项测试通过；`paper2/main.tex` 重编译得到 14 页且与 `main.pdf` 文本一致。README 已按 PDF 同步。
