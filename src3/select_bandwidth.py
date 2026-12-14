@@ -79,7 +79,7 @@ sel.to_csv(OUT / "selection.csv", index=False, encoding="utf-8-sig")
 cand = sel[sel.model == "LL"].sort_values(["boundary", "overall"])
 best = cand.iloc[0]
 config = {
-    "data": {"path": str(B_CSV), "sha256": sha(B_CSV)},
+    "data": {"path": str(B_CSV.relative_to(ROOT)).replace("\\", "/"), "sha256": sha(B_CSV)},
     "split": {"train": int(len(tr)), "val": int(len(va))},
     "features": {"n_features": int(Xtr.shape[1]), "kernel_cols": list(cols)},
     "nw": {"h": 0.6},
