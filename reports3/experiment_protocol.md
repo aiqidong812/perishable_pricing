@@ -84,7 +84,7 @@
 src3/
   data.py            # 读取、切分、one-hot/标准化（注明复制自 src2/data.py）
   kernel.py          # NW、LL、ESS、回退
-  select.py          # 验证集选 h、冻结配置
+  select_bandwidth.py # 验证集选 h、冻结配置
   evaluate.py        # 指标、bootstrap、SKU 留一、置换
   run_experiments.py # E0–E5
 tests/
@@ -177,9 +177,11 @@ $$
 python src3/simulate_replication.py
 python experiments3/scripts/10_validate_replication.py
 python -m unittest discover -s tests
-python src3/run_experiments.py --stage select
+python src3/select_bandwidth.py
 python src3/run_experiments.py --stage test
-python src3/evaluate.py --bootstrap 2000
+python src3/run_experiments.py --stage stability
+python src3/run_experiments.py --stage permutation
+python src3/run_experiments.py --stage decision
 ```
 
 ## 12. 偏差与异常处理
