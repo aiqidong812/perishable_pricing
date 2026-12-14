@@ -10,6 +10,7 @@
 | `scripts/10_validate_replication.py` | 生成 B 的十项质量校验与 `split_manifest.json` |
 | `scripts/11_test_diagnostics.py` | 由冻结预测生成分档 ESS、逐日 4 折误差、ESS-误差相关 |
 | `scripts/12_posthoc_bandwidth.py` | 事后带宽诊断（探索性，不参与判定） |
+| `scripts/13_rebuild_bootstrap.py` | 由冻结预测确定性重建 bootstrap JSON/CSV（测试副作用修复） |
 | `scripts/pilots/02_adaptive_bandwidth.py` | 逐点 kNN 距离带宽（floor/clip），负对照 |
 | `scripts/pilots/03_local_linear.py` | 局部线性核 h=0.4–1.5（探索性） |
 | `scripts/pilots/04_local_quadratic.py` | 局部二次核（探索性） |

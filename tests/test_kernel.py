@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -86,7 +87,8 @@ class TestBootstrap(unittest.TestCase):
         ll = np.array([12.0, 12.0, 18.0])
         nw = np.array([11.0, 11.0, 11.0])
         # pooled observed delta = (2+2+8)/3 - (1+1+1)/3 = 3
-        r = bootstrap_pooled_day(df, ll, nw, "a04", n_boot=20, seed=1)
+        with tempfile.TemporaryDirectory() as td:
+            r = bootstrap_pooled_day(df, ll, nw, "a04", n_boot=20, seed=1, out_dir=td)
         self.assertAlmostEqual(r["observed"]["delta"], 3.0, places=10)
         # daily equal weighting would be mean(2, 8) - 1 = 4, which is wrong
         self.assertNotAlmostEqual(r["observed"]["delta"], 4.0, places=6)

@@ -37,7 +37,7 @@ def group_summary(df, pred, label="demand_realized"):
     return out
 
 
-def bootstrap_pooled_day(df, pred_ll, pred_nw, subset="a04", n_boot=2000, seed=20250601):
+def bootstrap_pooled_day(df, pred_ll, pred_nw, subset="a04", n_boot=2000, seed=20250601, out_dir=None):
     """Resample days with replacement, pool rows, compute row-level MAE difference.
 
     This matches the protocol: do NOT average daily MAEs.
@@ -57,6 +57,8 @@ def bootstrap_pooled_day(df, pred_ll, pred_nw, subset="a04", n_boot=2000, seed=2
     if n_days == 0:
         return {"error": "no rows in subset"}
     rng = np.random.default_rng(seed)
+    out_dir = Path(out_dir) if out_dir is not None else OUT
+    out_dir.mkdir(parents=True, exist_ok=True)
     reps = []
     for _ in range(n_boot):
         draw = rng.choice(n_days, n_days, replace=True)
@@ -66,7 +68,7 @@ def bootstrap_pooled_day(df, pred_ll, pred_nw, subset="a04", n_boot=2000, seed=2
         reps.append({"mae_ll": mae_ll, "mae_nw": mae_nw, "delta": mae_ll - mae_nw,
                      "n_rows": int(len(idx)), "n_unique_days": int(len(set(draw)))})
     rep = pd.DataFrame(reps)
-    rep.to_csv(OUT / f"bootstrap_{subset}_replicates.csv", index=False, encoding="utf-8-sig")
+    rep.to_csv(out_dir / f"bootstrap_{subset}_replicates.csv", index=False, encoding="utf-8-sig")
     obs = {"mae_ll": float(sub["_e_ll"].mean()), "mae_nw": float(sub["_e_nw"].mean()),
            "delta": float(sub["_e_ll"].mean() - sub["_e_nw"].mean()),
            "n_rows": int(len(sub)), "n_days": int(n_days),
@@ -76,7 +78,7 @@ def bootstrap_pooled_day(df, pred_ll, pred_nw, subset="a04", n_boot=2000, seed=2
            "p_one_sided": float((rep.delta >= 0).mean()),
            "n_boot": int(n_boot),
            "n_rows_per_replicate": [int(rep.n_rows.min()), int(rep.n_rows.max())]}
-    (OUT / f"bootstrap_{subset}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out_dir / f"bootstrap_{subset}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
     return res
 
 

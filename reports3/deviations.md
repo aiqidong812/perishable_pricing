@@ -50,3 +50,9 @@
 
 - `paper2/`、`src2/`、`experiments2/` 未改动；`assignment3` 仍从 `main` 创建，未合并 `assignment2_review`。
 - `src3/data.py` 的特征/切分定义参考 `assignment2_review` 的 `src2/data.py`，但文件为新增副本，未修改原文件。
+
+## D9. 单元测试曾覆盖 bootstrap 的 replicates CSV（已修复）
+
+- 现象：`tests/test_kernel.py` 的 `TestBootstrap` 用 `n_boot=20` 调用生产函数，函数默认写入 `experiments3/results/`，把正式的 2,000 次 `bootstrap_a04_replicates.csv` 覆盖成 20 行。`bootstrap_a04.json` 未被覆盖，仍是 2,000 次、n_boot=2000。
+- 处理：给 `bootstrap_pooled_day` 增加 `out_dir` 参数；测试改用 `tempfile.TemporaryDirectory()`，不再写生产目录。随后用冻结的 `test_predictions.csv` 重跑 `scripts/13_rebuild_bootstrap.py`，恢复 4 折与边界的 2,000 次 JSON/CSV；恢复后的 Δ、CI、p 与 `decision.json` 中的数值一致。
+- 影响：未重新拟合、未改预测、未改主结果；仅恢复被测试覆盖的明细文件。`src3/evaluate.py` 的代码哈希因此与 `frozen_config.json` 记录不同。
