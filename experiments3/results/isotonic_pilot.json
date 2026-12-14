@@ -1,0 +1,67 @@
+{
+  "MAE_nw": 2.4989776645631046,
+  "MAE_iso": 5.443227564269798,
+  "mean_diff": 2.9345266802663637,
+  "ci95": [
+    2.7366689947189027,
+    3.1203946223704753
+  ],
+  "by_discount": [
+    {
+      "disc_group": "0.4",
+      "n": 33,
+      "MAE_nw": 10.306,
+      "MAE_iso": 16.064,
+      "bias_nw": -4.726,
+      "bias_iso": -16.05
+    },
+    {
+      "disc_group": "0.5",
+      "n": 93,
+      "MAE_nw": 5.342,
+      "MAE_iso": 5.545,
+      "bias_nw": 1.036,
+      "bias_iso": -4.237
+    },
+    {
+      "disc_group": "0.6",
+      "n": 114,
+      "MAE_nw": 4.444,
+      "MAE_iso": 3.839,
+      "bias_nw": 1.26,
+      "bias_iso": -0.698
+    },
+    {
+      "disc_group": "0.7",
+      "n": 135,
+      "MAE_nw": 2.723,
+      "MAE_iso": 3.038,
+      "bias_nw": 0.357,
+      "bias_iso": 1.571
+    },
+    {
+      "disc_group": "0.8",
+      "n": 238,
+      "MAE_nw": 2.769,
+      "MAE_iso": 4.857,
+      "bias_nw": 0.114,
+      "bias_iso": 4.254
+    },
+    {
+      "disc_group": "0.9",
+      "n": 586,
+      "MAE_nw": 1.826,
+      "MAE_iso": 3.817,
+      "bias_nw": 0.254,
+      "bias_iso": 3.585
+    },
+    {
+      "disc_group": "1.0",
+      "n": 1506,
+      "MAE_nw": 2.204,
+      "MAE_iso": 6.267,
+      "bias_nw": 0.312,
+      "bias_iso": 6.086
+    }
+  ]
+}
