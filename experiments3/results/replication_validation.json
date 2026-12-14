@@ -1,0 +1,87 @@
+{
+  "A": {
+    "sha256": "bb8155cacf405b994b154467d1598622189bdfb7ffb45763ae0eadf31659f0b2",
+    "rows": 20160,
+    "columns": 38,
+    "missing_cells": 0,
+    "duplicate_keys": 0,
+    "groups": 2880,
+    "rows_per_group_min": 7,
+    "rows_per_group_max": 7,
+    "split_counts": {
+      "train": 13440,
+      "val": 3360,
+      "test": 3360
+    },
+    "action_valid_by_split": {
+      "train": 11061,
+      "val": 2725,
+      "test": 2705
+    },
+    "date_min": "2024-03-01",
+    "date_max": "2024-08-27",
+    "units_produced": 100603,
+    "units_sold": 90087,
+    "units_waste": 10516,
+    "inv_balance_violations": 0,
+    "discount_share_dev": {
+      "0.4": 0.01066,
+      "0.5": 0.03148,
+      "0.6": 0.04352,
+      "0.7": 0.05694,
+      "0.8": 0.09386,
+      "0.9": 0.24583,
+      "1.0": 0.5177
+    },
+    "demand_mean_dev": 5.9539
+  },
+  "B": {
+    "sha256": "b57ae2ad4eb69770a82233da90c9b356de8f23d95b602d846d78c1d581df0e52",
+    "rows": 20160,
+    "columns": 38,
+    "missing_cells": 0,
+    "duplicate_keys": 0,
+    "groups": 2880,
+    "rows_per_group_min": 7,
+    "rows_per_group_max": 7,
+    "split_counts": {
+      "train": 13440,
+      "val": 3360,
+      "test": 3360
+    },
+    "action_valid_by_split": {
+      "train": 11085,
+      "val": 2779,
+      "test": 2720
+    },
+    "date_min": "2024-03-01",
+    "date_max": "2024-08-27",
+    "units_produced": 102469,
+    "units_sold": 91368,
+    "units_waste": 11101,
+    "inv_balance_violations": 0,
+    "discount_share_dev": {
+      "0.4": 0.01039,
+      "0.5": 0.02972,
+      "0.6": 0.04645,
+      "0.7": 0.05395,
+      "0.8": 0.09261,
+      "0.9": 0.24899,
+      "1.0": 0.51789
+    },
+    "demand_mean_dev": 5.9856
+  },
+  "checks": {
+    "rows_20160": true,
+    "columns_38": true,
+    "no_missing": true,
+    "no_duplicate_keys": true,
+    "seven_rows_per_group": true,
+    "split_13440_3360_3360": true,
+    "accounting_zero": true,
+    "same_calendar": true,
+    "valid_rows_within_1pct_of_A": true,
+    "demand_mean_within_10pct": true
+  },
+  "all_checks_pass": true
+}

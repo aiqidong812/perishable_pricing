@@ -1,0 +1,23 @@
+{
+  "train": {
+    "date_min": "2024-03-01",
+    "date_max": "2024-06-28",
+    "rows": 13440,
+    "valid_rows": 11085,
+    "sha256": "b57ae2ad4eb69770a82233da90c9b356de8f23d95b602d846d78c1d581df0e52"
+  },
+  "val": {
+    "date_min": "2024-06-29",
+    "date_max": "2024-07-28",
+    "rows": 3360,
+    "valid_rows": 2779,
+    "sha256": "b57ae2ad4eb69770a82233da90c9b356de8f23d95b602d846d78c1d581df0e52"
+  },
+  "test": {
+    "date_min": "2024-07-29",
+    "date_max": "2024-08-27",
+    "rows": 3360,
+    "valid_rows": 2720,
+    "sha256": "b57ae2ad4eb69770a82233da90c9b356de8f23d95b602d846d78c1d581df0e52"
+  }
+}
