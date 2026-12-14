@@ -171,7 +171,7 @@ def make_decision(cfg):
            "bootstrap_a04": b4, "bootstrap_boundary": bb,
            "ll_h": cfg["ll"]["h"], "nw_h": cfg["nw"]["h"],
            "note": "B test evaluated once after config freeze; negative results retained."}
-    (OUT / "decision.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "decision.json").write_text(json.dumps(out, ensure_ascii=False, indent=2, default=bool), encoding="utf-8")
     print(json.dumps({"verdict": verdict, "primary": p_ok, "noninferiority": n_ok, "stability": s_ok},
                      ensure_ascii=False, indent=2))
     for k, v in checks.items():

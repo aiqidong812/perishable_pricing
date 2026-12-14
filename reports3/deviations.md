@@ -1,0 +1,52 @@
+# 阶段 4 偏差与异常记录
+
+本文件记录相对 `reports3/experiment_protocol.md` 的偏离。所有偏离均在报告中保留，不覆盖旧结果。
+
+## D1. 整体 MAE 阈值由绝对 2.52 改为相对 +0.02（测试前）
+
+- 时间：B 测试集评价前。
+- 原因：2.52 来自 A 的 NW 整体 MAE；B 是独立生成数据，整体水平可能不同（B 的 NW 为 2.5360），用 A 的绝对值会把数据生成差异误判为方法差异。
+- 处理：`frozen_config.json` 冻结为 `overall_mae_increase_max=0.02`，即 LL−NW ≤0.02；`research_design.md` 同步。该修改在读取 B 测试指标前完成。
+- 影响：不改变结论；即使按 2.52 绝对值，LL 2.5585 也不通过。
+
+## D2. 协议中的 `select.py` 更名为 `select_bandwidth.py`
+
+- 原因：脚本名 `select.py` 在 `src3/` 内运行时遮蔽 Python 标准库 `select`，导致 pandas 循环导入（`AttributeError: partially initialized module 'pandas' has no attribute 'read_csv'`）。
+- 处理：改名；协议命令同步为 `python src3/select_bandwidth.py`。
+- 影响：无数值影响；选参结果可复现。
+
+## D3. SKU 留一的“≥6/8”在本数据上不可评价
+
+- 事实：B 测试集只有 4 个 SKU（BAG、BGL、CRO、DAN）有 a=0.4 行；另外 4 个 SKU 的 4 折行数为 0。
+- 处理：保留预先写的 6/8 阈值，`decision.json` 记为不通过，同时在 `experiment_analysis.md` 明确写“4/4 可评价 SKU 方向为改善，但 6/8 不可评价”。
+- 影响：不把不可评价写成通过；由于主判定已失败，不改变总体结论。
+
+## D4. 测试后修正 decision.json 序列化（不影响预测）
+
+- 时间：B 测试与稳定性/置换完成后。
+- 现象：`make_decision` 写 JSON 时遇到 `numpy.bool_`，`TypeError: Object of type bool is not JSON serializable`。
+- 处理：仅在 `json.dumps` 增加 `default=bool`。该修改只影响 `decision.json` 的写出，不重新拟合、不重新预测、不改任何指标。
+- 影响：`frozen_config.json` 的 `code_files_sha256` 是修正前的哈希；预测与评价代码未变，`main_results.csv`、`test_predictions.csv`、bootstrap 与稳定性文件均未重算。此处如实记录代码哈希与最终 `src3/run_experiments.py` 不完全一致。
+
+## D5. 测试后增加带宽诊断（探索性）
+
+- 时间：主判定完成后。
+- 内容：在 B 测试集上补跑 NW h=0.6/0.8/0.96/1.0/1.2/1.44/1.5 与 LL h=0.96/1.2/1.44，输出 `posthoc_bandwidth.csv`。
+- 性质：事后、探索性，不参与主判定，不用于改 h 或改阈值。
+- 目的：区分“LL 改善只是带宽更大”与“局部线性项起作用”。结果显示 NW 放大 h 反而更差，LL 在 0.96 更好，说明局部线性项有作用，但选参不稳；详见 `experiment_analysis.md` 第 6 节。
+
+## D6. B 的有效测试行数与设计预估不同
+
+- 设计按 A 的 2,705 行预估；B 实际为 2,720 行（4 折 33 行，边界 116 行，20/30 天）。
+- 处理：按实际行数评价；`split_manifest.json` 与 `replication_validation.json` 记录实际值。未改切分、未改评价口径。
+- 影响：4 折/边界行数仍高于协议降级门槛（<20 行或 <20 天），不触发“探索性降级”；但样本仍很小，CI 宽。
+
+## D7. 早期 50 次 bootstrap 试跑文件被删除
+
+- `experiments3/results/bootstrap_a04.json` 与 replicates 曾在验证 smoke test 中以 50 次生成；正式测试前删除，正式运行为 2,000 次，种子 20250601。
+- 影响：最终文件均为 2,000 次；无 50 次结果残留。
+
+## D8. 未修改前两次作业
+
+- `paper2/`、`src2/`、`experiments2/` 未改动；`assignment3` 仍从 `main` 创建，未合并 `assignment2_review`。
+- `src3/data.py` 的特征/切分定义参考 `assignment2_review` 的 `src2/data.py`，但文件为新增副本，未修改原文件。

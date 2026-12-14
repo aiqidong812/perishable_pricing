@@ -1,0 +1,23 @@
+{
+  "observed": {
+    "mae_ll": 4.0,
+    "mae_nw": 1.0,
+    "delta": 3.0,
+    "n_rows": 3,
+    "n_days": 2,
+    "rows_per_day": {
+      "d1": 2,
+      "d2": 1
+    }
+  },
+  "ci95": [
+    1.0,
+    7.0
+  ],
+  "p_one_sided": 1.0,
+  "n_boot": 20,
+  "n_rows_per_replicate": [
+    2,
+    4
+  ]
+}
