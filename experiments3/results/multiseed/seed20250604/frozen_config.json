@@ -1,0 +1,43 @@
+{
+  "data": {
+    "path": "data/processed/multiseed/log_seed20250604.csv",
+    "sha256": "0eea034aaca5a679db25b1e8b3d74d0418f0c41d8b3004a1bf78ce666581780f"
+  },
+  "split": {
+    "train": 10928,
+    "val": 2769,
+    "test": 2677
+  },
+  "features": {
+    "n_features": 35,
+    "kernel_cols": [
+      32,
+      33
+    ]
+  },
+  "nw": {
+    "h": 0.6
+  },
+  "ll": {
+    "h": 1.5,
+    "lambda_rel": 0.001,
+    "ridge_on_slopes_only": true
+  },
+  "thresholds": {
+    "four_fold_rel_reduction_min": 0.08,
+    "bootstrap_ci_upper_max": 0.0,
+    "four_fold_abs_bias_max": 3.3,
+    "five_six_mae_increase_max": 0.1,
+    "interior_mae_increase_max": 0.03,
+    "overall_mae_increase_max": 0.02,
+    "h_perturb_four_fold_change_max": 0.05,
+    "sku_direction_min": 6,
+    "sku_worsen_max": 0.2,
+    "perm_p_max": 0.05
+  },
+  "seed": 20250604,
+  "code_commit": "e9b8b9e663ecf5c12ca31674e78fb870e9046aa8",
+  "code_files_sha256": "770242806e3b7830cad9aba92f03d2587fc6292b4d2b1534a8e4f9c30ddd6b67",
+  "frozen_code_files_sha256": "9f39155403e1ec5c1322a8723e77cec01aa249592f63c866950352a32e2c0281",
+  "selection_rule": "min validation boundary MAE (a<=0.5); tie -> min overall MAE"
+}

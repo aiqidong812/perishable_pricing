@@ -1,4 +1,9 @@
-"""Create paper figures from frozen stage-4 result files (no refitting)."""
+"""Create paper figures from frozen stage-4 result files (no refitting).
+
+Figures 1--3 read `experiments3/results/`; Figure 4 reads the post-hoc
+multi-seed / fixed-bandwidth outputs under `experiments3/results/multiseed/`.
+Nothing is refitted here.
+"""
 from __future__ import annotations
 
 import json
@@ -83,5 +88,58 @@ for ax, subset, title in [(axes[0], "a04", "(a) a=0.4 (33 rows, 20 days)"),
 axes[0].legend([], frameon=False)
 fig.tight_layout()
 fig.savefig(FIG / "fig3_bootstrap.png", bbox_inches="tight")
+plt.close(fig)
+
+# Figure 4: post-hoc multi-seed check -- pooled effect by bandwidth (a) and
+# per-seed 4-fold relative improvement under selected vs fixed bandwidth (b)
+MS = RES / "multiseed"
+FH = MS / "fixed_h"
+pooled = pd.read_csv(FH / "pooled_by_h.csv", encoding="utf-8-sig")
+fixed = pd.read_csv(FH / "summary_fixed_h.csv", encoding="utf-8-sig")
+selh = pd.read_csv(MS / "summary.csv", encoding="utf-8-sig")
+m = fixed[["seed", "rel_reduction"]].merge(
+    selh[["seed", "h_ll", "rel_reduction"]], on="seed", suffixes=("_fixed", "_sel"))
+
+fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.85), gridspec_kw={"width_ratios": [1.0, 1.25]})
+ax = axes[0]
+labels = {"h0.8": "0.8", "h1.0": "1.0", "h1.2": "1.2", "h1.5": "1.5", "havg": "h-avg"}
+y = np.arange(len(pooled))[::-1]
+ax.errorbar(pooled.delta, y, xerr=[pooled.delta - pooled.ci95_lo, pooled.ci95_hi - pooled.delta],
+            fmt="o", color="#1f4e79", ecolor="#1f4e79", elinewidth=1.4, capsize=3, ms=5)
+ax.axvline(0, color="#b03a2e", ls="--", lw=1.1)
+thr = -0.08 * float(pooled.mae_nw.iloc[0])
+ax.axvline(thr, color="#7f8c8d", ls=":", lw=1.1)
+ax.text(thr, y.max() + 0.55, "8% improvement\n(Delta=-0.810)", ha="center", va="bottom",
+        fontsize=6.5, color="#555555")
+ax.set_yticks(y)
+ax.set_yticklabels([labels[k] for k in pooled.h])
+ax.set_ylim(y.min() - 0.6, y.max() + 1.55)
+ax.set_xlabel("Delta MAE (LL - NW), units/slot")
+ax.set_ylabel("Fixed bandwidth h")
+ax.set_title("(a) Pooled 10 seeds (268 rows, 183 clusters)", fontsize=9)
+ax.grid(axis="x", alpha=0.25)
+
+ax = axes[1]
+xs = np.arange(len(m))
+ax.plot(xs, m.rel_reduction_sel * 100, "o", mfc="white", mec="#7f8c8d", ms=5,
+        label="selected h (validation)")
+ax.plot(xs, m.rel_reduction_fixed * 100, "o", color="#1f4e79", ms=5,
+        label="fixed h=1.2")
+for xi, a, b in zip(xs, m.rel_reduction_sel * 100, m.rel_reduction_fixed * 100):
+    ax.plot([xi, xi], [a, b], color="#bbbbbb", lw=1.0, zorder=0)
+ax.axhline(0, color="#b03a2e", ls="--", lw=1.1)
+ax.axhline(8, color="#7f8c8d", ls=":", lw=1.1)
+ax.text(len(m) - 0.5, 9.2, "8% threshold", ha="right", va="bottom", fontsize=6.5, color="#555555")
+lo, hi = ax.get_ylim()
+ax.set_ylim(min(lo, -36), 22)
+ax.set_xticks(xs)
+ax.set_xticklabels([str(s)[-4:] for s in m.seed], rotation=60, fontsize=6.5)
+ax.set_xlabel("Seed (last four digits of 202506xx)")
+ax.set_ylabel("4-fold relative improvement (%)")
+ax.set_title("(b) Per-seed 4-fold relative improvement", fontsize=9)
+ax.grid(axis="y", alpha=0.25)
+ax.legend(frameon=False, fontsize=6.5, loc="upper left", handletextpad=0.2, borderaxespad=0.2)
+fig.tight_layout()
+fig.savefig(FIG / "fig3_multiseed.png", bbox_inches="tight")
 plt.close(fig)
 print("wrote", [str(p) for p in sorted(FIG.glob("fig3_*.png"))])

@@ -1,0 +1,47 @@
+{
+  "data": {
+    "path": "data/processed/version_c/bakery_pricing_log_C_seed20260701.csv",
+    "sha256": "43fc663372fdb3b33b47a3c4a735ba180dd143df5f6e0ae1cca3801b5e014d3c"
+  },
+  "split": {
+    "train": 8957,
+    "val": 2719
+  },
+  "features": {
+    "n_features": 35,
+    "kernel_cols": [
+      32,
+      33
+    ]
+  },
+  "nw": {
+    "h": 0.6
+  },
+  "ll": {
+    "h": 1.5,
+    "lambda_rel": 0.001,
+    "ridge_on_slopes_only": true
+  },
+  "thresholds": {
+    "four_fold_rel_reduction_min": 0.08,
+    "bootstrap_ci_upper_max": 0.0,
+    "four_fold_abs_bias_max": 3.3,
+    "five_six_mae_increase_max": 0.1,
+    "interior_mae_increase_max": 0.03,
+    "overall_mae_increase_max": 0.02,
+    "h_perturb_four_fold_change_max": 0.05,
+    "sku_direction_min": 6,
+    "sku_worsen_max": 0.2,
+    "perm_p_max": 0.05
+  },
+  "code_commit": "e9b8b9e663ecf5c12ca31674e78fb870e9046aa8",
+  "code_files_sha256": "44357678d8bb0ef4e3cc2c73fb7b6f794ad127cbf2d20ba07e76f3c5ce5eaa4a",
+  "selection_rule": "min validation boundary MAE (a<=0.5); tie -> min overall MAE",
+  "version": "C",
+  "decision_rules": {
+    "stability_aggregation": "3 items: item7 h_perturb; item8 = (sku_direction AND sku_max_worsen); item9 permutation_p; stability passes if >= 2 of 3 items pass",
+    "sku_evaluability": "an SKU is counted iff it has >= 1 a=0.4 test row; direction consistent iff delta_all_other < 0; require >= 6/8 and max delta_all_other <= 0.2; evaluable SKUs < 6 => fail (unassessable)",
+    "mc_seed": 20260701
+  },
+  "protocol_doc": "reports3/version_c_protocol.md"
+}

@@ -1,0 +1,41 @@
+{
+  "data": {
+    "path": "data/processed/multiseed/log_seed20250601.csv",
+    "sha256": "b57ae2ad4eb69770a82233da90c9b356de8f23d95b602d846d78c1d581df0e52"
+  },
+  "split": {
+    "train": 11085,
+    "val": 2779,
+    "test": 2720
+  },
+  "features": {
+    "n_features": 35,
+    "kernel_cols": [
+      32,
+      33
+    ]
+  },
+  "nw": {
+    "h": 0.6
+  },
+  "ll": {
+    "h": 1.2,
+    "lambda_rel": 0.001,
+    "ridge_on_slopes_only": true
+  },
+  "thresholds": {
+    "four_fold_rel_reduction_min": 0.08,
+    "bootstrap_ci_upper_max": 0.0,
+    "four_fold_abs_bias_max": 3.3,
+    "five_six_mae_increase_max": 0.1,
+    "interior_mae_increase_max": 0.03,
+    "overall_mae_increase_max": 0.02,
+    "h_perturb_four_fold_change_max": 0.05,
+    "sku_direction_min": 6,
+    "sku_worsen_max": 0.2,
+    "perm_p_max": 0.05
+  },
+  "seed": 20250601,
+  "code_files_sha256": "770242806e3b7830cad9aba92f03d2587fc6292b4d2b1534a8e4f9c30ddd6b67",
+  "selection_rule": "none; bandwidth fixed at 1.2 (the value B's validation set selected)"
+}

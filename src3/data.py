@@ -15,6 +15,30 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 ROOT = Path(__file__).resolve().parents[1]
 A_CSV = ROOT / "data" / "processed" / "bakery_pricing_log.csv"
 B_CSV = ROOT / "data" / "processed" / "bakery_pricing_log_seed20250601.csv"
+C_CSV = ROOT / "data" / "processed" / "version_c" / "bakery_pricing_log_C_seed20260701.csv"
+
+VERSION_DATA = {"A": A_CSV, "B": B_CSV, "C": C_CSV}
+VERSION_RESULTS = {
+    "B": ROOT / "experiments3" / "results",
+    "C": ROOT / "experiments3" / "results" / "version_c",
+}
+
+
+def csv_for(version: str = "B") -> Path:
+    """Data CSV for a pipeline version (default B, the frozen confirmation set)."""
+    return VERSION_DATA[version]
+
+
+def results_dir_for(version: str = "B") -> Path:
+    """Output directory for a pipeline version; version C never writes B's root dir."""
+    return VERSION_RESULTS[version]
+
+
+def config_for(version: str = "B") -> Path:
+    """Frozen-config path for a pipeline version."""
+    if version == "B":
+        return results_dir_for("B") / "frozen_config.json"
+    return results_dir_for(version) / f"frozen_config_{version}.json"
 
 LABEL = "demand_realized"
 CAT = ["store_id", "sku_id", "category", "slot_key", "weekday_key", "weather"]

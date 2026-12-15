@@ -1,0 +1,108 @@
+{
+  "version": "C",
+  "csv": "data/processed/version_c/bakery_pricing_log_C_seed20260701.csv",
+  "csv_sha256": "43fc663372fdb3b33b47a3c4a735ba180dd143df5f6e0ae1cca3801b5e014d3c",
+  "n_test_valid_rows": 4446,
+  "per_sku_a04_test": {
+    "BAG": 13,
+    "BGL": 14,
+    "CAK": 9,
+    "CRO": 15,
+    "DAN": 17,
+    "SAN": 6,
+    "SOU": 18,
+    "TOA": 24
+  },
+  "per_sku_boundary_test": {
+    "BAG": 53,
+    "BGL": 22,
+    "CAK": 22,
+    "CRO": 26,
+    "DAN": 23,
+    "SAN": 16,
+    "SOU": 28,
+    "TOA": 34
+  },
+  "gates": {
+    "G1_sku_coverage": {
+      "n_skus_with_a04_test": {
+        "value": 8,
+        "threshold": "== 8"
+      },
+      "n_skus_ge5_a04_test": {
+        "value": 8,
+        "threshold": ">= 6"
+      },
+      "total_a04_test": {
+        "value": 116,
+        "threshold": ">= 70"
+      },
+      "pass": true
+    },
+    "G2_effective_days": {
+      "a04_test_days": {
+        "value": 48,
+        "threshold": ">= 35"
+      },
+      "test_days": {
+        "value": 50
+      },
+      "degradation_rule_triggered": {
+        "value": false
+      },
+      "pass": true
+    },
+    "G3_boundary_rows": {
+      "boundary_test_rows": {
+        "value": 224,
+        "threshold": ">= 180"
+      },
+      "boundary_min_sku": {
+        "value": 16,
+        "threshold": ">= 10"
+      },
+      "pass": true
+    },
+    "G4_policy_structure": {
+      "heuristic_rows_at_a04": {
+        "value": 0,
+        "threshold": "== 0"
+      },
+      "heuristic_max_index": {
+        "value": 5,
+        "threshold": "== 5 (0.5)"
+      },
+      "action_prob_values": {
+        "value": [
+          0.0214,
+          0.8714
+        ],
+        "threshold": "[0.0214, 0.8714]"
+      },
+      "all_skus_min_discount_04": {
+        "value": true,
+        "threshold": "True"
+      },
+      "pass": true
+    },
+    "G5_calibration_vs_B": {
+      "waste_rate": {
+        "value": 0.0999,
+        "threshold": "[0.09, 0.12]",
+        "b_value": 0.1083
+      },
+      "stockout_row_share_valid": {
+        "value": 0.0994,
+        "threshold": "<= 0.11",
+        "b_value": 0.0883
+      },
+      "total_profit": {
+        "value": 446591.81,
+        "threshold": "[433602.52, 460423.30] (+-3% of B)",
+        "b_value": 447012.91
+      },
+      "pass": true
+    }
+  },
+  "overall_pass": true
+}

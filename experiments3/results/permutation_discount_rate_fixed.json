@@ -1,0 +1,18 @@
+{
+  "version": "B",
+  "kind": "post-hoc exploratory rerun (D12 fix); not part of frozen decision",
+  "permuted_column": {
+    "name": "discount_rate",
+    "index": 32
+  },
+  "n_rep": 200,
+  "mc_seed": 20250601,
+  "nw_h": 0.6,
+  "ll_h": 1.2,
+  "n_a04_test": 33,
+  "observed_gain": 0.6227991123586332,
+  "p_one_sided": 0.004975124378109453,
+  "null_mean": -0.06109141932868092,
+  "null_q95": 0.2887434947606979,
+  "null_sd": 0.20253317968635406
+}

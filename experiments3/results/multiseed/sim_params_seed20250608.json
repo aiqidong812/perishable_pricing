@@ -1,0 +1,185 @@
+{
+  "seed": 20250608,
+  "n_days": 180,
+  "date_start": "2024-03-01",
+  "date_end": "2024-08-27",
+  "stores": [
+    {
+      "id": "S1",
+      "demand_factor": 1.0
+    },
+    {
+      "id": "S2",
+      "demand_factor": 0.87
+    }
+  ],
+  "skus": [
+    {
+      "sku_id": "BAG",
+      "name": "法棍",
+      "category": "面包",
+      "list_price": 8.0,
+      "cost_ratio": 0.34,
+      "shelf_life_hours": 12,
+      "base_daily_demand": 55,
+      "elasticity": 1.6
+    },
+    {
+      "sku_id": "CRO",
+      "name": "可颂",
+      "category": "酥点",
+      "list_price": 7.0,
+      "cost_ratio": 0.32,
+      "shelf_life_hours": 24,
+      "base_daily_demand": 42,
+      "elasticity": 1.9
+    },
+    {
+      "sku_id": "TOA",
+      "name": "吐司",
+      "category": "面包",
+      "list_price": 15.0,
+      "cost_ratio": 0.37,
+      "shelf_life_hours": 48,
+      "base_daily_demand": 26,
+      "elasticity": 1.6
+    },
+    {
+      "sku_id": "SOU",
+      "name": "欧包",
+      "category": "面包",
+      "list_price": 22.0,
+      "cost_ratio": 0.36,
+      "shelf_life_hours": 48,
+      "base_daily_demand": 18,
+      "elasticity": 1.75
+    },
+    {
+      "sku_id": "DAN",
+      "name": "丹麦",
+      "category": "酥点",
+      "list_price": 9.0,
+      "cost_ratio": 0.33,
+      "shelf_life_hours": 24,
+      "base_daily_demand": 30,
+      "elasticity": 1.9
+    },
+    {
+      "sku_id": "BGL",
+      "name": "贝果",
+      "category": "面包",
+      "list_price": 6.0,
+      "cost_ratio": 0.3,
+      "shelf_life_hours": 24,
+      "base_daily_demand": 34,
+      "elasticity": 1.6
+    },
+    {
+      "sku_id": "SAN",
+      "name": "三明治",
+      "category": "三明治",
+      "list_price": 12.0,
+      "cost_ratio": 0.42,
+      "shelf_life_hours": 8,
+      "base_daily_demand": 38,
+      "elasticity": 2.2
+    },
+    {
+      "sku_id": "CAK",
+      "name": "蛋糕切块",
+      "category": "蛋糕",
+      "list_price": 18.0,
+      "cost_ratio": 0.35,
+      "shelf_life_hours": 36,
+      "base_daily_demand": 22,
+      "elasticity": 1.5
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": 1,
+      "start": 7,
+      "end": 9,
+      "demand_share": 0.16
+    },
+    {
+      "slot_id": 2,
+      "start": 9,
+      "end": 11,
+      "demand_share": 0.241
+    },
+    {
+      "slot_id": 3,
+      "start": 11,
+      "end": 13,
+      "demand_share": 0.24
+    },
+    {
+      "slot_id": 4,
+      "start": 13,
+      "end": 15,
+      "demand_share": 0.084
+    },
+    {
+      "slot_id": 5,
+      "start": 15,
+      "end": 17,
+      "demand_share": 0.0885
+    },
+    {
+      "slot_id": 6,
+      "start": 17,
+      "end": 19,
+      "demand_share": 0.113
+    },
+    {
+      "slot_id": 7,
+      "start": 19,
+      "end": 21,
+      "demand_share": 0.0735
+    }
+  ],
+  "discount_grid": [
+    1.0,
+    0.9,
+    0.8,
+    0.7,
+    0.6,
+    0.5,
+    0.4
+  ],
+  "behaviour_policy": {
+    "epsilon": 0.15,
+    "urgency_threshold": 0.3,
+    "urgency_weight": 0.55,
+    "stock_pressure_weight": 0.12,
+    "grid": [
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6,
+      0.5,
+      0.4
+    ]
+  },
+  "demand_model": {
+    "form": "NB(mu, k=12) with mu = base*store*slot_share*dow*season*weather*shock*price_effect",
+    "elasticity_by_category": {
+      "面包": 1.6,
+      "酥点": 1.9,
+      "三明治": 2.2,
+      "蛋糕": 1.5
+    },
+    "promo_visibility_lift": 0.12,
+    "daily_shock_sigma": 0.1,
+    "production_noise_sigma": 0.18,
+    "production_safety_range": [
+      0.12,
+      0.38
+    ]
+  },
+  "waste_definition": "expired during day + unsold at close (no carry-over)",
+  "margin_floor": 0.15,
+  "forecast_method": "expanding mean of prior days, prior fill on day 1"
+}
