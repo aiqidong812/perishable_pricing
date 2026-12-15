@@ -75,7 +75,10 @@ def bootstrap_pooled_day(df, pred_ll, pred_nw, subset="a04", n_boot=2000, seed=2
            "rows_per_day": {str(d): int((sub["date"] == d).sum()) for d in dates}}
     res = {"observed": obs,
            "ci95": [float(rep.delta.quantile(0.025)), float(rep.delta.quantile(0.975))],
+           # Fraction of bootstrap replicates with delta >= 0. It is NOT the
+           # tail probability of a null hypothesis test at the observed value.
            "p_one_sided": float((rep.delta >= 0).mean()),
+           "p_one_sided_definition": "Pr_boot(delta >= 0); not a classical p-value",
            "n_boot": int(n_boot),
            "n_rows_per_replicate": [int(rep.n_rows.min()), int(rep.n_rows.max())]}
     (out_dir / f"bootstrap_{subset}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -56,3 +56,25 @@
 - 现象：`tests/test_kernel.py` 的 `TestBootstrap` 用 `n_boot=20` 调用生产函数，函数默认写入 `experiments3/results/`，把正式的 2,000 次 `bootstrap_a04_replicates.csv` 覆盖成 20 行。`bootstrap_a04.json` 未被覆盖，仍是 2,000 次、n_boot=2000。
 - 处理：给 `bootstrap_pooled_day` 增加 `out_dir` 参数；测试改用 `tempfile.TemporaryDirectory()`，不再写生产目录。随后用冻结的 `test_predictions.csv` 重跑 `scripts/13_rebuild_bootstrap.py`，恢复 4 折与边界的 2,000 次 JSON/CSV；恢复后的 Δ、CI、p 与 `decision.json` 中的数值一致。
 - 影响：未重新拟合、未改预测、未改主结果；仅恢复被测试覆盖的明细文件。`src3/evaluate.py` 的代码哈希因此与 `frozen_config.json` 记录不同。
+
+## D10. 折扣置换检验修正置换列（测试后修正，主判定不变）
+
+- 时间：2026-12-15，B 测试与冻结判定完成之后。
+- 现象：`src3/run_experiments.py` 的 `--stage permutation` 取 `kernel_cols[1]=33`，对应标准化期初库存；按 `select_bandwidth.py` 的 `num_off+1=32`，折扣率才是 32。文件名 `permutation_discount.*`、论文 4.6 与 `experiment_analysis.md` 5.3 均写「置换折扣列」，解释与实现不符。
+- 处理：改为 `kernel_cols[0]`，固定种子 20250601 重跑 200 次重排；JSON 增加 `permuted_col`、`permuted_feature`、`p_resolution` 三个记录字段，便于核验。
+- 结果：零分布均值由 −0.3426 变为 −0.0611，95% 分位由 0.2638 变为 0.2887，最大值 0.5434 仍小于观测增益 0.6228；`p_one_sided` 仍为 0.004975（=1/201，200 次重排可达到的最小值）。`main_results.csv`、`test_predictions.csv`、bootstrap 与稳定性文件逐字节未变。
+- 影响：`decision.json` 的 `permutation_p` 与 `not_supported` 主判定不变；论文 4.6 与分析报告 5.3 改用新的零分布数字并说明分辨率下限。
+
+## D11. 同带宽归因补充实验与 A/B 双种子对照（探索性）
+
+- 时间：主判定完成后；A、B 均为仓库已有数据，未读取新的测试标签来源。
+- 内容：新增 `experiments3/scripts/14_same_bandwidth_ab.py`，用正式 `src3` 实现在 A 与 B 上按 $h\in\{0.6,0.96,1.2,1.44\}$ 评估 NW/LL，输出 `same_bandwidth_ab.csv`。
+- 性质：归因补充、探索性；不修改 `frozen_config.json`、`decision.json` 或任何冻结结果，不重选正式带宽、不调阈值、不重判主结论。
+- 结果：$h=0.6$ 时 LL 反而更差（4 折差 A +0.4195、B +0.5857）；$h\ge0.96$ 时 LL 在 4 折与整体上一致优于同带宽 NW，A/B 方向一致。正式方案的 4 折改善在两个种子上方向一致（A −9.0%、B −5.04%），整体口径反转（A 上 LL 好 0.0138，B 上差 0.0225）。
+- 影响：主判定仍为 `not_supported`；论文 4.7 与分析报告据此补归因、种子间稳定性与功效讨论。
+
+## D12. 冻结配置中的代码哈希明确为记录字段
+
+- 现象：`frozen_config.json` 的 `code_files_sha256` 与 `code_commit` 写入后从未在运行时校验；D4/D9 已如实记录测试后的代码哈希漂移。
+- 处理：新增 `--stage drift`，按与 `select_bandwidth.py` 相同的摘要算法打印冻结值与当前值；`--stage test`/`decision`/`all` 也打印该对照。字段定位为「记录用，不作运行时校验」，不阻断评价，避免留下一个看似生效、实际无效的冻结门禁。
+- 影响：无数值影响；当前摘要 `390334d5...` 与冻结值 `9f391554...` 不一致，原因见 D4/D9/D10。

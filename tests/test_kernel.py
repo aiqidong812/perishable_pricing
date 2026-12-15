@@ -95,5 +95,59 @@ class TestBootstrap(unittest.TestCase):
         self.assertEqual(r["observed"]["n_rows"], 3)
 
 
+class TestConsistency(unittest.TestCase):
+    """Guards for the three issues found in the assignment-3 audit."""
+
+    def setUp(self):
+        import json
+        self.ROOT = Path(__file__).resolve().parents[1]
+        self.cfg = json.loads((self.ROOT / "experiments3/results/frozen_config.json").read_text(encoding="utf-8"))
+
+    def test_permutation_uses_discount_column(self):
+        import json
+        from src3.data import A_CSV, NUM, build_matrices, load, splits
+        d = load(A_CSV)
+        tr, va, te = splits(d[d.action_valid == 1].copy())
+        Xtr, _, _, names = build_matrices(tr, va, te)
+        off = Xtr.shape[1] - len(NUM)
+        cols = tuple(self.cfg["features"]["kernel_cols"])
+        self.assertEqual(cols, (off + 1, off + 2))
+        self.assertEqual(names[cols[0]], "discount_rate")
+        self.assertEqual(names[cols[1]], "inventory_start")
+        src = (self.ROOT / "src3/run_experiments.py").read_text(encoding="utf-8")
+        self.assertIn('disc = cfg["features"]["kernel_cols"][0]', src)
+        perm = json.loads((self.ROOT / "experiments3/results/permutation_discount.json").read_text(encoding="utf-8"))
+        self.assertEqual(perm["permuted_col"], cols[0])
+        self.assertEqual(perm["permuted_feature"], "discount_rate")
+        self.assertAlmostEqual(perm["p_resolution"], 1.0 / (1 + perm["n_rep"]), places=12)
+
+    def test_same_bandwidth_ab_reproducible(self):
+        p = self.ROOT / "experiments3/results/same_bandwidth_ab.csv"
+        if not p.exists():
+            self.skipTest("attribution supplement not generated")
+        df = pd.read_csv(p, encoding="utf-8-sig")
+        for _, g in df.groupby(["data", "h"]):
+            self.assertEqual(set(g.model), {"NW", "LL"})
+        main = pd.read_csv(self.ROOT / "experiments3/results/main_results.csv",
+                           encoding="utf-8-sig").set_index("model")
+        nw = df[(df.data == "B") & (df.h == 0.6) & (df.model == "NW")].iloc[0]
+        ll = df[(df.data == "B") & (df.h == 1.2) & (df.model == "LL")].iloc[0]
+        self.assertAlmostEqual(nw["a04_MAE"], main.loc["NW", "a04_MAE"], places=10)
+        self.assertAlmostEqual(nw["overall_MAE"], main.loc["NW", "overall_MAE"], places=10)
+        self.assertAlmostEqual(ll["a04_MAE"], main.loc["LL", "a04_MAE"], places=10)
+        self.assertAlmostEqual(ll["overall_MAE"], main.loc["LL", "overall_MAE"], places=10)
+
+    def test_code_hash_is_a_record_not_a_gate(self):
+        from src3.run_experiments import code_digest, report_code_drift
+        cur = code_digest()
+        self.assertEqual(len(cur), 64)
+        # D4/D9/D10 document post-freeze code changes; the field is a record.
+        self.assertNotEqual(cur, self.cfg["code_files_sha256"])
+        out = report_code_drift(self.cfg)
+        self.assertEqual(out["role"], "record only; not a runtime gate")
+        self.assertEqual(out["current"], cur)
+        self.assertFalse(out["match"])
+
+
 if __name__ == "__main__":
     unittest.main()

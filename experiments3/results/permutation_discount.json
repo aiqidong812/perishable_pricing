@@ -2,6 +2,9 @@
   "observed_gain": 0.6227991123586332,
   "p_one_sided": 0.004975124378109453,
   "n_rep": 200,
-  "null_mean": -0.34259908994918786,
-  "null_q95": 0.26382293243833554
+  "null_mean": -0.06109141932868092,
+  "null_q95": 0.2887434947606979,
+  "permuted_col": 32,
+  "permuted_feature": "discount_rate",
+  "p_resolution": 0.004975124378109453
 }

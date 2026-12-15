@@ -3,6 +3,8 @@
 版本：v1（2026-12-14），阶段 4 开始前冻结；阶段 4 完成后仅作状态注记。
 适用分支：`assignment3`。B 已生成、模型已训练、B 测试集已一次性评价；本协议保留为阶段 4 的执行记录，实际结果见 `reports3/experiment_analysis.md` 与 `experiments3/results/decision.json`。
 
+状态注记（2026-12-15）：本轮优化未修改本协议、冻结配置、阈值或 `decision.json` 主判定。新增的同带宽 / A/B 双种子对照（`experiments3/scripts/14_same_bandwidth_ab.py`）属于探索性归因补充，不参与预注册判定；置换检验修正置换列、代码哈希字段定位、bootstrap 非负比例措辞均记录于 `reports3/deviations.md` D10--D12。
+
 ## 1. 目的与边界
 
 - 目的：在独立确认数据上检验“深折边界局部线性核（LL）相对固定带宽 NW 的边界偏差修正与稳定性”。

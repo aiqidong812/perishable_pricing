@@ -16,6 +16,7 @@
 | `scripts/pilots/04_local_quadratic.py` | 局部二次核（探索性） |
 | `scripts/pilots/05_partially_linear.py` | 块截距 + 全局斜率的部分线性核（探索性） |
 | `scripts/pilots/06_isotonic.py` | 七档保序核（探索性） |
+| `scripts/14_same_bandwidth_ab.py` | 同带宽 NW/LL 归因对照，A/B 双种子（探索性，不参与判定） |
 
 正式实验代码在 `src3/`：
 
@@ -27,6 +28,8 @@ python src3/run_experiments.py --stage test
 python src3/run_experiments.py --stage stability
 python src3/run_experiments.py --stage permutation
 python src3/run_experiments.py --stage decision
+python src3/run_experiments.py --stage drift          # 打印冻结与当前代码哈希对照（记录用）
+python experiments3/scripts/14_same_bandwidth_ab.py   # 探索性归因补充，不写冻结结果
 python -m unittest discover -s tests
 ```
 
@@ -43,11 +46,12 @@ python -m unittest discover -s tests
 | `results/bootstrap_a04.json` | 4 折合并行按日 bootstrap |
 | `results/bootstrap_boundary.json` | 边界（a≤0.5）合并行按日 bootstrap |
 | `results/stability_h.csv` | LL h=0.96/1.2/1.44 |
-| `results/sku_loo.csv` | SKU 留一 |
-| `results/permutation_discount.{json,csv}` | 折扣置换 200 次零分布 |
+| `results/sku_loo.csv` | 分 SKU 剔除式稳健性检查（不重训模型，只剔除相应预测行） |
+| `results/permutation_discount.{json,csv}` | 折扣率列置换 200 次零分布（$p$ 分辨率下限 1/201；D10 修正后重跑） |
 | `results/negative_controls.csv` | 自适应带宽与分块 LOO 负对照 |
 | `results/posthoc_bandwidth.csv` | 事后带宽诊断（探索性） |
 | `results/decision.json` | 冻结判定：`not_supported` |
+| `results/same_bandwidth_ab.csv` | 同带宽归因对照，A/B 双种子（探索性，不参与判定） |
 | `results/test_diagnostics.json` | 分档 ESS、逐日 4 折误差、ESS-误差相关 |
 
 阶段 2 的探索见 `reports3/research_problem_validation.md`；阶段 4 的完整分析见 `reports3/experiment_analysis.md`。试点结果只用于方向判断，不是最终实验。

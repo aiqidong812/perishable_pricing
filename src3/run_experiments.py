@@ -25,6 +25,31 @@ CFG = OUT / "frozen_config.json"
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def code_digest():
+    """Same digest as select_bandwidth.py writes into frozen_config.json."""
+    return hashlib.sha256(b"".join(p.read_bytes()
+                                   for p in sorted((ROOT / "src3").glob("*.py")))).hexdigest()
+
+
+def report_code_drift(cfg):
+    """The frozen code hash is a record, not a runtime gate (see deviations D4/D9).
+
+    Test-side fixes after the freeze changed src3/run_experiments.py and
+    src3/evaluate.py without touching prediction behaviour. Blocking on the hash
+    would make the published pipeline unrunnable, so the comparison is reported
+    explicitly and can be checked with --stage drift.
+    """
+    frozen = cfg.get("code_files_sha256")
+    current = code_digest()
+    same = frozen == current
+    print(f"code hash: frozen={frozen} current={current} match={same}")
+    if not same:
+        print("code hash differs from the frozen record (recorded in deviations.md D4/D9); "
+              "prediction behaviour unchanged, evaluation is not blocked.")
+    return {"frozen": frozen, "current": current, "match": same,
+            "role": "record only; not a runtime gate"}
+
+
 def row(model, df, pred, diag=None):
     s = group_summary(df, pred)
     s["model"] = model
@@ -40,8 +65,13 @@ def main(stage):
         subprocess.run([sys.executable, str(ROOT / "src3" / "select_bandwidth.py")], check=True)
         return
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
+    if stage == "drift":
+        report_code_drift(cfg)
+        return
     if sha(B_CSV) != cfg["data"]["sha256"]:
         raise SystemExit("B hash mismatch; refusing to evaluate")
+    if stage in ("all", "test", "decision"):
+        report_code_drift(cfg)
     d = load(B_CSV)
     v = d[d.action_valid == 1].copy()
     tr, va, te = splits(v)
@@ -105,7 +135,9 @@ def main(stage):
         rng = np.random.default_rng(20250601)
         keys = _block_key(tr)
         ytr = tr[LABEL].values
-        disc = cfg["features"]["kernel_cols"][1]
+        # kernel_cols = (standardised discount_rate, standardised inventory_start).
+        # The null must destroy the price signal, so permute the first column.
+        disc = cfg["features"]["kernel_cols"][0]
         col = int(disc)
         a04 = te["discount_rate"].values == 0.4
         yte = te[LABEL].values
@@ -127,7 +159,9 @@ def main(stage):
             OUT / "permutation_discount.csv", index=False, encoding="utf-8-sig")
         (OUT / "permutation_discount.json").write_text(json.dumps(
             {"observed_gain": obs_gain, "p_one_sided": pval, "n_rep": int(len(reps)),
-             "null_mean": float(reps.mean()), "null_q95": float(np.quantile(reps, 0.95))},
+             "null_mean": float(reps.mean()), "null_q95": float(np.quantile(reps, 0.95)),
+             "permuted_col": col, "permuted_feature": names[col],
+             "p_resolution": 1.0 / (1 + len(reps))},
             ensure_ascii=False, indent=2), encoding="utf-8")
         print("permutation p =", pval, "observed gain =", obs_gain)
 
@@ -180,6 +214,7 @@ def make_decision(cfg):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", default="test", choices=["select", "test", "stability", "permutation", "decision", "all"])
+    ap.add_argument("--stage", default="test",
+                    choices=["select", "test", "stability", "permutation", "decision", "drift", "all"])
     a = ap.parse_args()
     main(a.stage)
