@@ -17,6 +17,10 @@
 | `scripts/pilots/05_partially_linear.py` | 块截距 + 全局斜率的部分线性核（探索性） |
 | `scripts/pilots/06_isotonic.py` | 七档保序核（探索性） |
 | `scripts/14_same_bandwidth_ab.py` | 同带宽 NW/LL 归因对照，A/B 双种子（探索性，不参与判定） |
+| `scripts/20_multiseed.py` | 10 个种子各自独立重走冻结流程（事后探索性） |
+| `scripts/21_fixed_bandwidth.py` | 固定 $h=1.2$ 重跑与按带宽池化（事后探索性） |
+| `scripts/22_c_acceptance_gates.py` | 版本 C 打开测试前的 G1--G5 验收 |
+| `scripts/23_permutation_discount_rate_fixed.py` | 按特征名置换折扣率，B/C 各重跑 200 次（D15） |
 
 正式实验代码在 `src3/`：
 
@@ -30,6 +34,19 @@ python src3/run_experiments.py --stage permutation
 python src3/run_experiments.py --stage decision
 python src3/run_experiments.py --stage drift          # 打印冻结与当前代码哈希对照（记录用）
 python experiments3/scripts/14_same_bandwidth_ab.py   # 探索性归因补充，不写冻结结果
+
+# 版本 C（独立目录，不覆盖 B 的任何冻结结果）
+python src3/simulate_c.py
+python experiments3/scripts/22_c_acceptance_gates.py
+python src3/select_bandwidth.py --version C
+python src3/run_experiments.py --stage all --version C
+python src3/run_experiments.py --stage decision --version C
+
+# 事后多种子复核与固定带宽诊断（探索性）
+python src3/simulate_multiseed.py
+python experiments3/scripts/20_multiseed.py
+python experiments3/scripts/21_fixed_bandwidth.py
+python experiments3/scripts/23_permutation_discount_rate_fixed.py
 python -m unittest discover -s tests
 ```
 
@@ -53,5 +70,8 @@ python -m unittest discover -s tests
 | `results/decision.json` | 冻结判定：`not_supported` |
 | `results/same_bandwidth_ab.csv` | 同带宽归因对照，A/B 双种子（探索性，不参与判定） |
 | `results/test_diagnostics.json` | 分档 ESS、逐日 4 折误差、ESS-误差相关 |
+| `results/permutation_discount_rate_fixed.{json,csv}` | 按特征名置换折扣率的 B 侧复核（D15） |
+| `results/multiseed/` | 10 种子逐种子结果、固定带宽重跑、按带宽池化；协议见 `reports3/multiseed_protocol.md` |
+| `results/version_c/` | 版本 C 的冻结配置、一次性结果、判定与验收门；协议见 `reports3/version_c_protocol.md` |
 
-阶段 2 的探索见 `reports3/research_problem_validation.md`；阶段 4 的完整分析见 `reports3/experiment_analysis.md`。试点结果只用于方向判断，不是最终实验。
+阶段 2 的探索见 `reports3/research_problem_validation.md`；阶段 4 的完整分析见 `reports3/experiment_analysis.md`；十种子复核、版本 C 与置换列同步修正见该文件第 13--15 节。试点结果只用于方向判断，不是最终实验；`results/multiseed/` 与 `results/version_c/` 均不改变 B 的冻结判定。

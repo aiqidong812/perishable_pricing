@@ -1,9 +1,11 @@
-"""Validation-only selection of LL bandwidth; writes frozen_config.json.
+"""Validation-only selection of LL bandwidth; writes the version's frozen config.
 
-Reads B train/val only. Does not build or touch B test rows.
+Reads train/val only (data B by default; `--version C` selects data version C).
+Does not build or touch test rows.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import subprocess
@@ -14,7 +16,8 @@ import pandas as pd
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src3.data import B_CSV, LABEL, NUM, fit_encoder, load, splits, transform
+from src3.data import (LABEL, NUM, config_for, csv_for, fit_encoder, load,
+                       results_dir_for, splits, transform)
 from src3.kernel import KernelNW, LocalLinear
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +37,13 @@ THRESHOLDS = {
     "perm_p_max": 0.05,
 }
 
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--version", choices=["B", "C"], default="B")
+VERSION = _ap.parse_args().version
+CSV = csv_for(VERSION)
+OUT = results_dir_for(VERSION)
+OUT.mkdir(parents=True, exist_ok=True)
+
 
 def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -52,7 +62,7 @@ def summarize(df, pred):
     return out
 
 
-d = load(B_CSV)
+d = load(CSV)
 v = d[d.action_valid == 1].copy()
 tr, va, _ = splits(v)
 ohe, sc = fit_encoder(tr)
@@ -79,7 +89,7 @@ sel.to_csv(OUT / "selection.csv", index=False, encoding="utf-8-sig")
 cand = sel[sel.model == "LL"].sort_values(["boundary", "overall"])
 best = cand.iloc[0]
 config = {
-    "data": {"path": str(B_CSV.relative_to(ROOT)).replace("\\", "/"), "sha256": sha(B_CSV)},
+    "data": {"path": str(CSV.relative_to(ROOT)).replace("\\", "/"), "sha256": sha(CSV)},
     "split": {"train": int(len(tr)), "val": int(len(va))},
     "features": {"n_features": int(Xtr.shape[1]), "kernel_cols": list(cols)},
     "nw": {"h": 0.6},
@@ -90,6 +100,17 @@ config = {
                                                  for p in sorted((ROOT / "src3").glob("*.py")))).hexdigest(),
     "selection_rule": "min validation boundary MAE (a<=0.5); tie -> min overall MAE",
 }
-(OUT / "frozen_config.json").write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
+if VERSION != "B":
+    config["version"] = VERSION
+    config["decision_rules"] = {
+        "stability_aggregation": "3 items: item7 h_perturb; item8 = (sku_direction AND sku_max_worsen); "
+                                 "item9 permutation_p; stability passes if >= 2 of 3 items pass",
+        "sku_evaluability": "an SKU is counted iff it has >= 1 a=0.4 test row; direction consistent iff "
+                            "delta_all_other < 0; require >= 6/8 and max delta_all_other <= 0.2; "
+                            "evaluable SKUs < 6 => fail (unassessable)",
+        "mc_seed": 20260701,
+    }
+    config["protocol_doc"] = "reports3/version_c_protocol.md"
+config_for(VERSION).write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
 print(sel.round(4).to_string(index=False))
-print("selected LL h =", best.h, "| boundary =", round(float(best.boundary), 4))
+print("selected LL h =", best.h, "| boundary =", round(float(best.boundary), 4), "| version =", VERSION)

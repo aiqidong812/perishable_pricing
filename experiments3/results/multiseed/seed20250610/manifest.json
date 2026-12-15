@@ -1,0 +1,46 @@
+{
+  "seed": 20250610,
+  "path": "data/processed/multiseed/log_seed20250610.csv",
+  "sha256": "deeda95f30ff686601ccd035d02a0b94fcf63500edc9221055e26c9a391754d4",
+  "rows": 20160,
+  "columns": 38,
+  "missing_cells": 0,
+  "duplicate_keys": 0,
+  "rows_per_group_min": 7,
+  "rows_per_group_max": 7,
+  "split_counts": {
+    "train": 13440,
+    "val": 3360,
+    "test": 3360
+  },
+  "valid_rows_by_split": {
+    "train": 11008,
+    "test": 2762,
+    "val": 2723
+  },
+  "date_min": "2024-03-01",
+  "date_max": "2024-08-27",
+  "units_produced": 102828,
+  "units_sold": 91870,
+  "units_waste": 10958,
+  "discount_share_valid": {
+    "0.4": 0.01031,
+    "0.5": 0.03086,
+    "0.6": 0.04359,
+    "0.7": 0.05893,
+    "0.8": 0.09137,
+    "0.9": 0.23774,
+    "1.0": 0.52719
+  },
+  "checks": {
+    "rows_20160": true,
+    "columns_38": true,
+    "no_missing": true,
+    "no_duplicate_keys": true,
+    "seven_rows_per_group": true,
+    "split_13440_3360_3360": true,
+    "accounting_zero": true,
+    "same_calendar": true
+  },
+  "all_checks_pass": true
+}

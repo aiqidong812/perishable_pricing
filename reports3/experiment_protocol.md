@@ -3,7 +3,7 @@
 版本：v1（2026-12-14），阶段 4 开始前冻结；阶段 4 完成后仅作状态注记。
 适用分支：`assignment3`。B 已生成、模型已训练、B 测试集已一次性评价；本协议保留为阶段 4 的执行记录，实际结果见 `reports3/experiment_analysis.md` 与 `experiments3/results/decision.json`。
 
-状态注记（2026-12-15）：本轮优化未修改本协议、冻结配置、阈值或 `decision.json` 主判定。新增的同带宽 / A/B 双种子对照（`experiments3/scripts/14_same_bandwidth_ab.py`）属于探索性归因补充，不参与预注册判定；置换检验修正置换列、代码哈希字段定位、bootstrap 非负比例措辞均记录于 `reports3/deviations.md` D10--D12。
+状态注记（2026-12-15）：本轮优化未修改本协议、冻结配置、阈值或 `decision.json` 主判定。新增的同带宽 / A/B 双种子对照（`experiments3/scripts/14_same_bandwidth_ab.py`）属于探索性归因补充，不参与预注册判定；置换检验修正置换列、代码哈希字段定位、bootstrap 非负比例措辞均记录于 `reports3/deviations.md` D10--D12。第二轮合并的十种子复核（`20_multiseed.py`、`21_fixed_bandwidth.py`）属事后探索、版本 C（`22_c_acceptance_gates.py`、`--version C`）为独立预注册复制，两者的配置、结果与判定分别存放在 `experiments3/results/multiseed/` 与 `results/version_c/`，均不改写本协议或 B 的 `decision.json`；见 D13--D15。
 
 ## 1. 目的与边界
 

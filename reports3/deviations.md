@@ -77,4 +77,24 @@
 
 - 现象：`frozen_config.json` 的 `code_files_sha256` 与 `code_commit` 写入后从未在运行时校验；D4/D9 已如实记录测试后的代码哈希漂移。
 - 处理：新增 `--stage drift`，按与 `select_bandwidth.py` 相同的摘要算法打印冻结值与当前值；`--stage test`/`decision`/`all` 也打印该对照。字段定位为「记录用，不作运行时校验」，不阻断评价，避免留下一个看似生效、实际无效的冻结门禁。
-- 影响：无数值影响；当前摘要 `390334d5...` 与冻结值 `9f391554...` 不一致，原因见 D4/D9/D10。
+- 影响：无数值影响；`--stage drift` 可随时打印冻结值与当前摘要，两者不一致的原因见 D4/D9/D10/D14。
+
+## D13. 稳定性聚合规则在设计文档与判定代码间不一致（仅记录，不改 B 判定）
+
+- 事实：`research_design.md` §10 与 `experiment_protocol.md` §10 写「稳定性 7–9 至少满足 2 项」，而 B 的 `make_decision` 把稳定性实现为四个 check 全过，且把第 8 项拆成 `sku_direction` 与 `sku_max_worsen` 两个 check。
+- 处理：B 的 `decision.json` 维持原样（主判定已失败，总体结论不受影响），不重算、不改写。
+- 影响：版本 C 协议在打开 C 测试前写死按文档口径「第 7/8/9 项中 $\ge2$ 项通过，第 8 项 = 方向一致且最大恶化 $\le0.2$」，并同步实现判定代码；见 `reports3/dataset_c_design.md` 第 7 节与 `reports3/version_c_protocol.md`。
+
+## D14. 版本 C 切换改动共享脚本（B 的行为与产物不变，代码快照哈希漂移）
+
+- 时间：C 数据通过 G1--G5 之后、打开 C 测试之前。
+- 改动：`src3/data.py` 增加 `C_CSV`、`csv_for`、`results_dir_for`、`config_for`；`src3/select_bandwidth.py` 与 `src3/run_experiments.py` 增加 `--version {B,C}`（默认 B）。B 仍读写 `experiments3/results/` 与 `frozen_config.json`，NW $h=0.6$、bootstrap/置换种子 20250601、阈值表、选择规则与判定聚合（四个 check 全过）均不变；C 读写 `experiments3/results/version_c/` 与 `frozen_config_C.json`，种子 20260701，按 C 协议的两处口径实现（SKU 可评价定义、稳定性三项 $\ge2$）。
+- 防覆盖：调用 `bootstrap_pooled_day` 时显式传 `out_dir=OUT`，`make_decision` 接收 `version`，两者只写各自版本目录；A/B 数据 CSV 与 B 的冻结结果文件未被修改。
+- 影响：`frozen_config.json` 与 `frozen_config_C.json` 的 `code_files_sha256` 对应各自冻结时的代码快照，此后哈希漂移只作记录（性质同 D4、D12），由 `--stage drift` 报告，不阻断评价。
+
+## D15. 多种子与版本 C 侧置换列的同步修正（事后探索性）
+
+- 背景：D10 已在 B 主线把置换列由 `kernel_cols[1]=33`（库存）改为折扣率；同一错误也存在于 `experiments3/scripts/20_multiseed.py`、`21_fixed_bandwidth.py` 与版本 C 的冻结置换文件。
+- 处理：三处生产/复核脚本统一改为按特征名取列 `col = names.index("discount_rate")` 并断言 `col == kernel_cols[0]`；B 主线继续由 `--stage permutation` 产出 `permutation_discount.*`（D10 已重跑）。新增 `experiments3/scripts/23_permutation_discount_rate_fixed.py`，按各自冻结协议对 B 与 C 各重跑一次 200 次重排，写入独立的 `permutation_discount_rate_fixed.{json,csv}`，不改任何冻结判定文件。
+- 结果：B 观测增益 0.6228、零分布均值 $-0.0611$、95\% 分位 0.2887、$p=0.004975$；C 观测增益 0.2421、均值 $-0.0245$、95\% 分位 0.1539、$p=0.004975$（原错误列 $p=0.6418$）。两者 $p$ 均为 $1/201$ 的分辨率下限。
+- 影响：C 的 `decision.json` 保留更正前的置换项数值（item9 记 $p=0.6418$ 未过）；按修正值重算，稳定性三项为 item7 失败、item8 通过、item9 通过（2/3，按 C 协议应为通过），但主判据（4 折相对改善 3.30\%、CI 上界 +0.1493）与非劣性（内部 +0.0912、整体 +0.0816）仍失败，判定不变。10 种子与固定带宽复核的历史 `perm_p` 字段为旧列口径，未重跑，后续分析不再引用其数值。

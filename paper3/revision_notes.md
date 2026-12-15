@@ -1,11 +1,11 @@
 # Assignment 3 论文与实验优化说明
 
-本轮按 `assignment3_优化任务书.md` 的审查意见修改。主判定仍为 `not_supported`，`frozen_config.json`、`decision.json`、`main_results.csv`、`test_predictions.csv` 与所有 bootstrap/稳定性结果均未改动；改动涉及论文表达与结构、两处口径修正、一个归因补充实验，以及文档和测试一致性。逐项前后差异见 `reports3/deviations.md` D10--D12。
+本轮按 `assignment3_优化任务书.md` 的审查意见修改。主判定仍为 `not_supported`，`frozen_config.json`、`decision.json`、`main_results.csv`、`test_predictions.csv` 与所有 bootstrap/稳定性结果均未改动；改动涉及论文表达与结构、两处口径修正、一个归因补充实验，以及文档和测试一致性。逐项前后差异见 `reports3/deviations.md` D10--D12；第二轮合并多种子与版本 C 见本文第 5 节及 D13--D15。
 
 ## 1. 呼应作业题目
 
 - 标题与副标题改为聚焦「核方法的变形」与「所提供数据」，删去以项目推进为主线的副标题。
-- 新增 1.2「既往需求与核方法性质的对应」：把可追溯性（ESS 7.10、最大权重 0.6083）、局部异质（8 SKU × 7 时段、47.65% 单价格点）、稀疏区间的偏差可诊断（33 行、1.21%）、变形可控四条需求逐条挂到数据事实上；1.3 三次作业回顾与 1.4 四层框架（图 1 缩到 0.82\textwidth）压缩，腾出篇幅。
+- 新增 1.2「既往需求与核方法性质的对应」：把可追溯性（ESS 7.10、最大权重 0.6083）、局部异质（8 SKU × 7 时段、47.65% 单价格点）、稀疏区间的偏差可诊断（33 行、1.21%）、变形可控四条需求逐条挂到数据事实上；1.3 三次作业回顾与 1.4 四层框架压缩，腾出篇幅（框架图当时缩小保留，第二轮改为文字表述）。
 - 2.3 改名为「为什么用核方法处理这份数据」，从折扣档离散、35 维特征中 31 维 one-hot、SKU/时段异质、无法识别全局弹性四个数据事实正面回答，不再只论证「为了归因干净」。
 - 新增 3.5「变形的候选与筛选」与表：把仓库里已有、原先只写在 `reports3/` 的五类变形（逐点 kNN 距离带宽、分块 LOO、局部二次、部分线性、保序核、局部线性）在正文并列，按「为检验 X 做了 A，结果 B，故选 C」组织。
 - 第 5 节改为「结论」，以三条判断和一条定价主张开头，原四小节回顾/限制/路线压缩为 5.1 一小节。
@@ -29,3 +29,14 @@
 - `src3/run_experiments.py` 新增 `--stage drift`，用与 `select_bandwidth.py` 相同的摘要算法打印冻结与当前代码哈希；`code_files_sha256` 明确为记录字段而非运行时门禁（D4/D9 已记录漂移，阻断会让已发布流程不可运行）。
 - `experiments3/README.md`、`reports3/deviations.md`、`reports3/experiment_analysis.md` 同步补充脚本、结果、命令与三节分析；`tests/test_kernel.py` 补三条断言。
 - `main.pdf` 经本机 TeX Live 2025 XeLaTeX 两次编译：单栏、A4、15 页，无未定义引用，仅两处 Underfull \hbox 排版提示。
+
+
+## 5. 第二轮：合并 `assignment3_multiseed` 的多种子与版本 C 成果
+
+本轮把队友在分叉分支上完成的两组实验合入 `assignment3`。基底仍是第一轮重构后的论文，`frozen_config.json`、`decision.json`、`main_results.csv`、`test_predictions.csv` 与 B 的 bootstrap/稳定性结果逐字节未变；`not_supported` 主判定不变。
+
+- 实验资产：`experiments3/results/multiseed/`（10 种子、固定带宽重跑与池化）、`results/version_c/`（版本 C 冻结与一次性评价）、`scripts/20--23`、`src3/simulate_multiseed.py`、`src3/simulate_c.py`、6 份协议/差异报告、`paper3/figures/fig3_multiseed.png` 与两处数据目录，全部合入。
+- 代码合并：`src3/data.py`、`select_bandwidth.py`、`run_experiments.py` 采用含 `--version {B,C}` 的版本以支持 C 复现，同时补回第一轮的 `--stage drift`、`report_code_drift`、置换列按特征名断言与 `p_resolution` 字段；`src3/evaluate.py` 补回 `p_one_sided_definition`。`tests/test_kernel.py` 的置换列断言改为按特征名与一致性校验。
+- 论文新增 4.8「十种子复核：把样本不足与效应大小分开」与 4.9「版本 C：补齐 SKU 覆盖后的预注册复制」，正文给出池化表、C 主结果表与多种子图各一，逐种子 10 行表由图 4(b) 承载以避免信息重复。摘要、定价规则、讨论与局限、结论、后续路线同步接到新证据：8% 门槛被排除、效应停在 ±3%、内部档代价在独立样本与 C 上重复出现，护栏不因换种子或扩同类样本而放宽。
+- 篇幅：新增约 3 页内容靠去重与排版压缩腾出——删与 1.4 节文字重复的四层框架 TikZ 图、逐种子表改由图承载、四张图统一收窄、行距与段距回调、参考文献字号收紧、末页用 `\enlargethispage` 收束。XeLaTeX 两次编译仍为单栏 A4 **15 页**，无未定义引用、无 Overfull。
+- 文档：`experiment_analysis.md` 新增 13--15 节；`deviations.md` 追加 D13--D15 并把两套 D10--D12 的编号冲突消解；`experiments3/README.md`、`paper3/README.md`、本报告与根目录 README 同步。

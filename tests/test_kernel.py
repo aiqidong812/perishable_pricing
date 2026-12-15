@@ -115,7 +115,8 @@ class TestConsistency(unittest.TestCase):
         self.assertEqual(names[cols[0]], "discount_rate")
         self.assertEqual(names[cols[1]], "inventory_start")
         src = (self.ROOT / "src3/run_experiments.py").read_text(encoding="utf-8")
-        self.assertIn('disc = cfg["features"]["kernel_cols"][0]', src)
+        self.assertIn('col = names.index("discount_rate")', src)
+        self.assertIn('if col != int(cols[0])', src)
         perm = json.loads((self.ROOT / "experiments3/results/permutation_discount.json").read_text(encoding="utf-8"))
         self.assertEqual(perm["permuted_col"], cols[0])
         self.assertEqual(perm["permuted_feature"], "discount_rate")
@@ -147,6 +148,48 @@ class TestConsistency(unittest.TestCase):
         self.assertEqual(out["role"], "record only; not a runtime gate")
         self.assertEqual(out["current"], cur)
         self.assertFalse(out["match"])
+
+    def test_multiseed_assets(self):
+        """Ten-seed post-hoc check: verdicts and the pooled h=1.2 effect."""
+        import json
+        res = self.ROOT / "experiments3/results"
+        summary = pd.read_csv(res / "multiseed/summary.csv", encoding="utf-8-sig")
+        self.assertEqual(len(summary), 10)
+        self.assertEqual(set(summary.verdict), {"not_supported"})
+        rate = json.loads((res / "multiseed/pass_rate.json").read_text(encoding="utf-8"))
+        self.assertEqual(rate["verdict_counts"], {"not_supported": 10})
+        pooled = pd.read_csv(res / "multiseed/fixed_h/pooled_by_h.csv",
+                             encoding="utf-8-sig").set_index("h")
+        self.assertEqual(int(pooled.loc["h1.2", "n_a04"]), 268)
+        self.assertAlmostEqual(pooled.loc["h1.2", "delta"], 0.0334, places=3)
+        self.assertGreater(pooled.loc["h1.2", "ci95_hi"], 0)   # 8% gate excluded, not crossed
+        self.assertLess(pooled.loc["h1.5", "delta"], 0)
+
+    def test_version_c_result(self):
+        """Version C: coverage repaired, verdict unchanged."""
+        import json
+        d = json.loads((self.ROOT / "experiments3/results/version_c/decision.json").read_text(
+            encoding="utf-8"))
+        self.assertEqual(d["verdict"], "not_supported")
+        self.assertEqual(d["evaluable_skus"], 8)
+        self.assertEqual(d["ll_h"], 1.5)
+        self.assertFalse(d["primary_pass"])
+        gates = json.loads((self.ROOT / "experiments3/results/version_c/c_acceptance_gates.json").read_text(
+            encoding="utf-8"))
+        self.assertEqual(gates["gates"]["G1_sku_coverage"]["n_skus_with_a04_test"]["value"], 8)
+        self.assertEqual(gates["n_test_valid_rows"], 4446)
+
+    def test_permutation_rate_fixed_both_versions(self):
+        """D15: discount-rate permutation was rerun for B and C without rewriting verdicts."""
+        import json
+        res = self.ROOT / "experiments3/results"
+        for rel in ("permutation_discount_rate_fixed.json",
+                    "version_c/permutation_discount_rate_fixed.json"):
+            p = res / rel
+            self.assertTrue(p.exists(), rel)
+            j = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual(j["permuted_column"]["name"], "discount_rate")
+            self.assertAlmostEqual(j["p_one_sided"], 1.0 / 201, places=10)
 
 
 if __name__ == "__main__":

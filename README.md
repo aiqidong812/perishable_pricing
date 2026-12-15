@@ -2,7 +2,7 @@
 
 主题：从真实数据校准的需求与库存仿真，到局部化需求估计、核方法变形与动态定价决策评价
 
-本仓库包含三次课程作业的可复现材料：两个真实数据源、校准仿真定价日志（20,160 行 × 38 列）及其同生成器换种子的确认数据 B、三次作业各自的代码/实验/论文，以及数据字典与校验报告。当前分支 `assignment3` 的第三次作业论文为 `paper3/main.pdf`（15 页、单栏、XeLaTeX），冻结协议的主判定为 `not_supported`；前两次作业成果保留不动。固定随机种子 20240301（A）/ 20250601（B），重跑可逐列复现。
+本仓库包含三次课程作业的可复现材料：两个真实数据源、校准仿真定价日志（20,160 行 × 38 列）及其同生成器换种子的确认数据 B、十种子复核数据与版本 C 数据、三次作业各自的代码/实验/论文，以及数据字典与校验报告。当前分支 `assignment3` 的第三次作业论文为 `paper3/main.pdf`（15 页、单栏、XeLaTeX），冻结协议的主判定为 `not_supported`；前两次作业成果保留不动。固定随机种子 20240301（A）/ 20250601（B）/ 20260701（C），重跑可逐列复现。
 
 ## 1. 目录结构
 
@@ -22,6 +22,8 @@ perishable_pricing/
 │       ├── price_variation.json   # 价格变动检验（证明无法识别弹性）
 │       ├── review_check.json      # 审阅意见的逐条复核输出
 │       ├── refs_meta.json         # 参考文献元数据核验
+│       ├── multiseed/            # 10 个同构种子的经营日志（20250601--20250610）
+│       ├── version_c/            # 版本 C 日志（种子 20260701，50 天测试期）
 │       └── tables/
 │           ├── data_dictionary.csv # 37 行字段字典（含用途列）
 │           ├── sku_summary.csv     # 分 SKU 描述统计
@@ -49,7 +51,7 @@ perishable_pricing/
 ├── src3/                         # 第三次作业：核方法实现与冻结评价流程
 ├── experiments3/
 │   ├── scripts/                  # 审计、试点、诊断与归因补充脚本
-│   └── results/                  # 冻结配置、逐点预测、bootstrap 与判定
+│   └── results/                  # 冻结配置、逐点预测、bootstrap、判定、multiseed/ 与 version_c/
 ├── paper3/                       # 第三次作业论文（main.tex / main.pdf / 图）
 ├── reports3/                     # 实验协议、偏差记录、分析与研究问题验证
 ├── tests/                        # 核实现、无泄漏、bootstrap 与一致性测试
@@ -133,7 +135,7 @@ xelatex main.tex                                       # 第二遍解析交叉�
 仿真器使用固定种子 `20240301`，重复运行结果一致。若需重新下载真实数据，
 使用第 2 节 URL，并保证文件名为 `french_bakery.csv` 与 `store_daily.csv`。
 
-第三次作业的运行入口与依赖见 `experiments3/README.md`（Python 3.11+、numpy、pandas、scipy、scikit-learn、matplotlib；TeX Live 2025 XeLaTeX）。确认数据 B 由 `src3/simulate_replication.py` 以种子 20250601 生成，与 A 的生成器差异见 `reports3/replication_sim_diff.md`（UTF-16）。测试用 `python -m unittest discover -s tests`。
+第三次作业的运行入口与依赖见 `experiments3/README.md`（Python 3.11+、numpy、pandas、scipy、scikit-learn、matplotlib；TeX Live 2025 XeLaTeX）。确认数据 B 由 `src3/simulate_replication.py` 以种子 20250601 生成，与 A 的生成器差异见 `reports3/replication_sim_diff.md`（UTF-16）；10 种子数据由 `src3/simulate_multiseed.py` 生成，版本 C 由 `src3/simulate_c.py` 生成，协议见 `reports3/multiseed_protocol.md` 与 `reports3/version_c_protocol.md`。测试用 `python -m unittest discover -s tests`。
 
 ## 6. 论文
 
@@ -174,6 +176,6 @@ xelatex main.tex                                       # 第二遍解析交叉�
 
 **第二次作业**（`src2/`、`experiments2/`、`paper2/`）：在同一测试集比较分割估计、NW 核、KNN 与 LightGBM，发现 LightGBM 点估计最低但按日 bootstrap 差值区间跨 0；定价回放说明预测更准不等于利润更高，逐时段单期最优规则不如晚市折扣护栏。P0 级的库存状态不一致、无库存时段被过滤、测试集选模型等问题已修复并留痕于 `experiments2/changes.md`。
 
-**第三次作业**（`src3/`、`experiments3/`、`paper3/`、`reports3/`）：围绕「寻找核方法的变形，以处理所提供数据」，在固定分块与同一高斯核下筛选五类变形，选定局部线性核；用同生成器换种子的确认数据 B、配置冻结后一次性评价，主判定 `not_supported`（4 折 MAE −5.04%，但整体与 5/6 折有代价、bootstrap 区间上界为正）。同带宽与 A/B 双种子对照、变形试点、偏差记录、功效分析与经营规则见 `reports3/experiment_analysis.md`、`reports3/deviations.md` 及 `paper3/revision_notes.md`。
+**第三次作业**（`src3/`、`experiments3/`、`paper3/`、`reports3/`）：围绕「寻找核方法的变形，以处理所提供数据」，在固定分块与同一高斯核下筛选五类变形，选定局部线性核；用同生成器换种子的确认数据 B、配置冻结后一次性评价，主判定 `not_supported`（4 折 MAE −5.04%，但整体与 5/6 折有代价、bootstrap 区间上界为正）。主判定冻结后的十种子固定带宽复核把 4 折效应界定在相对 $\pm3\%$ 并排除 8\% 门槛；补齐 8/8 SKU 覆盖、50 天测试期的版本 C 仍判 `not_supported`（4 折相对改善 3.30\%，内部与整体代价未过非劣）。同带宽与 A/B 双种子对照、变形试点、十种子复核、版本 C 协议、偏差记录、功效分析与经营规则见 `reports3/experiment_analysis.md` 第 13--15 节、`reports3/deviations.md` 及 `paper3/revision_notes.md`。
 
 Double DQN、Gymnasium 环境与多期 MPC 仍是规划，仓库中没有对应实现。

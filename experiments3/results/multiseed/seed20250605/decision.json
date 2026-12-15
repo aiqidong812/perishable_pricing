@@ -1,0 +1,149 @@
+{
+  "verdict": "not_supported",
+  "primary_pass": false,
+  "noninferiority_pass": false,
+  "stability_pass": false,
+  "permutation_evaluated": true,
+  "checks": {
+    "four_fold_rel_reduction": {
+      "value": 0.03742293416037178,
+      "threshold": 0.08,
+      "pass": false
+    },
+    "bootstrap_ci_upper": {
+      "value": 0.11718455072230023,
+      "threshold": 0.0,
+      "pass": false
+    },
+    "four_fold_abs_bias": {
+      "value": 2.8189731474891526,
+      "threshold": 3.3,
+      "pass": true
+    },
+    "five_six_mae_increase": {
+      "value": 0.06837010003796573,
+      "threshold": 0.1,
+      "pass": true
+    },
+    "interior_mae_increase": {
+      "value": 0.04870630322810543,
+      "threshold": 0.03,
+      "pass": false
+    },
+    "overall_mae_increase": {
+      "value": 0.04574580810812234,
+      "threshold": 0.02,
+      "pass": false
+    },
+    "h_perturb": {
+      "value": 0.331402659629326,
+      "threshold": 0.05,
+      "pass": false
+    },
+    "sku_direction": {
+      "value": 4,
+      "threshold": 6,
+      "pass": false
+    },
+    "sku_max_worsen": {
+      "value": -0.15151535974325903,
+      "threshold": 0.2,
+      "pass": true
+    },
+    "permutation_p": {
+      "value": 0.4079601990049751,
+      "threshold": 0.05,
+      "pass": false
+    }
+  },
+  "bootstrap_a04": {
+    "observed": {
+      "mae_ll": 11.151990428025215,
+      "mae_nw": 11.585555924602936,
+      "delta": -0.4335654965777209,
+      "n_rows": 25,
+      "n_days": 16,
+      "rows_per_day": {
+        "2024-07-31": 1,
+        "2024-08-01": 1,
+        "2024-08-02": 1,
+        "2024-08-03": 2,
+        "2024-08-05": 1,
+        "2024-08-06": 3,
+        "2024-08-09": 1,
+        "2024-08-14": 1,
+        "2024-08-15": 3,
+        "2024-08-16": 1,
+        "2024-08-17": 3,
+        "2024-08-19": 2,
+        "2024-08-22": 1,
+        "2024-08-25": 1,
+        "2024-08-26": 2,
+        "2024-08-27": 1
+      }
+    },
+    "ci95": [
+      -0.9396068184983837,
+      0.11718455072230023
+    ],
+    "p_one_sided": 0.064,
+    "n_boot": 2000,
+    "n_rows_per_replicate": [
+      17,
+      37
+    ]
+  },
+  "bootstrap_boundary": {
+    "observed": {
+      "mae_ll": 5.952600559195242,
+      "mae_nw": 6.151274705727957,
+      "delta": -0.1986741465327153,
+      "n_rows": 108,
+      "n_days": 29,
+      "rows_per_day": {
+        "2024-07-29": 4,
+        "2024-07-30": 3,
+        "2024-07-31": 5,
+        "2024-08-01": 3,
+        "2024-08-02": 3,
+        "2024-08-03": 8,
+        "2024-08-04": 2,
+        "2024-08-05": 2,
+        "2024-08-06": 7,
+        "2024-08-07": 2,
+        "2024-08-08": 2,
+        "2024-08-09": 4,
+        "2024-08-10": 2,
+        "2024-08-11": 3,
+        "2024-08-13": 2,
+        "2024-08-14": 4,
+        "2024-08-15": 6,
+        "2024-08-16": 5,
+        "2024-08-17": 7,
+        "2024-08-18": 1,
+        "2024-08-19": 6,
+        "2024-08-20": 3,
+        "2024-08-21": 2,
+        "2024-08-22": 4,
+        "2024-08-23": 2,
+        "2024-08-24": 4,
+        "2024-08-25": 2,
+        "2024-08-26": 4,
+        "2024-08-27": 6
+      }
+    },
+    "ci95": [
+      -0.42104716344983667,
+      0.03415795502056311
+    ],
+    "p_one_sided": 0.045,
+    "n_boot": 2000,
+    "n_rows_per_replicate": [
+      81,
+      146
+    ]
+  },
+  "ll_h": 1.5,
+  "nw_h": 0.6,
+  "note": "multi-seed replication of the frozen protocol; thresholds copied from experiments3/results/frozen_config.json; test evaluated once per seed"
+}
