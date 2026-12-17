@@ -1,0 +1,84 @@
+{
+  "source_log": "data/processed/bakery_pricing_log_seed20250601.csv",
+  "source_params": "experiments3/results/sim_params_seed20250601.json",
+  "evaluation_split": "test",
+  "test_dates": [
+    "2024-07-29",
+    "2024-07-30",
+    "2024-07-31",
+    "2024-08-01",
+    "2024-08-02",
+    "2024-08-03",
+    "2024-08-04",
+    "2024-08-05",
+    "2024-08-06",
+    "2024-08-07",
+    "2024-08-08",
+    "2024-08-09",
+    "2024-08-10",
+    "2024-08-11",
+    "2024-08-12",
+    "2024-08-13",
+    "2024-08-14",
+    "2024-08-15",
+    "2024-08-16",
+    "2024-08-17",
+    "2024-08-18",
+    "2024-08-19",
+    "2024-08-20",
+    "2024-08-21",
+    "2024-08-22",
+    "2024-08-23",
+    "2024-08-24",
+    "2024-08-25",
+    "2024-08-26",
+    "2024-08-27"
+  ],
+  "n_dates": 30,
+  "n_episodes": 480,
+  "valid_test_rows": 2720,
+  "n_seeds": 200,
+  "n_bootstrap": 500,
+  "policies": {
+    "behavior": {
+      "epsilon": 0.15,
+      "deployable": false,
+      "note": "Original logging rule; uses simulator daily_shock, so it is not directly deployable."
+    },
+    "fixed_09": {
+      "epsilon": 0.1,
+      "deployable": true,
+      "rule": "discount 0.9, clipped to the feasible margin set"
+    },
+    "time_rule": {
+      "epsilon": 0.1,
+      "deployable": true,
+      "rule": "slot schedule [1.0, 1.0, 0.95, 0.9, 0.8, 0.7, 0.6], clipped to feasible"
+    },
+    "dynamic": {
+      "epsilon": 0.1,
+      "deployable": true,
+      "rule": "target = 1 - 0.50*urgency_term - 0.28*pressure_term, clipped to [0.4,1.0]; uses inventory, shelf life, and B demand_forecast"
+    }
+  },
+  "common_random_numbers": "one exogenous path and one demand uniform per SKU-slot shared across policies",
+  "true_value_mode": "b_conditional: fixed B initial inventory, weather, and daily shock; demand replications over 200 seeds",
+  "ope_estimators": [
+    "IPS",
+    "SNIPS",
+    "DR",
+    "DM",
+    "KernelDM",
+    "Naive"
+  ],
+  "ope_unit": "SKU-day trajectory",
+  "bootstrap_unit": "date cluster, 30 test dates",
+  "kernel": "RBF Nystroem (300 components) + ridge, row-level reward model",
+  "c_status": "C changed-parameter simulator is not present in the repository; no independent C check was run",
+  "true_values": {
+    "behavior": 68757.32,
+    "fixed_09": 68258.46,
+    "time_rule": 69686.85,
+    "dynamic": 71559.57
+  }
+}

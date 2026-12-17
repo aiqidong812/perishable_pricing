@@ -1,0 +1,66 @@
+{
+  "source_log": "data\\processed\\bakery_pricing_log_seed20250601.csv",
+  "source_params": "experiments3\\results\\sim_params_seed20250601.json",
+  "rows": 20160,
+  "checks": {
+    "revenue_identity": true,
+    "cogs_identity": true,
+    "waste_cost_identity": true,
+    "profit_identity": true,
+    "inventory_row_identity": true,
+    "sold_le_available": true,
+    "lost_sales_identity": true,
+    "censored_identity": true,
+    "sku_day_conservation": true,
+    "slot_transition": true,
+    "expiry_rule": true,
+    "chosen_action_feasible": true,
+    "chosen_action_matches_nearest_or_exploration": true,
+    "propensity_sums_to_one": true,
+    "propensity_logged_max_abs_diff": 2.8571428571488866e-05,
+    "propensity_logged_within_1e-4": true,
+    "propensity_recomputed_max_abs_diff_excluding_mismatch": 2.8571428571488866e-05,
+    "nearest_recompute_mismatch_rows": 1,
+    "nearest_recompute_mismatch_examples": [
+      {
+        "date": "2024-08-13",
+        "store_id": "S2",
+        "sku_id": "SOU",
+        "slot_id": 3,
+        "logged_heuristic_action": 0,
+        "recomputed_nearest": 1,
+        "chosen_action": 0,
+        "logged_action_prob": 0.875,
+        "recomputed_prob": 0.024999999999999998
+      }
+    ],
+    "required_fields_present": true,
+    "action_prob_positive_valid": true,
+    "action_prob_positive_invalid": true,
+    "latent_fields": [
+      "demand_mean_latent",
+      "daily_shock"
+    ],
+    "invalid_rows": 3576,
+    "valid_rows": 16584,
+    "groups": 2880,
+    "discount_counts": {
+      "0.4": 177,
+      "0.5": 495,
+      "0.6": 764,
+      "0.7": 900,
+      "0.8": 1533,
+      "0.9": 4114,
+      "1.0": 8601
+    },
+    "min_action_prob_valid": 0.0214,
+    "max_action_prob_valid": 0.875
+  },
+  "all_core_checks_pass": true,
+  "caveats": [
+    "daily_shock and demand_mean_latent are simulator-internal; they are not deployable state features.",
+    "demand_forecast in the frozen log is an expanding mean of units_sold, so it is censored by stockouts and is not an uncensored demand forecast.",
+    "action_prob is conditional on the simulator state including daily_shock; it is valid for offline evaluation of the logging mechanism, but the logging policy itself is not directly deployable.",
+    "action_prob is rounded to four decimals; sums over feasible actions can differ by rounding."
+  ]
+}

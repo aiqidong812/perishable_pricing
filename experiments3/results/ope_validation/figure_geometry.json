@@ -1,0 +1,302 @@
+{
+  "geometry_and_scope_passed": true,
+  "errors": [],
+  "figures": [
+    {
+      "file": "C:\\Users\\texuser\\.codar\\sessions\\session_1796021123959_b2d78d\\workspace\\_push2\\experiments3\\results\\ope_validation\\fig_policy_values.png",
+      "axes": [
+        {
+          "panel_width_height": 3.0063590276326644,
+          "square_panel": false,
+          "unit_scale_ratio": 4555.089435807067,
+          "equal_units": false,
+          "legend_overlaps_axes": false,
+          "xlabel": "",
+          "ylabel": "30-day profit (CNY)",
+          "ylim": [
+            67500.0,
+            72500.0
+          ],
+          "zero_at_bottom": false,
+          "zero_baseline": {
+            "applicable": false,
+            "aligned": null,
+            "offset_px": null
+          },
+          "panel_bounds_px": [
+            224.59163411458334,
+            100.75000000000007,
+            1716.4083658854167,
+            570.9259440104165
+          ],
+          "bar_stacks": [],
+          "yticks": [
+            67000.0,
+            68000.0,
+            69000.0,
+            70000.0,
+            71000.0,
+            72000.0,
+            73000.0
+          ],
+          "ytick_labels": [
+            "67000",
+            "68000",
+            "69000",
+            "70000",
+            "71000",
+            "72000",
+            "73000"
+          ],
+          "legend_on_right": false,
+          "grid_visible": true,
+          "top_spine": false,
+          "right_spine": false
+        }
+      ],
+      "dpi": 300.0,
+      "layout": {
+        "issues": [],
+        "layout_sanity_passed": true,
+        "scope": "Layout heuristics only; locked user dimensions must not be silently changed."
+      },
+      "canvas_px": [
+        1980.0,
+        765.0
+      ],
+      "measurement": "actual data artists; legend handles excluded",
+      "visual_review": "required; geometry does not validate scientific content"
+    },
+    {
+      "file": "C:\\Users\\texuser\\.codar\\sessions\\session_1796021123959_b2d78d\\workspace\\_push2\\experiments3\\results\\ope_validation\\fig_ope_estimates.png",
+      "axes": [
+        {
+          "panel_width_height": 3.3783212910551748,
+          "square_panel": false,
+          "unit_scale_ratio": 114047.52896438257,
+          "equal_units": false,
+          "legend_overlaps_axes": false,
+          "xlabel": "",
+          "ylabel": "30-day value estimate (CNY, log scale)",
+          "ylim": [
+            3000.0,
+            130000.0
+          ],
+          "zero_at_bottom": false,
+          "zero_baseline": {
+            "applicable": false,
+            "aligned": null,
+            "offset_px": null
+          },
+          "panel_bounds_px": [
+            178.59163411458334,
+            279.2516484375001,
+            1883.1583658854167,
+            557.4242955729165
+          ],
+          "bar_stacks": [],
+          "yticks": [
+            1000.0,
+            10000.0,
+            100000.0,
+            1000000.0
+          ],
+          "ytick_labels": [
+            "$\\mathdefault{10^{3}}$",
+            "$\\mathdefault{10^{4}}$",
+            "$\\mathdefault{10^{5}}$",
+            "$\\mathdefault{10^{6}}$"
+          ],
+          "legend_on_right": false,
+          "grid_visible": true,
+          "top_spine": false,
+          "right_spine": false
+        }
+      ],
+      "dpi": 300.0,
+      "layout": {
+        "issues": [],
+        "layout_sanity_passed": true,
+        "scope": "Layout heuristics only; locked user dimensions must not be silently changed."
+      },
+      "canvas_px": [
+        2100.0,
+        930.0
+      ],
+      "measurement": "actual data artists; legend handles excluded",
+      "visual_review": "required; geometry does not validate scientific content"
+    },
+    {
+      "file": "C:\\Users\\texuser\\.codar\\sessions\\session_1796021123959_b2d78d\\workspace\\_push2\\experiments3\\results\\ope_validation\\fig_support.png",
+      "axes": [
+        {
+          "panel_width_height": 1.5425872331288708,
+          "square_panel": false,
+          "unit_scale_ratio": 0.7474536320524439,
+          "equal_units": false,
+          "legend_overlaps_axes": false,
+          "xlabel": "",
+          "ylabel": "ESS / episodes (log scale)",
+          "ylim": [
+            0.001,
+            1.6
+          ],
+          "zero_at_bottom": false,
+          "zero_baseline": {
+            "applicable": false,
+            "aligned": null,
+            "offset_px": null
+          },
+          "panel_bounds_px": [
+            198.59163411458334,
+            137.9194128848087,
+            823.3660105135156,
+            533.7565311256079
+          ],
+          "bar_stacks": [],
+          "yticks": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "ytick_labels": [
+            "$\\mathdefault{10^{-4}}$",
+            "$\\mathdefault{10^{-3}}$",
+            "$\\mathdefault{10^{-2}}$",
+            "$\\mathdefault{10^{-1}}$",
+            "$\\mathdefault{10^{0}}$",
+            "$\\mathdefault{10^{1}}$"
+          ],
+          "legend_on_right": false,
+          "grid_visible": false,
+          "top_spine": false,
+          "right_spine": false
+        },
+        {
+          "panel_width_height": 1.5425872331288706,
+          "square_panel": false,
+          "unit_scale_ratio": 0.3873900635682749,
+          "equal_units": false,
+          "legend_overlaps_axes": false,
+          "xlabel": "",
+          "ylabel": "share of logged actions",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "zero_at_bottom": true,
+          "zero_baseline": {
+            "applicable": true,
+            "aligned": true,
+            "offset_px": 0.0
+          },
+          "panel_bounds_px": [
+            1238.383989486484,
+            137.9194128848087,
+            823.3660105135154,
+            533.7565311256079
+          ],
+          "bar_stacks": [
+            {
+              "bottom_px": 137.9194128848087,
+              "top_px": 606.7224837888812,
+              "left_px": 1275.8097172370983,
+              "width_px": 128.1986254440933,
+              "segments": [
+                {
+                  "bottom": 0.0,
+                  "value": 0.8783088235294118,
+                  "color": "#6b7280"
+                }
+              ],
+              "height_px": 468.80307090407246,
+              "height_width_ratio": 3.6568494340722464
+            },
+            {
+              "bottom_px": 137.9194128848087,
+              "top_px": 267.82633332787947,
+              "left_px": 1482.5816937598295,
+              "width_px": 128.1986254440933,
+              "segments": [
+                {
+                  "bottom": 0.0,
+                  "value": 0.24338235294117647,
+                  "color": "#4c78a8"
+                }
+              ],
+              "height_px": 129.90692044307076,
+              "height_width_ratio": 1.013325376875608
+            },
+            {
+              "bottom_px": 137.9194128848087,
+              "top_px": 341.0216223388544,
+              "left_px": 1689.3536702825609,
+              "width_px": 128.1986254440933,
+              "segments": [
+                {
+                  "bottom": 0.0,
+                  "value": 0.3805147058823529,
+                  "color": "#f2a541"
+                }
+              ],
+              "height_px": 203.1022094540457,
+              "height_width_ratio": 1.5842775907345235
+            },
+            {
+              "bottom_px": 137.9194128848087,
+              "top_px": 428.73822874074654,
+              "left_px": 1896.125646805292,
+              "width_px": 128.1986254440933,
+              "segments": [
+                {
+                  "bottom": 0.0,
+                  "value": 0.5448529411764705,
+                  "color": "#2a9d8f"
+                }
+              ],
+              "height_px": 290.8188158559378,
+              "height_width_ratio": 2.268501825573491
+            }
+          ],
+          "yticks": [
+            0.0,
+            0.2,
+            0.4,
+            0.6000000000000001,
+            0.8,
+            1.0
+          ],
+          "ytick_labels": [
+            "0.0",
+            "0.2",
+            "0.4",
+            "0.6",
+            "0.8",
+            "1.0"
+          ],
+          "legend_on_right": false,
+          "grid_visible": false,
+          "top_spine": false,
+          "right_spine": false
+        }
+      ],
+      "dpi": 300.0,
+      "layout": {
+        "issues": [],
+        "layout_sanity_passed": true,
+        "scope": "Layout heuristics only; locked user dimensions must not be silently changed."
+      },
+      "canvas_px": [
+        2100.0,
+        765.0
+      ],
+      "measurement": "actual data artists; legend handles excluded",
+      "visual_review": "required; geometry does not validate scientific content"
+    }
+  ],
+  "bar_height_comparisons": [],
+  "visual_review": "still required; does not verify data semantics or text clipping"
+}

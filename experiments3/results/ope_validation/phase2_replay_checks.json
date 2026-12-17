@@ -1,0 +1,110 @@
+{
+  "b_conditional": {
+    "behavior": {
+      "row_profit": true,
+      "row_inventory": true,
+      "totals_match_rows": true,
+      "produced_equals_sold_plus_waste": true,
+      "episode_conservation": true,
+      "slot_transition": true,
+      "expiry_rule": true,
+      "stockout_flag": true,
+      "rows": 3360,
+      "episodes": 480,
+      "produced": 15559
+    },
+    "fixed_09": {
+      "row_profit": true,
+      "row_inventory": true,
+      "totals_match_rows": true,
+      "produced_equals_sold_plus_waste": true,
+      "episode_conservation": true,
+      "slot_transition": true,
+      "expiry_rule": true,
+      "stockout_flag": true,
+      "rows": 3360,
+      "episodes": 480,
+      "produced": 15559
+    },
+    "time_rule": {
+      "row_profit": true,
+      "row_inventory": true,
+      "totals_match_rows": true,
+      "produced_equals_sold_plus_waste": true,
+      "episode_conservation": true,
+      "slot_transition": true,
+      "expiry_rule": true,
+      "stockout_flag": true,
+      "rows": 3360,
+      "episodes": 480,
+      "produced": 15559
+    },
+    "dynamic": {
+      "row_profit": true,
+      "row_inventory": true,
+      "totals_match_rows": true,
+      "produced_equals_sold_plus_waste": true,
+      "episode_conservation": true,
+      "slot_transition": true,
+      "expiry_rule": true,
+      "stockout_flag": true,
+      "rows": 3360,
+      "episodes": 480,
+      "produced": 15559
+    }
+  },
+  "dgp": {
+    "behavior": {
+      "row_profit": true,
+      "row_inventory": true,
+      "totals_match_rows": true,
+      "produced_equals_sold_plus_waste": true,
+      "episode_conservation": true,
+      "slot_transition": true,
+      "expiry_rule": true,
+      "stockout_flag": true,
+      "rows": 3360,
+      "episodes": 480,
+      "produced": 16273
+    },
+    "fixed_09": {
+      "row_profit": true,
+      "row_inventory": true,
+      "totals_match_rows": true,
+      "produced_equals_sold_plus_waste": true,
+      "episode_conservation": true,
+      "slot_transition": true,
+      "expiry_rule": true,
+      "stockout_flag": true,
+      "rows": 3360,
+      "episodes": 480,
+      "produced": 16273
+    },
+    "time_rule": {
+      "row_profit": true,
+      "row_inventory": true,
+      "totals_match_rows": true,
+      "produced_equals_sold_plus_waste": true,
+      "episode_conservation": true,
+      "slot_transition": true,
+      "expiry_rule": true,
+      "stockout_flag": true,
+      "rows": 3360,
+      "episodes": 480,
+      "produced": 16273
+    },
+    "dynamic": {
+      "row_profit": true,
+      "row_inventory": true,
+      "totals_match_rows": true,
+      "produced_equals_sold_plus_waste": true,
+      "episode_conservation": true,
+      "slot_transition": true,
+      "expiry_rule": true,
+      "stockout_flag": true,
+      "rows": 3360,
+      "episodes": 480,
+      "produced": 16273
+    }
+  }
+}

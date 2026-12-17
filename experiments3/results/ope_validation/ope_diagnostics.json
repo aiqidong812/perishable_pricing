@@ -1,0 +1,194 @@
+{
+  "evaluation_split": "test",
+  "n_dates": 30,
+  "n_episodes": 480,
+  "n_bootstrap": 500,
+  "true_source": "experiments3\\results\\ope_validation\\phase2_policy_values_b_conditional.csv",
+  "true_values": {
+    "behavior": 68757.319,
+    "fixed_09": 68258.45799999988,
+    "time_rule": 69686.85350000001,
+    "dynamic": 71559.56550000001
+  },
+  "ranking": {
+    "IPS": {
+      "estimated_order": [
+        "behavior",
+        "dynamic",
+        "time_rule",
+        "fixed_09"
+      ],
+      "true_order": [
+        "dynamic",
+        "time_rule",
+        "behavior",
+        "fixed_09"
+      ],
+      "top1_correct": false,
+      "spearman": 0.39999999999999997,
+      "constant_estimate": false
+    },
+    "SNIPS": {
+      "estimated_order": [
+        "time_rule",
+        "fixed_09",
+        "behavior",
+        "dynamic"
+      ],
+      "true_order": [
+        "dynamic",
+        "time_rule",
+        "behavior",
+        "fixed_09"
+      ],
+      "top1_correct": false,
+      "spearman": -0.39999999999999997,
+      "constant_estimate": false
+    },
+    "DM": {
+      "estimated_order": [
+        "behavior",
+        "time_rule",
+        "dynamic",
+        "fixed_09"
+      ],
+      "true_order": [
+        "dynamic",
+        "time_rule",
+        "behavior",
+        "fixed_09"
+      ],
+      "top1_correct": false,
+      "spearman": 0.19999999999999998,
+      "constant_estimate": false
+    },
+    "KernelDM": {
+      "estimated_order": [
+        "fixed_09",
+        "time_rule",
+        "dynamic",
+        "behavior"
+      ],
+      "true_order": [
+        "dynamic",
+        "time_rule",
+        "behavior",
+        "fixed_09"
+      ],
+      "top1_correct": false,
+      "spearman": -0.39999999999999997,
+      "constant_estimate": false
+    },
+    "DR": {
+      "estimated_order": [
+        "time_rule",
+        "fixed_09",
+        "behavior",
+        "dynamic"
+      ],
+      "true_order": [
+        "dynamic",
+        "time_rule",
+        "behavior",
+        "fixed_09"
+      ],
+      "top1_correct": false,
+      "spearman": -0.39999999999999997,
+      "constant_estimate": false
+    },
+    "Naive": {
+      "estimated_order": [
+        "dynamic",
+        "time_rule",
+        "fixed_09",
+        "behavior"
+      ],
+      "true_order": [
+        "dynamic",
+        "time_rule",
+        "behavior",
+        "fixed_09"
+      ],
+      "top1_correct": null,
+      "spearman": null,
+      "constant_estimate": true
+    }
+  },
+  "support": {
+    "behavior": {
+      "n_episodes": 480,
+      "ess": 480.0,
+      "ess_frac": 1.0,
+      "min_w": 1.0,
+      "median_w": 1.0,
+      "p95_w": 1.0,
+      "max_w": 1.0,
+      "frac_w_gt_10": 0.0,
+      "frac_w_gt_100": 0.0,
+      "min_behavior_prob": 0.0214,
+      "n_valid_rows": 2720,
+      "rule_match_share": 0.8783088235294118,
+      "min_target_prob_logged": 0.0214,
+      "median_target_prob_logged": 0.8714,
+      "share_target_prob_lt_0.05": 0.1213235294117647
+    },
+    "fixed_09": {
+      "n_episodes": 480,
+      "ess": 1.4943783354812499,
+      "ess_frac": 0.0031132881989192705,
+      "min_w": 9.096721025665551e-13,
+      "median_w": 1.3163239596670107e-07,
+      "p95_w": 0.010943911969623557,
+      "max_w": 19.62919352114183,
+      "frac_w_gt_10": 0.0020833333333333333,
+      "frac_w_gt_100": 0.0,
+      "min_behavior_prob": 0.0214,
+      "n_valid_rows": 2720,
+      "rule_match_share": 0.24338235294117647,
+      "min_target_prob_logged": 0.014285714285714287,
+      "median_target_prob_logged": 0.016666666666666666,
+      "share_target_prob_lt_0.05": 0.7566176470588235
+    },
+    "time_rule": {
+      "n_episodes": 480,
+      "ess": 4.553288304756806,
+      "ess_frac": 0.009486017301576678,
+      "min_w": 8.294201595398203e-10,
+      "median_w": 4.850449305320428e-06,
+      "p95_w": 0.7004103660559075,
+      "max_w": 47.03237580519028,
+      "frac_w_gt_10": 0.00625,
+      "frac_w_gt_100": 0.0,
+      "min_behavior_prob": 0.0214,
+      "n_valid_rows": 2720,
+      "rule_match_share": 0.3805147058823529,
+      "min_target_prob_logged": 0.014285714285714287,
+      "median_target_prob_logged": 0.016666666666666666,
+      "share_target_prob_lt_0.05": 0.6194852941176471
+    },
+    "dynamic": {
+      "n_episodes": 480,
+      "ess": 11.475357441269887,
+      "ess_frac": 0.023906994669312266,
+      "min_w": 3.182664285587876e-13,
+      "median_w": 0.012640542877476546,
+      "p95_w": 1.2118741267494308,
+      "max_w": 48.47209012363597,
+      "frac_w_gt_10": 0.004166666666666667,
+      "frac_w_gt_100": 0.0,
+      "min_behavior_prob": 0.0214,
+      "n_valid_rows": 2720,
+      "rule_match_share": 0.5448529411764705,
+      "min_target_prob_logged": 0.014285714285714287,
+      "median_target_prob_logged": 0.9142857142857143,
+      "share_target_prob_lt_0.05": 0.4551470588235294
+    }
+  },
+  "notes": [
+    "IPS/SNIPS/DR are trajectory (SKU-day) estimators.",
+    "DM and KernelDM are row-level plug-ins at logged states and do not roll the target inventory forward; treat them as naive baselines.",
+    "DR baseline is an initial-state return model trained on train+val; the correction uses trajectory IPS weights.",
+    "Bootstrap resamples the 30 test dates as clusters.",
+    "C (the changed-parameter simulator) is not present in the repository, so no independent C check is reported."
+  ]
+}
