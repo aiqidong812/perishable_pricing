@@ -1,0 +1,29 @@
+
+=== by estimator x eps (mean over target policies) ===
+ estimator  exploration_rate  mean_bias  mean_abs_bias  mean_mae  mean_rmse  max_rmse  mean_variance  mean_coverage  mean_runtime_s  median_ess
+       ips              0.15  -40119.10       40119.10  66925.22   75734.99  97731.08   4.564098e+09           0.10            0.05        6.45
+       ips              0.30  -40361.50       40361.50  52141.96   55011.53  69288.96   1.649556e+09           0.27            0.06        6.44
+       ips              0.50  -40251.20       40251.20  52923.19   56390.50  77150.51   1.980468e+09           0.23            0.03        8.92
+kernel_fqe              0.15   -1040.84        1438.26   2144.71    2578.83   2836.60   4.491551e+06           0.97            1.44         NaN
+kernel_fqe              0.30   -1372.02        1372.02   2068.32    2403.19   2636.20   3.967025e+06           0.97            1.31         NaN
+kernel_fqe              0.50   -1470.55        1470.55   1912.75    2224.97   2969.00   2.708502e+06           0.97            1.44         NaN
+linear_fqe              0.15   -2149.25        2149.25   2538.37    2938.73   3447.14   3.464903e+06           0.83            0.04         NaN
+linear_fqe              0.30   -3171.81        3171.81   3211.44    3467.32   4726.43   1.750533e+06           0.67            0.04         NaN
+linear_fqe              0.50   -3538.48        3538.48   3639.53    3855.74   6261.61   1.750596e+06           0.67            0.02         NaN
+     snips              0.15  -11728.51       11728.51  15980.65   17757.41  27145.56   2.071627e+08           0.53            0.05        6.45
+     snips              0.30   -4920.84        6884.37  13570.11   16128.92  23128.46   2.244670e+08           0.73            0.06        6.44
+     snips              0.50  -10265.62       10265.62  13150.72   15331.98  26047.38   1.383785e+08           0.57            0.03        8.92
+
+=== main table (exploration x policy) ===
+exploration_rate target_policy  true_value  mean_kernel_fqe  mean_linear_fqe  mean_ips  mean_snips
+            0.15       dynamic     73404.0          70904.0          70099.0   50319.0     72526.0
+            0.15      fixed_09     69287.0          68068.0          66947.0   34048.0     51891.0
+            0.15     time_rule     70792.0          71388.0          69990.0    8758.0     53881.0
+            0.30       dynamic     73404.0          71189.0          70521.0   40334.0     76349.0
+            0.30      fixed_09     69287.0          68316.0          64642.0   26601.0     53467.0
+            0.30     time_rule     70792.0          69863.0          68804.0   25464.0     68904.0
+            0.50       dynamic     73404.0          71499.0          70514.0   33186.0     72788.0
+            0.50      fixed_09     69287.0          67017.0          63095.0   29807.0     48098.0
+            0.50     time_rule     70792.0          70555.0          69259.0   29737.0     61799.0
+interpretability: cfg=KernelConfig(h_s=6.0, action_kernel='gaussian', h_a=0.2, cat_mode='numeric', lam=1.0, n_landmarks=200, jitter=1e-08); wrote q_*.csv and figures
+wrote figures: ['fig4_estimates_by_eps.png', 'fig4_q_curves.png', 'fig4_q_sensitivity.png', 'fig4_ranking.png', 'fig4_rmse_by_eps.png', 'fig4_support.png']

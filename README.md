@@ -2,7 +2,7 @@
 
 主题：从真实数据校准的需求与库存仿真，到局部化需求估计、核方法变形与动态定价决策评价
 
-本仓库包含三次课程作业的可复现材料：两个真实数据源、校准仿真定价日志（20,160 行 × 38 列）及其同生成器换种子的确认数据 B、十种子复核数据与版本 C 数据、三次作业各自的代码/实验/论文，以及数据字典与校验报告。当前分支 `assignment3` 的第三次作业论文为 `paper3/main.pdf`（15 页、单栏、XeLaTeX），冻结协议的主判定为 `not_supported`；前两次作业成果保留不动。固定随机种子 20240301（A）/ 20250601（B）/ 20260701（C），重跑可逐列复现。
+本仓库包含三次课程作业的可复现材料：两个真实数据源、校准仿真定价日志（20,160 行 × 38 列）及其同生成器换种子的确认数据 B、十种子复核数据与版本 C 数据、三次作业各自的代码/实验/论文，以及数据字典与校验报告。当前分支 `assignment3` 的第三次作业论文为 `paper3/main.pdf`（15 页、单栏、XeLaTeX），按调整要求重写为「稀疏价格动作下的动态定价策略价值评估：基于核岭回归的 Fitted Q Evaluation」；上一轮 NW/LL 需求估计的冻结主判定仍为 `not_supported` 并在论文中保留；前两次作业成果保留不动。固定随机种子 20240301（A）/ 20250601（B）/ 20260701（C），OPE 探索率日志另用 20250601–20250610 与 90001–90200，重跑可逐列复现。
 
 ## 1. 目录结构
 
@@ -48,12 +48,13 @@ perishable_pricing/
 │   ├── 07_figures.py              # 论文插图
 │   └── 08_review_check.py         # 审阅意见关键论断的复核脚本
 ├── src2/ experiments2/ paper2/   # 第二次作业：局部化需求估计与定价回放
-├── src3/                         # 第三次作业：核方法实现与冻结评价流程
+├── src3/                         # 第三次作业：核方法实现与冻结评价流程（src3/ope/ 为 Kernel FQE 评估模块）
 ├── experiments3/
 │   ├── scripts/                  # 审计、试点、诊断与归因补充脚本
-│   └── results/                  # 冻结配置、逐点预测、bootstrap、判定、multiseed/ 与 version_c/
+│   └── results/                  # 冻结配置、逐点预测、bootstrap、判定、multiseed/、version_c/ 与 ope/（Kernel FQE 结果）
+├── data/ope_experiments/         # 探索率受控日志（ε=0.15/0.30/0.50 × 10 种子）、清单与 CRN 检查
 ├── paper3/                       # 第三次作业论文（main.tex / main.pdf / 图）
-├── reports3/                     # 实验协议、偏差记录、分析与研究问题验证
+├── reports3/                     # 实验协议、偏差记录、分析与研究问题验证（reports3/ope/ 为 OPE 审计、协议与分析）
 ├── tests/                        # 核实现、无泄漏、bootstrap 与一致性测试
 └── README.md
 ```
@@ -135,7 +136,7 @@ xelatex main.tex                                       # 第二遍解析交叉�
 仿真器使用固定种子 `20240301`，重复运行结果一致。若需重新下载真实数据，
 使用第 2 节 URL，并保证文件名为 `french_bakery.csv` 与 `store_daily.csv`。
 
-第三次作业的运行入口与依赖见 `experiments3/README.md`（Python 3.11+、numpy、pandas、scipy、scikit-learn、matplotlib；TeX Live 2025 XeLaTeX）。确认数据 B 由 `src3/simulate_replication.py` 以种子 20250601 生成，与 A 的生成器差异见 `reports3/replication_sim_diff.md`（UTF-16）；10 种子数据由 `src3/simulate_multiseed.py` 生成，版本 C 由 `src3/simulate_c.py` 生成，协议见 `reports3/multiseed_protocol.md` 与 `reports3/version_c_protocol.md`。测试用 `python -m unittest discover -s tests`。
+第三次作业的运行入口与依赖见 `experiments3/README.md`（Python 3.11+、numpy、pandas、scipy、scikit-learn、matplotlib；TeX Live 2025 XeLaTeX）。确认数据 B 由 `src3/simulate_replication.py` 以种子 20250601 生成，与 A 的生成器差异见 `reports3/replication_sim_diff.md`（UTF-16）；10 种子数据由 `src3/simulate_multiseed.py` 生成，版本 C 由 `src3/simulate_c.py` 生成，协议见 `reports3/multiseed_protocol.md` 与 `reports3/version_c_protocol.md`。测试用 `python -m unittest discover -s tests`。OPE（Kernel FQE）部分的数据、选参、估计与图表由 `scripts/ope_generate_data.py`、`scripts/ope_run_experiments.py`、`scripts/ope_analyze_results.py` 生成，说明见 `reports3/ope/protocol.md` 与 `reports3/ope/change_log.md`。
 
 ## 6. 论文
 
@@ -145,7 +146,7 @@ xelatex main.tex                                       # 第二遍解析交叉�
 |---|---|---|
 | `paper/main.pdf` | 9 页 | 真实数据清洗、有限期决策建模与仿真日志质量校验 |
 | `paper2/main.pdf` | 13 页 | 分割/核/KNN/LightGBM 对照与定价回放 |
-| `paper3/main.pdf` | 15 页 | 核方法变形筛选、局部线性核与深折边界可靠性检验 |
+| `paper3/main.pdf` | 15 页 | 稀疏价格动作下的动态定价策略价值评估：基于核岭回归的 Fitted Q Evaluation |
 
 第一次作业论文（`paper/main.pdf`）结构：
 
@@ -177,5 +178,7 @@ xelatex main.tex                                       # 第二遍解析交叉�
 **第二次作业**（`src2/`、`experiments2/`、`paper2/`）：在同一测试集比较分割估计、NW 核、KNN 与 LightGBM，发现 LightGBM 点估计最低但按日 bootstrap 差值区间跨 0；定价回放说明预测更准不等于利润更高，逐时段单期最优规则不如晚市折扣护栏。P0 级的库存状态不一致、无库存时段被过滤、测试集选模型等问题已修复并留痕于 `experiments2/changes.md`。
 
 **第三次作业**（`src3/`、`experiments3/`、`paper3/`、`reports3/`）：围绕「寻找核方法的变形，以处理所提供数据」，在固定分块与同一高斯核下筛选五类变形，选定局部线性核；用同生成器换种子的确认数据 B、配置冻结后一次性评价，主判定 `not_supported`（4 折 MAE −5.04%，但整体与 5/6 折有代价、bootstrap 区间上界为正）。主判定冻结后的十种子固定带宽复核把 4 折效应界定在相对 $\pm3\%$ 并排除 8\% 门槛；补齐 8/8 SKU 覆盖、50 天测试期的版本 C 仍判 `not_supported`（4 折相对改善 3.30\%，内部与整体代价未过非劣）。同带宽与 A/B 双种子对照、变形试点、十种子复核、版本 C 协议、偏差记录、功效分析与经营规则见 `reports3/experiment_analysis.md` 第 13--15 节、`reports3/deviations.md` 及 `paper3/revision_notes.md`。
+
+**第三次作业（调整后）**：按 `adjustment_prompt.docx` 在 `assignment3` 上新增策略价值评估实验。修复行为策略 `daily_shock` 泄露并按探索率 $\varepsilon\in\{0.15,0.30,0.50\}$ 重新生成日志（`data/ope_experiments/`），实现有限期 Kernel FQE（乘积核 KRR + Nyström）并与 Linear FQE、IPS、SNIPS 在同一 Bellman 目标下比较，以 200 个蒙特卡洛种子的模拟器独立回放为真值。结果：Kernel FQE 在 9/9 个设置上 RMSE 低于 Linear FQE（低 6%–54%）与 IPS/SNIPS，平均偏差为真值的 −3.4% 至 +0.8%，覆盖率平均 0.97；但并非无偏、排序不如 Linear FQE、验证选参不一致且 $h_s=6.0$ 位于网格上界。审计、协议、结果与变更见 `reports3/ope/`；旧 NW/LL 需求估计的 `not_supported` 判定与冻结结果保留不动。
 
 Double DQN、Gymnasium 环境与多期 MPC 仍是规划，仓库中没有对应实现。

@@ -1,0 +1,607 @@
+{
+  "git_commit": "86f1debc323e3e99bd41086c153366630804bc3b",
+  "policy_version": "ope-v1: behavior=fixed-expected-rest(no daily_shock); targets=fixed_09/time_rule/dynamic eps=0.10",
+  "exploration_rates": [
+    0.15,
+    0.3,
+    0.5
+  ],
+  "log_seeds": [
+    20250601,
+    20250602,
+    20250603,
+    20250604,
+    20250605,
+    20250606,
+    20250607,
+    20250608,
+    20250609,
+    20250610
+  ],
+  "tune_seed": 20250601,
+  "target_policies": [
+    "fixed_09",
+    "time_rule",
+    "dynamic"
+  ],
+  "estimators": [
+    "kernel_fqe",
+    "linear_fqe",
+    "ips",
+    "snips"
+  ],
+  "kernel_grid": [
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 2.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 2.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 2.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 2.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 4.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 4.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 4.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 4.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 6.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 6.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 6.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 6.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 2.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 2.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 4.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 4.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 6.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "numeric",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 6.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 2.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 2.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 2.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 2.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 4.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 4.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 4.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 4.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 6.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 6.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 6.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 6.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 2.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 2.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 4.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 4.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 6.0,
+      "lam": 0.3,
+      "n_landmarks": 200
+    },
+    {
+      "cat_mode": "indicator",
+      "action_kernel": "indicator",
+      "h_a": NaN,
+      "h_s": 6.0,
+      "lam": 1.0,
+      "n_landmarks": 200
+    }
+  ],
+  "linear_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "selected_hyperparams": [
+    {
+      "estimator": "kernel_fqe",
+      "exploration_rate": 0.15,
+      "target_policy": "dynamic",
+      "tune_seed": 20250601,
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.1,
+      "h_s": 6.0,
+      "lam": 1.0,
+      "n_landmarks": 200.0,
+      "val_bellman_mse": 433.97256056525464,
+      "fit_seconds": 1.346
+    },
+    {
+      "estimator": "kernel_fqe",
+      "exploration_rate": 0.15,
+      "target_policy": "fixed_09",
+      "tune_seed": 20250601,
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 6.0,
+      "lam": 1.0,
+      "n_landmarks": 200.0,
+      "val_bellman_mse": 465.13171534394667,
+      "fit_seconds": 1.346
+    },
+    {
+      "estimator": "kernel_fqe",
+      "exploration_rate": 0.15,
+      "target_policy": "time_rule",
+      "tune_seed": 20250601,
+      "cat_mode": "numeric",
+      "action_kernel": "indicator",
+      "h_a": 0.1,
+      "h_s": 6.0,
+      "lam": 0.3,
+      "n_landmarks": 200.0,
+      "val_bellman_mse": 382.91278203447746,
+      "fit_seconds": 2.0
+    },
+    {
+      "estimator": "kernel_fqe",
+      "exploration_rate": 0.3,
+      "target_policy": "dynamic",
+      "tune_seed": 20250601,
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 6.0,
+      "lam": 1.0,
+      "n_landmarks": 200.0,
+      "val_bellman_mse": 412.14717865981004,
+      "fit_seconds": 1.312
+    },
+    {
+      "estimator": "kernel_fqe",
+      "exploration_rate": 0.3,
+      "target_policy": "fixed_09",
+      "tune_seed": 20250601,
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 6.0,
+      "lam": 1.0,
+      "n_landmarks": 200.0,
+      "val_bellman_mse": 436.44667935517236,
+      "fit_seconds": 1.332
+    },
+    {
+      "estimator": "kernel_fqe",
+      "exploration_rate": 0.3,
+      "target_policy": "time_rule",
+      "tune_seed": 20250601,
+      "cat_mode": "numeric",
+      "action_kernel": "indicator",
+      "h_a": 0.1,
+      "h_s": 6.0,
+      "lam": 0.3,
+      "n_landmarks": 200.0,
+      "val_bellman_mse": 363.6447807162771,
+      "fit_seconds": 0.919
+    },
+    {
+      "estimator": "kernel_fqe",
+      "exploration_rate": 0.5,
+      "target_policy": "dynamic",
+      "tune_seed": 20250601,
+      "cat_mode": "numeric",
+      "action_kernel": "gaussian",
+      "h_a": 0.2,
+      "h_s": 6.0,
+      "lam": 1.0,
+      "n_landmarks": 200.0,
+      "val_bellman_mse": 378.62096876059434,
+      "fit_seconds": 1.015
+    },
+    {
+      "estimator": "kernel_fqe",
+      "exploration_rate": 0.5,
+      "target_policy": "fixed_09",
+      "tune_seed": 20250601,
+      "cat_mode": "numeric",
+      "action_kernel": "indicator",
+      "h_a": 0.1,
+      "h_s": 6.0,
+      "lam": 0.3,
+      "n_landmarks": 200.0,
+      "val_bellman_mse": 378.0390640698294,
+      "fit_seconds": 0.992
+    },
+    {
+      "estimator": "kernel_fqe",
+      "exploration_rate": 0.5,
+      "target_policy": "time_rule",
+      "tune_seed": 20250601,
+      "cat_mode": "numeric",
+      "action_kernel": "indicator",
+      "h_a": 0.1,
+      "h_s": 6.0,
+      "lam": 0.3,
+      "n_landmarks": 200.0,
+      "val_bellman_mse": 307.7393023583575,
+      "fit_seconds": 0.908
+    },
+    {
+      "estimator": "linear_fqe",
+      "exploration_rate": 0.15,
+      "target_policy": "dynamic",
+      "tune_seed": 20250601,
+      "cat_mode": "",
+      "action_kernel": "",
+      "h_a": NaN,
+      "h_s": NaN,
+      "lam": 0.1,
+      "n_landmarks": NaN,
+      "val_bellman_mse": 406.9627766077126,
+      "fit_seconds": 0.01
+    },
+    {
+      "estimator": "linear_fqe",
+      "exploration_rate": 0.15,
+      "target_policy": "fixed_09",
+      "tune_seed": 20250601,
+      "cat_mode": "",
+      "action_kernel": "",
+      "h_a": NaN,
+      "h_s": NaN,
+      "lam": 0.1,
+      "n_landmarks": NaN,
+      "val_bellman_mse": 516.5259363179418,
+      "fit_seconds": 0.04
+    },
+    {
+      "estimator": "linear_fqe",
+      "exploration_rate": 0.15,
+      "target_policy": "time_rule",
+      "tune_seed": 20250601,
+      "cat_mode": "",
+      "action_kernel": "",
+      "h_a": NaN,
+      "h_s": NaN,
+      "lam": 0.01,
+      "n_landmarks": NaN,
+      "val_bellman_mse": 344.87315355469906,
+      "fit_seconds": 0.01
+    },
+    {
+      "estimator": "linear_fqe",
+      "exploration_rate": 0.3,
+      "target_policy": "dynamic",
+      "tune_seed": 20250601,
+      "cat_mode": "",
+      "action_kernel": "",
+      "h_a": NaN,
+      "h_s": NaN,
+      "lam": 0.01,
+      "n_landmarks": NaN,
+      "val_bellman_mse": 385.7676155453875,
+      "fit_seconds": 0.032
+    },
+    {
+      "estimator": "linear_fqe",
+      "exploration_rate": 0.3,
+      "target_policy": "fixed_09",
+      "tune_seed": 20250601,
+      "cat_mode": "",
+      "action_kernel": "",
+      "h_a": NaN,
+      "h_s": NaN,
+      "lam": 0.1,
+      "n_landmarks": NaN,
+      "val_bellman_mse": 488.4886078416701,
+      "fit_seconds": 0.023
+    },
+    {
+      "estimator": "linear_fqe",
+      "exploration_rate": 0.3,
+      "target_policy": "time_rule",
+      "tune_seed": 20250601,
+      "cat_mode": "",
+      "action_kernel": "",
+      "h_a": NaN,
+      "h_s": NaN,
+      "lam": 0.01,
+      "n_landmarks": NaN,
+      "val_bellman_mse": 343.56427188108864,
+      "fit_seconds": 0.028
+    },
+    {
+      "estimator": "linear_fqe",
+      "exploration_rate": 0.5,
+      "target_policy": "dynamic",
+      "tune_seed": 20250601,
+      "cat_mode": "",
+      "action_kernel": "",
+      "h_a": NaN,
+      "h_s": NaN,
+      "lam": 0.01,
+      "n_landmarks": NaN,
+      "val_bellman_mse": 363.4041998730165,
+      "fit_seconds": 0.026
+    },
+    {
+      "estimator": "linear_fqe",
+      "exploration_rate": 0.5,
+      "target_policy": "fixed_09",
+      "tune_seed": 20250601,
+      "cat_mode": "",
+      "action_kernel": "",
+      "h_a": NaN,
+      "h_s": NaN,
+      "lam": 0.1,
+      "n_landmarks": NaN,
+      "val_bellman_mse": 408.2491306810234,
+      "fit_seconds": 0.033
+    },
+    {
+      "estimator": "linear_fqe",
+      "exploration_rate": 0.5,
+      "target_policy": "time_rule",
+      "tune_seed": 20250601,
+      "cat_mode": "",
+      "action_kernel": "",
+      "h_a": NaN,
+      "h_s": NaN,
+      "lam": 0.01,
+      "n_landmarks": NaN,
+      "val_bellman_mse": 326.96816975735805,
+      "fit_seconds": 0.029
+    }
+  ],
+  "n_landmarks": 200,
+  "kernel_seed_base": 20250601,
+  "n_boot": 500,
+  "truth_mc_seeds": 200,
+  "truth_seed_start": 90001,
+  "split": {
+    "train_days": 120,
+    "val_days": 30,
+    "test_days": 30
+  },
+  "final_fit_days": "train+val (1-150), scaler fitted on train+val only",
+  "validation_score": "mean squared one-step Bellman target error on validation days (models fitted on train days of the tuning log seed 20250601)",
+  "evaluation_unit": "480 test episodes (30 days x 2 stores x 8 SKUs); estimate = total profit",
+  "bootstrap": "day-cluster resampling of the 30 test dates, 95% percentile interval",
+  "ground_truth_definition": "expected total profit over 480 episodes under the simulator DGP, independent replay with fresh RNG streams",
+  "ips": {
+    "weight": "product over valid slots of pi_target(a|s)/pi_behavior(a|s)",
+    "clipping": "none"
+  },
+  "notes": [
+    "Hyperparameters are selected once per (exploration rate, target policy) on the tuning log and frozen across seeds; test days never enter tuning.",
+    "Kernel FQE / Linear FQE fit on train+val and are evaluated on test episodes.",
+    "Ground truth is a simulator benchmark, not real-store profit."
+  ]
+}

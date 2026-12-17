@@ -1,0 +1,123 @@
+ground truth: 200 seeds x 3 policies in 10.8s
+   policy  true_mean_profit  mc_se
+  dynamic           73403.6  113.0
+time_rule           70791.9  115.4
+ fixed_09           69287.3  112.4
+validated eps=0.15 policy=fixed_09: best=465.13
+validated eps=0.15 policy=time_rule: best=344.87
+validated eps=0.15 policy=dynamic: best=406.96
+validated eps=0.30 policy=fixed_09: best=436.45
+validated eps=0.30 policy=time_rule: best=343.56
+validated eps=0.30 policy=dynamic: best=385.77
+validated eps=0.50 policy=fixed_09: best=378.04
+validated eps=0.50 policy=time_rule: best=307.74
+validated eps=0.50 policy=dynamic: best=363.40
+
+selected hyperparameters:
+ estimator  exploration_rate target_policy cat_mode action_kernel  h_a  h_s  lam  val_bellman_mse
+kernel_fqe              0.15       dynamic  numeric      gaussian  0.1  6.0 1.00         433.9726
+kernel_fqe              0.15      fixed_09  numeric      gaussian  0.2  6.0 1.00         465.1317
+kernel_fqe              0.15     time_rule  numeric     indicator  0.1  6.0 0.30         382.9128
+kernel_fqe              0.30       dynamic  numeric      gaussian  0.2  6.0 1.00         412.1472
+kernel_fqe              0.30      fixed_09  numeric      gaussian  0.2  6.0 1.00         436.4467
+kernel_fqe              0.30     time_rule  numeric     indicator  0.1  6.0 0.30         363.6448
+kernel_fqe              0.50       dynamic  numeric      gaussian  0.2  6.0 1.00         378.6210
+kernel_fqe              0.50      fixed_09  numeric     indicator  0.1  6.0 0.30         378.0391
+kernel_fqe              0.50     time_rule  numeric     indicator  0.1  6.0 0.30         307.7393
+linear_fqe              0.15       dynamic                         NaN  NaN 0.10         406.9628
+linear_fqe              0.15      fixed_09                         NaN  NaN 0.10         516.5259
+linear_fqe              0.15     time_rule                         NaN  NaN 0.01         344.8732
+linear_fqe              0.30       dynamic                         NaN  NaN 0.01         385.7676
+linear_fqe              0.30      fixed_09                         NaN  NaN 0.10         488.4886
+linear_fqe              0.30     time_rule                         NaN  NaN 0.01         343.5643
+linear_fqe              0.50       dynamic                         NaN  NaN 0.01         363.4042
+linear_fqe              0.50      fixed_09                         NaN  NaN 0.10         408.2491
+linear_fqe              0.50     time_rule                         NaN  NaN 0.01         326.9682
+evaluated eps=0.15 seed=20250601
+evaluated eps=0.15 seed=20250602
+evaluated eps=0.15 seed=20250603
+evaluated eps=0.15 seed=20250604
+evaluated eps=0.15 seed=20250605
+evaluated eps=0.15 seed=20250606
+evaluated eps=0.15 seed=20250607
+evaluated eps=0.15 seed=20250608
+evaluated eps=0.15 seed=20250609
+evaluated eps=0.15 seed=20250610
+evaluated eps=0.30 seed=20250601
+evaluated eps=0.30 seed=20250602
+evaluated eps=0.30 seed=20250603
+evaluated eps=0.30 seed=20250604
+evaluated eps=0.30 seed=20250605
+evaluated eps=0.30 seed=20250606
+evaluated eps=0.30 seed=20250607
+evaluated eps=0.30 seed=20250608
+evaluated eps=0.30 seed=20250609
+evaluated eps=0.30 seed=20250610
+evaluated eps=0.50 seed=20250601
+evaluated eps=0.50 seed=20250602
+evaluated eps=0.50 seed=20250603
+evaluated eps=0.50 seed=20250604
+evaluated eps=0.50 seed=20250605
+evaluated eps=0.50 seed=20250606
+evaluated eps=0.50 seed=20250607
+evaluated eps=0.50 seed=20250608
+evaluated eps=0.50 seed=20250609
+evaluated eps=0.50 seed=20250610
+
+metrics by setting:
+ exploration_rate target_policy  estimator  true_value  mean_estimate     bias     mae    rmse     variance  coverage
+              0.2       dynamic        ips     73403.6        50319.3 -23084.3 55879.2 67271.5 4436184457.6       0.2
+              0.2       dynamic kernel_fqe     73403.6        70904.2  -2499.4  2507.0  2836.6    1999432.7       1.0
+              0.2       dynamic linear_fqe     73403.6        70098.5  -3305.1  3305.1  3447.1    1065968.2       0.8
+              0.2       dynamic      snips     73403.6        72526.2   -877.4  5486.3  7123.3   55524207.9       1.0
+              0.2      fixed_09        ips     69287.3        34048.3 -35239.0 82862.5 97731.1 9232866342.1       0.1
+              0.2      fixed_09 kernel_fqe     69287.3        68068.0  -1219.3  2179.4  2737.4    6674365.2       0.9
+              0.2      fixed_09 linear_fqe     69287.3        66946.5  -2340.8  2421.4  2913.4    3343213.3       0.8
+              0.2      fixed_09      snips     69287.3        51890.5 -17396.8 25151.0 27145.6  482480618.1       0.4
+              0.2     time_rule        ips     70791.9         8757.9 -62034.0 62034.0 62202.4   23244654.1       0.0
+              0.2     time_rule kernel_fqe     70791.9        71388.1    596.1  1747.8  2162.4    4800853.8       1.0
+              0.2     time_rule linear_fqe     70791.9        69990.0   -801.9  1888.7  2455.6    5985528.5       0.9
+              0.2     time_rule      snips     70791.9        53880.6 -16911.3 17304.7 19003.3   83483303.5       0.2
+              0.3       dynamic        ips     73403.6        40333.8 -33069.8 40545.5 43421.8  879824592.0       0.3
+              0.3       dynamic kernel_fqe     73403.6        71188.5  -2215.1  2215.1  2636.2    2269937.8       1.0
+              0.3       dynamic linear_fqe     73403.6        70520.8  -2882.8  2882.8  3082.3    1321927.4       1.0
+              0.3       dynamic      snips     73403.6        76348.9   2945.3  8117.0  9921.3   99730864.0       1.0
+              0.3      fixed_09        ips     69287.3        26600.6 -42686.7 66371.1 69289.0 3309781480.6       0.2
+              0.3      fixed_09 kernel_fqe     69287.3        68315.5   -971.8  1840.1  2191.9    4288985.5       1.0
+              0.3      fixed_09 linear_fqe     69287.3        64642.2  -4645.2  4645.2  4726.4     846241.4       0.1
+              0.3      fixed_09      snips     69287.3        53467.0 -15820.3 20705.3 23128.5  316269374.2       0.6
+              0.3     time_rule        ips     70791.9        25463.9 -45328.0 49509.2 52323.8  759060918.9       0.3
+              0.3     time_rule kernel_fqe     70791.9        69862.7   -929.2  2149.8  2381.5    5342150.8       0.9
+              0.3     time_rule linear_fqe     70791.9        68804.5  -1987.5  2106.4  2593.3    3083430.1       0.9
+              0.3     time_rule      snips     70791.9        68904.5  -1887.5 11888.1 15337.0  257400673.7       0.6
+              0.5       dynamic        ips     73403.6        33186.0 -40217.6 40217.6 42630.5  222112187.6       0.3
+              0.5       dynamic kernel_fqe     73403.6        71499.3  -1904.3  2103.3  2336.5    2036167.4       1.0
+              0.5       dynamic linear_fqe     73403.6        70513.8  -2889.8  2889.8  3148.2    1733808.1       1.0
+              0.5       dynamic      snips     73403.6        72788.1   -615.5  4988.3  6341.4   44260934.9       0.9
+              0.5      fixed_09        ips     69287.3        29806.7 -39480.6 71245.4 77150.5 4881645133.1       0.1
+              0.5      fixed_09 kernel_fqe     69287.3        67017.1  -2270.2  2572.0  2969.0    4068052.7       0.9
+              0.5      fixed_09 linear_fqe     69287.3        63095.0  -6192.3  6192.3  6261.6     958946.2       0.0
+              0.5      fixed_09      snips     69287.3        48098.4 -21188.9 23659.5 26047.4  254996577.7       0.3
+              0.5     time_rule        ips     70791.9        29736.6 -41055.3 47306.6 49390.5  837646404.7       0.3
+              0.5     time_rule kernel_fqe     70791.9        70554.8   -237.1  1063.0  1369.4    2021285.6       1.0
+              0.5     time_rule linear_fqe     70791.9        69258.6  -1533.3  1836.5  2157.4    2559034.8       1.0
+              0.5     time_rule      snips     70791.9        61799.5  -8992.4 10804.4 13607.1  115878007.6       0.5
+
+ranking accuracy:
+ estimator  exploration_rate  top1_accuracy  exact_order_accuracy  spearman
+       ips              0.15          0.900                 0.600     0.700
+       ips              0.30          0.700                 0.700     0.600
+       ips              0.50          0.600                 0.500     0.600
+kernel_fqe              0.15          0.500                 0.400     0.700
+kernel_fqe              0.30          0.700                 0.400     0.700
+kernel_fqe              0.50          0.800                 0.800     0.900
+linear_fqe              0.15          0.500                 0.400     0.700
+linear_fqe              0.30          0.900                 0.900     0.950
+linear_fqe              0.50          0.900                 0.900     0.950
+     snips              0.15          0.800                 0.600     0.600
+     snips              0.30          0.700                 0.500     0.650
+     snips              0.50          0.800                 0.600     0.700
+       ips               NaN          0.733                 0.600     0.633
+kernel_fqe               NaN          0.667                 0.533     0.767
+linear_fqe               NaN          0.767                 0.733     0.867
+     snips               NaN          0.767                 0.567     0.650

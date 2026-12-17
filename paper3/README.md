@@ -1,48 +1,47 @@
 # paper3
 
-第三次作业论文，围绕作业题目「寻找核方法的变形，以处理所提供数据」组织；主结论仍按阶段 4 冻结为 `not_supported`，未修改冻结配置、模型、参数、实验数据、评价指标与主判定。前两次作业压缩为第 1.3 节一段回顾；变形筛选、算法三要素、冻结评价、十种子与版本 C 复核、经营规则是论文主体。十种子复核与版本 C 均不改变 B 的冻结判定。
+按调整要求（`adjustment_prompt.docx`）重写后的第三次作业论文：**稀疏价格动作下的动态定价策略价值评估——基于核岭回归的 Fitted Q Evaluation**。五节结构与原论文一致：应用场景与问题需求；指标讨论与核方法选择；目标算法——有限期核 Fitted Q Evaluation；实验结果与讨论；结论。
+
+论文继承并如实报告前三次作业的事实：Phase 3 需求估计（NW/LL）主判定 `not_supported`；冻结 B 日志上的旧 OPE 失败（ESS 约 1.49 / 4.55 / 11.48，满分 480）；Phase 2 的 Kernel-DM 是单步直接法，不等同于本文的核 FQE。新一轮工作在修复行为策略 `daily_shock` 泄露并按探索率 $\varepsilon\in\{0.15,0.30,0.50\}$ 重新生成的仿真日志上进行；价值真值为 200 个蒙特卡洛种子的模拟器真值，不是现实门店利润。
 
 ## 文件
 
 | 文件 | 内容 |
 |---|---|
-| `main.tex` | 五节结构：应用场景与问题需求；评价指标与算法选择；算法设计；实验结果与业务讨论；结论 |
+| `main.tex` | 五节结构论文源文件（ctexart，单栏） |
 | `main.pdf` | XeLaTeX 编译，单栏，15 页（课程要求不超过 15 页） |
-| `figures/fig3_selection.png` | 图 1：验证集带宽选择（边界/整体 MAE） |
-| `figures/fig3_bins.png` | 图 2：测试集分折扣档 MAE |
-| `figures/fig3_bootstrap.png` | 图 3：4 折与边界的按日聚类 bootstrap 分布 |
-| `figures/fig3_multiseed.png` | 图 4：十种子复核的池化效应与逐种子相对改善 |
-| `figures/fig_bin_metrics.csv` | 图 2 的逐档 MAE 与样本数 |
-| `make_figures.py` | 只读 `experiments3/results/` 与其子目录生成上述四张图，不重新拟合 |
+| `figures/fig4_support.png` | 图 1：探索率与动作支持（深折扣占比、ESS 中位、目标概率<0.05 占比） |
+| `figures/fig4_estimates_by_eps.png` | 图 2：逐设置平均估计（误差棒为 10 个日志种子标准差） |
+| `figures/fig4_ranking.png` | 图 3：策略排序准确率（top-1 与完全一致） |
+| `figures/fig4_rmse_by_eps.png` | 图 4：各估计器 RMSE 随探索率变化（对数轴） |
+| `figures/fig4_q_curves.png` | 图 5：代表性 SKU 的核 Q 曲线（时段 1/3/5/7，低/高压状态） |
+| `figures/fig4_q_sensitivity.png` | 图 6：第 3 时段状态特征影响与第 6 时段贪心动作分布 |
+| `figures/fig3_*.png` | 上一轮 NW/LL 论文的图，保留未删，不再被 `main.tex` 引用 |
+| `make_figures.py` | 上一轮 NW/LL 论文的图脚本，保留未改 |
 
-第 1.4 节的四层系统框架以文字表述，不再单独绘图；四层各自的已具备与待补内容在该节列明。
+图 1--6 由 `scripts/ope_analyze_results.py` 生成；`paper3/revision_notes.md` 记录调整轮次。
 
 ## 编译
 
-在仓库根目录或 `paper3/` 下运行两次（第二次解析交叉引用）：
+在 `paper3/` 下运行两次（第二次解析交叉引用）：
 
 ```powershell
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-本机 TeX Live 路径为 `D:\texlive\texlive\2025\bin\windows\xelatex.exe`。
+本机 Git Bash 下 TeX Live 路径为 `/e/texlive/texlive/2025/bin/windows/xelatex.exe`。
 
 ## 数据来源
 
-论文中所有实验数字来自 `experiments3/results/`：
+论文中的 OPE 实验数字全部来自 `experiments3/results/ope/` 与 `data/ope_experiments/ope_data_manifest.csv`：
 
-- 主结果：`main_results.csv`
-- 验证集选参：`selection.csv`
-- bootstrap：`bootstrap_a04.json`、`bootstrap_boundary.json`
-- 稳定性：`stability_h.csv`、`sku_loo.csv`、`permutation_discount.json`
-- 判定：`decision.json`
-- 事后带宽诊断：`posthoc_bandwidth.csv`（论文明确标为探索性）
-- 同带宽、A/B 双种子归因对照：`same_bandwidth_ab.csv`（探索性补充，不改变主判定）
-- 十种子复核：`multiseed/summary.csv`、`multiseed/fixed_h/summary_fixed_h.csv`、`multiseed/fixed_h/pooled_by_h.csv`（事后探索性）
-- 版本 C 复制：`version_c/main_results.csv`、`version_c/decision.json`、`version_c/c_acceptance_gates.json`、`version_c/permutation_discount_rate_fixed.json`
-- 变形候选：`*_pilot.csv`、`isotonic_pilot.json`、`reports3/research_problem_validation.md` 第 6--7 节
+- 模拟器真值：`ground_truth.csv`、`ground_truth_seed_values.csv`
+- 验证集选参：`validation_grid.csv`（360 行）、`selected_hyperparams.csv`
+- 主结果：`estimates_long.csv`（逐种子）、`metrics_by_setting.csv`、`support_diagnostics.csv`
+- 排序：`ranking_by_seed.csv`、`ranking_accuracy.csv`
+- 汇总表：`table_main.csv`、`table_by_estimator.csv`、`support_by_eps.csv`、`behavior_action_distribution.csv`
+- 可解释性：`q_greedy_by_pressure.csv`、`q_curves_pressure.csv`、`q_partial_dependence.csv`
+- 日志清单与 CRN 检查：`data/ope_experiments/ope_data_manifest.csv`、`ope_crn_check.csv`、`ope_config.json`
 
-前两次作业的数字来自第一次作业的 `paper/main.pdf` 与第二次作业的 `paper2/main.pdf`；论文只保留与本次研究动机直接相关的 MAE、bootstrap 区间和回放利润。
-
-完整分析见 `reports3/experiment_analysis.md`，十种子、版本 C 与置换列修正见其第 13--15 节；协议见 `reports3/multiseed_protocol.md`、`reports3/version_c_protocol.md`；偏差记录见 `reports3/deviations.md`（D13--D15）；本轮改动见 `paper3/revision_notes.md`。
+报告：`reports3/ope/feasibility_audit.md`（Go/No-Go 审计）、`reports3/ope/protocol.md`（冻结协议）、`reports3/ope/results_analysis.md`（完整结果与分析）、`reports3/ope/change_log.md`（本轮变更）。前期 NW/LL 的数据来源说明仍见 `experiments3/results/` 下既有文件与 `reports3/experiment_analysis.md`。

@@ -1,0 +1,37 @@
+eps=0.15 seed=20250601 rows=20160 valid=16471 cov=0.929 d04=0.011 prob_err=0.00e+00
+eps=0.15 seed=20250602 rows=20160 valid=16403 cov=0.931 d04=0.010 prob_err=0.00e+00
+eps=0.15 seed=20250603 rows=20160 valid=16410 cov=0.931 d04=0.011 prob_err=0.00e+00
+eps=0.15 seed=20250604 rows=20160 valid=16495 cov=0.929 d04=0.011 prob_err=0.00e+00
+eps=0.15 seed=20250605 rows=20160 valid=16515 cov=0.929 d04=0.011 prob_err=0.00e+00
+eps=0.15 seed=20250606 rows=20160 valid=16566 cov=0.929 d04=0.011 prob_err=0.00e+00
+eps=0.15 seed=20250607 rows=20160 valid=16403 cov=0.931 d04=0.010 prob_err=0.00e+00
+eps=0.15 seed=20250608 rows=20160 valid=16373 cov=0.931 d04=0.012 prob_err=0.00e+00
+eps=0.15 seed=20250609 rows=20160 valid=16375 cov=0.923 d04=0.010 prob_err=0.00e+00
+eps=0.15 seed=20250610 rows=20160 valid=16519 cov=0.929 d04=0.011 prob_err=0.00e+00
+eps=0.30 seed=20250601 rows=20160 valid=15306 cov=0.931 d04=0.022 prob_err=0.00e+00
+eps=0.30 seed=20250602 rows=20160 valid=15191 cov=0.931 d04=0.020 prob_err=0.00e+00
+eps=0.30 seed=20250603 rows=20160 valid=15253 cov=0.931 d04=0.023 prob_err=0.00e+00
+eps=0.30 seed=20250604 rows=20160 valid=15377 cov=0.931 d04=0.020 prob_err=0.00e+00
+eps=0.30 seed=20250605 rows=20160 valid=15407 cov=0.931 d04=0.021 prob_err=0.00e+00
+eps=0.30 seed=20250606 rows=20160 valid=15429 cov=0.931 d04=0.021 prob_err=0.00e+00
+eps=0.30 seed=20250607 rows=20160 valid=15159 cov=0.931 d04=0.020 prob_err=0.00e+00
+eps=0.30 seed=20250608 rows=20160 valid=15272 cov=0.931 d04=0.021 prob_err=0.00e+00
+eps=0.30 seed=20250609 rows=20160 valid=15264 cov=0.931 d04=0.020 prob_err=0.00e+00
+eps=0.30 seed=20250610 rows=20160 valid=15441 cov=0.931 d04=0.022 prob_err=0.00e+00
+eps=0.50 seed=20250601 rows=20160 valid=13807 cov=0.931 d04=0.037 prob_err=0.00e+00
+eps=0.50 seed=20250602 rows=20160 valid=13677 cov=0.931 d04=0.036 prob_err=0.00e+00
+eps=0.50 seed=20250603 rows=20160 valid=13761 cov=0.931 d04=0.038 prob_err=0.00e+00
+eps=0.50 seed=20250604 rows=20160 valid=13984 cov=0.931 d04=0.035 prob_err=0.00e+00
+eps=0.50 seed=20250605 rows=20160 valid=13887 cov=0.931 d04=0.034 prob_err=0.00e+00
+eps=0.50 seed=20250606 rows=20160 valid=14028 cov=0.931 d04=0.034 prob_err=0.00e+00
+eps=0.50 seed=20250607 rows=20160 valid=13733 cov=0.931 d04=0.033 prob_err=0.00e+00
+eps=0.50 seed=20250608 rows=20160 valid=13754 cov=0.931 d04=0.036 prob_err=0.00e+00
+eps=0.50 seed=20250609 rows=20160 valid=13769 cov=0.931 d04=0.036 prob_err=0.00e+00
+eps=0.50 seed=20250610 rows=20160 valid=14025 cov=0.931 d04=0.035 prob_err=0.00e+00
+
+wrote 30 logs to E:\baking\_wt_a3_latest\data\ope_experiments
+                  action_coverage_trainval  discount_04_share  discount_06_share  max_action_prob_abs_error  inventory_identity_violations
+exploration_rate                                                                                                                          
+0.15                                0.9291             0.0107             0.0426                        0.0                            0.0
+0.30                                0.9313             0.0209             0.0610                        0.0                            0.0
+0.50                                0.9313             0.0353             0.0858                        0.0                            0.0

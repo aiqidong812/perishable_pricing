@@ -75,3 +75,36 @@ python -m unittest discover -s tests
 | `results/version_c/` | 版本 C 的冻结配置、一次性结果、判定与验收门；协议见 `reports3/version_c_protocol.md` |
 
 阶段 2 的探索见 `reports3/research_problem_validation.md`；阶段 4 的完整分析见 `reports3/experiment_analysis.md`；十种子复核、版本 C 与置换列同步修正见该文件第 13--15 节。试点结果只用于方向判断，不是最终实验；`results/multiseed/` 与 `results/version_c/` 均不改变 B 的冻结判定。
+
+---
+
+## OPE（Kernel FQE）实验：`results/ope/` 与 `scripts/ope_*.py`
+
+按 `adjustment_prompt.docx` 新增，独立于上述 B/C 冻结结果，不覆盖任何既有文件。数据在 `data/ope_experiments/`，报告在 `reports3/ope/`。
+
+| 脚本 | 作用 |
+|---|---|
+| `scripts/ope_generate_data.py` | 生成 30 份探索率受控日志（$\varepsilon=0.15/0.30/0.50$ × 10 种子）、清单、CRN 检查与配置 |
+| `scripts/ope_run_experiments.py` | 验证集网格选参（360 配置）、Kernel/Linear FQE、IPS/SNIPS、200 种子模拟器真值、排序与支持诊断 |
+| `scripts/ope_analyze_results.py` | 读取冻结结果生成汇总表、可解释性 CSV 与 `paper3/figures/fig4_*.png` |
+
+```powershell
+py -m unittest tests.test_ope
+py scripts/ope_generate_data.py
+py scripts/ope_run_experiments.py
+py scripts/ope_analyze_results.py
+```
+
+| 文件（`results/ope/`） | 内容 |
+|---|---|
+| `ground_truth.csv`、`ground_truth_seed_values.csv` | 三目标策略的模拟器真值（200 MC 种子、MC 标准误、区间、经营分项） |
+| `validation_grid.csv`、`selected_hyperparams.csv` | 全部 360 行选参记录与逐设置选中配置 |
+| `estimates_long.csv` | 10 种子 × 3 探索率 × 3 策略 × 4 估计器的估计值 |
+| `metrics_by_setting.csv` | 逐设置的 Bias、MAE、RMSE、方差、覆盖率、运行时间、ESS |
+| `support_diagnostics.csv`、`support_by_eps.csv`、`behavior_action_distribution.csv` | 目标策略支持度、IPS 权重分布、行为动作分布与熵 |
+| `ranking_by_seed.csv`、`ranking_accuracy.csv` | 策略排序准确率 |
+| `table_main.csv`、`table_by_estimator.csv` | 论文表 5、表 6 的汇总来源 |
+| `q_*.csv` | 可解释性：贪心动作按压力分位、Q 曲线、状态偏依赖 |
+| `experiment_config.json` | 协议、种子、网格与环境记录 |
+
+完整结果与分析见 `reports3/ope/results_analysis.md`、`reports3/ope/feasibility_audit.md`、`reports3/ope/protocol.md`、`reports3/ope/change_log.md`。

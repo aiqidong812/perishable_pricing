@@ -1,0 +1,42 @@
+{
+  "policy_version": "ope-v1: behavior=fixed-expected-rest(no daily_shock); targets=fixed_09/time_rule/dynamic eps=0.10",
+  "git_commit": "86f1debc323e3e99bd41086c153366630804bc3b",
+  "exploration_rates": [
+    0.15,
+    0.3,
+    0.5
+  ],
+  "seeds": [
+    20250601,
+    20250602,
+    20250603,
+    20250604,
+    20250605,
+    20250606,
+    20250607,
+    20250608,
+    20250609,
+    20250610
+  ],
+  "n_days": 180,
+  "split_days": {
+    "train": 120,
+    "val": 30,
+    "test": 30
+  },
+  "target_eps": 0.1,
+  "target_policies": [
+    "fixed_09",
+    "time_rule",
+    "dynamic"
+  ],
+  "data_dir": "data\\ope_experiments",
+  "n_logs": 30,
+  "original_data_untouched": true,
+  "crn_design": "SeedSequence(seed).spawn(3): env / demand / behavior; demand_u and policy uniforms pre-generated per seed, independent of epsilon",
+  "behavior_policy": {
+    "rule": "raw_d = clip(1 - 0.55*util - 0.12*pt, 0.4, 1.0); nearest feasible",
+    "expected_rest": "base * store_f * dow_factor * season_factor * weather_factor * sum(slot_share[t:]) (observable; daily_shock excluded)",
+    "mix": "pi(a|s) = (1-eps)*1[a=rule(s)] + eps/|A(s)| for a in feasible A(s)"
+  }
+}

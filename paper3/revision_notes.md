@@ -40,3 +40,12 @@
 - 论文新增 4.8「十种子复核：把样本不足与效应大小分开」与 4.9「版本 C：补齐 SKU 覆盖后的预注册复制」，正文给出池化表、C 主结果表与多种子图各一，逐种子 10 行表由图 4(b) 承载以避免信息重复。摘要、定价规则、讨论与局限、结论、后续路线同步接到新证据：8% 门槛被排除、效应停在 ±3%、内部档代价在独立样本与 C 上重复出现，护栏不因换种子或扩同类样本而放宽。
 - 篇幅：新增约 3 页内容靠去重与排版压缩腾出——删与 1.4 节文字重复的四层框架 TikZ 图、逐种子表改由图承载、四张图统一收窄、行距与段距回调、参考文献字号收紧、末页用 `\enlargethispage` 收束。XeLaTeX 两次编译仍为单栏 A4 **15 页**，无未定义引用、无 Overfull。
 - 文档：`experiment_analysis.md` 新增 13--15 节；`deviations.md` 追加 D13--D15 并把两套 D10--D12 的编号冲突消解；`experiments3/README.md`、`paper3/README.md`、本报告与根目录 README 同步。
+
+## 6. 第三轮：按调整要求扩展为 Kernel Fitted Q Evaluation
+
+本轮按 `adjustment_prompt.docx` 在 `assignment3` 最新提交 `86f1deb` 上新增策略价值评估实验并重写论文，**五节结构与标题角色保持不变**（应用场景与问题需求；指标讨论与核方法选择；目标算法；实验结果与讨论；结论）。上一轮的 NW/LL 结论与冻结文件未改动，作为「前期工作与继承的事实」写入第 1.2 节；旧的 `fig3_*` 图与 `make_figures.py` 保留未删。
+
+- 数据：修复行为策略中不可观测 `daily_shock` 泄露（新规则与旧规则在 4.10% 的有效行上动作不同，探索标记与 `daily_shock` 相关系数 0.0057）；按 $\varepsilon\in\{0.15,0.30,0.50\}$ 各 10 种子生成 30 份日志（`data/ope_experiments/`，63 个文件），SeedSequence 三流 CRN，行为概率精确写入；七项机械审计、CRN 检查与无泄露特征检验全部通过，Go/No-Go 报告见 `reports3/ope/feasibility_audit.md`。
+- 方法：有限期向后 FQE（$\gamma=1$，终期报废计入第 7 时段奖励，死状态解析价值），乘积核 $K_S\cdot K_A$ 的 RKHS + KRR，Nyström（200 地标点）与精确 KRR 单元测试一致；Linear FQE（71 维设计、相对岭）共享同一状态/动作/奖励/终止/Bellman 目标；IPS/SNIPS 不截断；200 MC 种子独立回放给出模拟器真值。协议冻结于 `reports3/ope/protocol.md`。
+- 结果：9 个设置上 Kernel FQE 的 RMSE 全部低于 Linear FQE（低 6%–54%）、全部低于 IPS/SNIPS（SNIPS 为 2.5–10.6 倍）；平均偏差为真值的 −3.4% 至 +0.8%，覆盖率平均 0.97；但 Kernel FQE 并非无偏、排序不如 Linear FQE、验证 MSE 只 4/9 偏向核、$h_s=6.0$ 位于网格上界、运行时间约为线性/IS 的几十倍。完整表格见 `reports3/ope/results_analysis.md`。
+- 论文：`main.tex` 重写（含 6 张图、7 张表、21 条真实文献），`main.pdf` XeLaTeX 两次编译，单栏 A4 **15 页**，无未定义引用、无 Overfull；摘要、讨论与结论均明示真值为模拟器真值、非现实利润，不声称隐私优势。`reports3/ope/change_log.md` 记录新增/修改文件清单与复现命令。

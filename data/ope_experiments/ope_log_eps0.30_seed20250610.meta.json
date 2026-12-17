@@ -1,0 +1,79 @@
+{
+  "exploration_rate": 0.3,
+  "seed": 20250610,
+  "policy_version": "ope-v1: behavior=fixed-expected-rest(no daily_shock); targets=fixed_09/time_rule/dynamic eps=0.10",
+  "behavior_policy": {
+    "rule": "heuristic: raw_d = clip(1 - 0.55*util - 0.12*pt, 0.4, 1.0); nearest feasible",
+    "expected_rest": "base * store_f * dow_factor * season_factor * weather_factor * sum(slot_share[t:])  (no daily_shock)",
+    "urgency_threshold": 0.3,
+    "urgency_weight": 0.55,
+    "pressure_weight": 0.12,
+    "exploration": "epsilon-uniform over feasible actions on u_explore < epsilon",
+    "epsilon": 0.3
+  },
+  "dgp": {
+    "dates": [
+      "2024-03-01",
+      "2024-08-27"
+    ],
+    "n_days": 180,
+    "split_days": {
+      "train": 120,
+      "val": 30,
+      "test": 30
+    },
+    "stores": [
+      "S1",
+      "S2"
+    ],
+    "skus": [
+      "BAG",
+      "CRO",
+      "TOA",
+      "SOU",
+      "DAN",
+      "BGL",
+      "SAN",
+      "CAK"
+    ],
+    "discount_grid": [
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6,
+      0.5,
+      0.4
+    ],
+    "margin_floor": 0.15,
+    "daily_shock_sigma": 0.1,
+    "production_noise_sigma": 0.18,
+    "nb_dispersion": 12.0,
+    "rng": "SeedSequence(seed).spawn(3): env / demand / behavior; demand and policy uniforms pre-generated"
+  },
+  "n_rows": 20160,
+  "n_valid_rows": 15441,
+  "discount_distribution_valid": {
+    "0.4": 0.0215,
+    "0.5": 0.0484,
+    "0.6": 0.0635,
+    "0.7": 0.0685,
+    "0.8": 0.0948,
+    "0.9": 0.1997,
+    "1.0": 0.5035
+  },
+  "action_coverage_trainval": 0.9313186813186813,
+  "coverage_cells_possible_trainval": 364,
+  "coverage_cells_observed_trainval": 339,
+  "n_valid_trainval": 12906,
+  "n_valid_test": 2535,
+  "gen_seconds": 2.91,
+  "checks": {
+    "max_action_prob_abs_error": 0.0,
+    "inventory_identity_violations": 0,
+    "slot_chaining_violations": 11941,
+    "max_profit_accounting_error": 5.684341886080802e-14,
+    "feasible_mask_matches_rule": true
+  },
+  "log_file": "ope_log_eps0.30_seed20250610.csv.gz"
+}
