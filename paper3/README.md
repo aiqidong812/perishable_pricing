@@ -42,6 +42,6 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 - 排序：`ranking_by_seed.csv`、`ranking_accuracy.csv`
 - 汇总表：`table_main.csv`、`table_by_estimator.csv`、`support_by_eps.csv`、`behavior_action_distribution.csv`
 - 可解释性：`q_greedy_by_pressure.csv`、`q_curves_pressure.csv`、`q_partial_dependence.csv`
-- 日志清单与 CRN 检查：`data/ope_experiments/ope_data_manifest.csv`、`ope_crn_check.csv`、`ope_config.json`
+- 日志清单与 CRN 检查：`data/ope_experiments/ope_data_manifest.csv`、`ope_crn_check.csv`、`ope_experiment_config.json`
 
 报告：`reports3/ope/feasibility_audit.md`（Go/No-Go 审计）、`reports3/ope/protocol.md`（冻结协议）、`reports3/ope/results_analysis.md`（完整结果与分析）、`reports3/ope/change_log.md`（本轮变更）。前期 NW/LL 的数据来源说明仍见 `experiments3/results/` 下既有文件与 `reports3/experiment_analysis.md`。

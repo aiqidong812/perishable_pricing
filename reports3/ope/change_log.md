@@ -30,7 +30,7 @@
 
 - `ope_log_eps{0.15,0.30,0.50}_seed{20250601..20250610}.csv.gz`：30 份日志，每份 20,160 行。
 - 每份日志对应的 `.meta.json`（30 个）。
-- `ope_data_manifest.csv`、`ope_crn_check.csv`、`ope_config.json`。
+- `ope_data_manifest.csv`、`ope_crn_check.csv`、`ope_experiment_config.json`。
 
 ### 2.3 结果（`experiments3/results/ope/`）
 
@@ -76,7 +76,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-依赖：Python 3（numpy、pandas、scipy、matplotlib）与 TeX Live 2025（XeLaTeX、ctex）。种子、配置与随机流全部记录在 `data/ope_experiments/ope_config.json` 与 `experiments3/results/ope/experiment_config.json`。
+依赖：Python 3（numpy、pandas、scipy、matplotlib）与 TeX Live 2025（XeLaTeX、ctex）。种子、配置与随机流全部记录在 `data/ope_experiments/ope_experiment_config.json` 与 `experiments3/results/ope/experiment_config.json`。
 
 ## 5. 关键结果与限制（详见 `results_analysis.md`）
 
