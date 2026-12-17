@@ -1,0 +1,47 @@
+name: Compile Assignment 3 LaTeX
+
+on:
+  push:
+    branches: [assignment3]
+    paths:
+      - 'paper3/**'
+      - '.github/workflows/compile-assignment3.yml'
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Compile paper with XeLaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: paper3/main.tex
+          latexmk_use_xelatex: true
+          latexmk_shell_escape: false
+          args: -interaction=nonstopmode -file-line-error
+      - name: Package submission files
+        run: |
+          mkdir -p submission
+          cp paper3/main.pdf submission/main.pdf
+          cp -r paper3 submission/paper3
+          cp -r scripts submission/scripts
+          cp -r reports3 submission/reports3
+          cat > submission/README.txt <<'EOF'
+          Assignment 3 submission package
+          - paper3/main.pdf: compiled paper
+          - paper3/main.tex and paper3/figures: LaTeX source and figures
+          - scripts/: project Python scripts
+          - reports3/: experiment reports and audit documentation
+          Compile paper3/main.tex with XeLaTeX / latexmk.
+          EOF
+          cd submission && zip -qr ../assignment3_submission.zip .
+      - name: Upload PDF and source bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: assignment3-submission
+          path: |
+            paper3/main.pdf
+            assignment3_submission.zip
+          if-no-files-found: error
