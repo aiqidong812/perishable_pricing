@@ -17,7 +17,8 @@ jobs:
       - name: Compile paper with XeLaTeX
         uses: xu-cheng/latex-action@v4
         with:
-          root_file: paper3/main.tex
+          root_file: main.tex
+          working_directory: paper3
           latexmk_use_xelatex: true
           latexmk_shell_escape: false
           args: -interaction=nonstopmode -file-line-error
