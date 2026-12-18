@@ -1,0 +1,165 @@
+{
+  "assignment": 4,
+  "created_at": "2026-12-18T23:44:52+08:00",
+  "seed": 20261218,
+  "n_boot": 1000,
+  "data": {
+    "A_path": "data\\processed\\bakery_pricing_log.csv",
+    "A_sha256": "bb8155cacf405b994b154467d1598622189bdfb7ffb45763ae0eadf31659f0b2",
+    "B_path": "data\\processed\\bakery_pricing_log_seed20250601.csv",
+    "B_sha256": "b57ae2ad4eb69770a82233da90c9b356de8f23d95b602d846d78c1d581df0e52"
+  },
+  "label": "demand_realized",
+  "secondary_label": "units_sold",
+  "features": [
+    "discount_rate",
+    "inventory_start",
+    "shelf_life_remaining_h",
+    "demand_forecast",
+    "sku_id",
+    "store_id",
+    "slot_id",
+    "is_weekend",
+    "weather"
+  ],
+  "categories": {
+    "sku_id": {
+      "BAG": 0,
+      "BGL": 1,
+      "CAK": 2,
+      "CRO": 3,
+      "DAN": 4,
+      "SAN": 5,
+      "SOU": 6,
+      "TOA": 7
+    },
+    "store_id": {
+      "S1": 0,
+      "S2": 1
+    },
+    "slot_id": {
+      "1": 0,
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "5": 4,
+      "6": 5,
+      "7": 6
+    },
+    "is_weekend": {
+      "0": 0,
+      "1": 1
+    },
+    "weather": {
+      "cloudy": 0,
+      "rainy": 1,
+      "sunny": 2
+    }
+  },
+  "protocol": {
+    "split": "time: train 120d / val 30d / test 30d",
+    "selection": "validation overall MAE only; test not read",
+    "gam_lam_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "gam_interaction_rule": "select tensor only if val MAE improves >=1%",
+    "nw_grid": [
+      0.4,
+      0.6,
+      0.8,
+      1.0,
+      1.2
+    ],
+    "ll_grid": [
+      0.6,
+      0.8,
+      1.0,
+      1.2,
+      1.5
+    ],
+    "bootstrap": "day-cluster pooled-row, 1000 draws"
+  },
+  "selected": {
+    "ols": {
+      "kind": "linear"
+    },
+    "nw": {
+      "kind": "NW",
+      "h": 0.6,
+      "kernel_cols": [
+        32,
+        33
+      ]
+    },
+    "ll": {
+      "kind": "LL",
+      "h": 0.8,
+      "kernel_cols": [
+        32,
+        33
+      ]
+    },
+    "gam": {
+      "kind": "gam",
+      "family": "poisson",
+      "lam": 100.0,
+      "interaction": false,
+      "n_splines": [
+        8,
+        10,
+        8,
+        10
+      ]
+    },
+    "lgbm": {
+      "kind": "lgbm",
+      "params": {
+        "n_estimators": 1200,
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "min_child_samples": 10,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1.0
+      },
+      "n_estimators": 201
+    }
+  },
+  "validation": {
+    "n_train": 11061,
+    "n_val": 2725,
+    "n_a04_val": 22,
+    "best": {
+      "model": "LightGBM",
+      "label": "demand_realized",
+      "n": 2725,
+      "MAE": 2.4071060188973754,
+      "RMSE": 3.687628063860467,
+      "WAPE": 0.4155967751058321,
+      "Bias": -0.3892079313824188,
+      "R2": 0.6231485637957879,
+      "n_a04": 22,
+      "MAE_a04": 10.027576946235675,
+      "Bias_a04": -4.552522069464948,
+      "n_boundary": 106,
+      "MAE_boundary": 5.611482697956884,
+      "MAE_interior": 2.179594159530726,
+      "spec": "{\"kind\": \"lgbm\", \"params\": {\"n_estimators\": 1200, \"learning_rate\": 0.03, \"num_leaves\": 31, \"min_child_samples\": 10, \"subsample\": 0.9, \"colsample_bytree\": 0.9, \"reg_lambda\": 1.0}, \"n_estimators\": 201}",
+      "seconds": 1.052
+    },
+    "gam_family": "poisson",
+    "gam_lam": 100.0,
+    "gam_additive_MAE": 2.427545595673658,
+    "gam_tensor_MAE": 2.4278230219523422,
+    "gam_interaction_used": false,
+    "selected_nw_h": 0.6,
+    "selected_ll_h": 0.8,
+    "selected_lgbm_iter": 201
+  },
+  "code_sha256": "570a07958ff0a6ad4c1fe2c9cba751a1bbeccf1e17b0785ee82a76dc8cb9c2af",
+  "test_evaluated": true,
+  "test_evaluated_at": "2026-12-19T00:08:25+08:00"
+}

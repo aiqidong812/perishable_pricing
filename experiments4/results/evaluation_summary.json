@@ -1,0 +1,458 @@
+{
+  "config": {
+    "assignment": 4,
+    "created_at": "2026-12-18T23:44:52+08:00",
+    "seed": 20261218,
+    "n_boot": 1000,
+    "data": {
+      "A_path": "data\\processed\\bakery_pricing_log.csv",
+      "A_sha256": "bb8155cacf405b994b154467d1598622189bdfb7ffb45763ae0eadf31659f0b2",
+      "B_path": "data\\processed\\bakery_pricing_log_seed20250601.csv",
+      "B_sha256": "b57ae2ad4eb69770a82233da90c9b356de8f23d95b602d846d78c1d581df0e52"
+    },
+    "label": "demand_realized",
+    "secondary_label": "units_sold",
+    "features": [
+      "discount_rate",
+      "inventory_start",
+      "shelf_life_remaining_h",
+      "demand_forecast",
+      "sku_id",
+      "store_id",
+      "slot_id",
+      "is_weekend",
+      "weather"
+    ],
+    "categories": {
+      "sku_id": {
+        "BAG": 0,
+        "BGL": 1,
+        "CAK": 2,
+        "CRO": 3,
+        "DAN": 4,
+        "SAN": 5,
+        "SOU": 6,
+        "TOA": 7
+      },
+      "store_id": {
+        "S1": 0,
+        "S2": 1
+      },
+      "slot_id": {
+        "1": 0,
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        "5": 4,
+        "6": 5,
+        "7": 6
+      },
+      "is_weekend": {
+        "0": 0,
+        "1": 1
+      },
+      "weather": {
+        "cloudy": 0,
+        "rainy": 1,
+        "sunny": 2
+      }
+    },
+    "protocol": {
+      "split": "time: train 120d / val 30d / test 30d",
+      "selection": "validation overall MAE only; test not read",
+      "gam_lam_grid": [
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "gam_interaction_rule": "select tensor only if val MAE improves >=1%",
+      "nw_grid": [
+        0.4,
+        0.6,
+        0.8,
+        1.0,
+        1.2
+      ],
+      "ll_grid": [
+        0.6,
+        0.8,
+        1.0,
+        1.2,
+        1.5
+      ],
+      "bootstrap": "day-cluster pooled-row, 1000 draws"
+    },
+    "selected": {
+      "ols": {
+        "kind": "linear"
+      },
+      "nw": {
+        "kind": "NW",
+        "h": 0.6,
+        "kernel_cols": [
+          32,
+          33
+        ]
+      },
+      "ll": {
+        "kind": "LL",
+        "h": 0.8,
+        "kernel_cols": [
+          32,
+          33
+        ]
+      },
+      "gam": {
+        "kind": "gam",
+        "family": "poisson",
+        "lam": 100.0,
+        "interaction": false,
+        "n_splines": [
+          8,
+          10,
+          8,
+          10
+        ]
+      },
+      "lgbm": {
+        "kind": "lgbm",
+        "params": {
+          "n_estimators": 1200,
+          "learning_rate": 0.03,
+          "num_leaves": 31,
+          "min_child_samples": 10,
+          "subsample": 0.9,
+          "colsample_bytree": 0.9,
+          "reg_lambda": 1.0
+        },
+        "n_estimators": 201
+      }
+    },
+    "validation": {
+      "n_train": 11061,
+      "n_val": 2725,
+      "n_a04_val": 22,
+      "best": {
+        "model": "LightGBM",
+        "label": "demand_realized",
+        "n": 2725,
+        "MAE": 2.4071060188973754,
+        "RMSE": 3.687628063860467,
+        "WAPE": 0.4155967751058321,
+        "Bias": -0.3892079313824188,
+        "R2": 0.6231485637957879,
+        "n_a04": 22,
+        "MAE_a04": 10.027576946235675,
+        "Bias_a04": -4.552522069464948,
+        "n_boundary": 106,
+        "MAE_boundary": 5.611482697956884,
+        "MAE_interior": 2.179594159530726,
+        "spec": "{\"kind\": \"lgbm\", \"params\": {\"n_estimators\": 1200, \"learning_rate\": 0.03, \"num_leaves\": 31, \"min_child_samples\": 10, \"subsample\": 0.9, \"colsample_bytree\": 0.9, \"reg_lambda\": 1.0}, \"n_estimators\": 201}",
+        "seconds": 1.052
+      },
+      "gam_family": "poisson",
+      "gam_lam": 100.0,
+      "gam_additive_MAE": 2.427545595673658,
+      "gam_tensor_MAE": 2.4278230219523422,
+      "gam_interaction_used": false,
+      "selected_nw_h": 0.6,
+      "selected_ll_h": 0.8,
+      "selected_lgbm_iter": 201
+    },
+    "code_sha256": "570a07958ff0a6ad4c1fe2c9cba751a1bbeccf1e17b0785ee82a76dc8cb9c2af",
+    "test_evaluated": false
+  },
+  "gam_summary": {
+    "family": "poisson",
+    "lam": 100.0,
+    "interaction": false,
+    "n_splines": [
+      8,
+      10,
+      8,
+      10
+    ],
+    "edf_total": 31.68837120611546,
+    "aic": 53790.17063241619,
+    "aicc": 53790.37035797404,
+    "gcv": NaN,
+    "pseudo_r2": {
+      "explained_deviance": 0.6634879944710323,
+      "McFadden": 0.5955833011927893,
+      "McFadden_adj": 0.40371414191274935
+    },
+    "deviance": 18503.120888887785,
+    "fit_seconds": 0.2716081142425537,
+    "terms": [
+      {
+        "term": "spline_term",
+        "n_coefs": 8,
+        "edof": 5.310095499856377
+      },
+      {
+        "term": "spline_term",
+        "n_coefs": 10,
+        "edof": 4.002139660258211
+      },
+      {
+        "term": "spline_term",
+        "n_coefs": 8,
+        "edof": 4.939732895271282
+      },
+      {
+        "term": "spline_term",
+        "n_coefs": 10,
+        "edof": 3.6977939846927246
+      },
+      {
+        "term": "factor_term",
+        "n_coefs": 8,
+        "edof": 5.762356668001274
+      },
+      {
+        "term": "factor_term",
+        "n_coefs": 2,
+        "edof": 0.9808424636636724
+      },
+      {
+        "term": "factor_term",
+        "n_coefs": 7,
+        "edof": 4.036068741170187
+      },
+      {
+        "term": "factor_term",
+        "n_coefs": 2,
+        "edof": 0.9775178363702528
+      },
+      {
+        "term": "factor_term",
+        "n_coefs": 3,
+        "edof": 1.9818234568314779
+      },
+      {
+        "term": "intercept_term",
+        "n_coefs": 1,
+        "edof": 1.559653833793232e-20
+      }
+    ]
+  },
+  "test_metrics": [
+    {
+      "model": "LightGBM",
+      "label": "demand_realized",
+      "n": 2705,
+      "MAE": 2.2789661369430316,
+      "RMSE": 3.561548629977309,
+      "WAPE": 0.4149012922621416,
+      "Bias": -0.3106587788065818,
+      "R2": 0.6573198008276555,
+      "n_a04": 33,
+      "MAE_a04": 8.34680203879341,
+      "Bias_a04": -4.9717785504724485,
+      "n_boundary": 126,
+      "MAE_boundary": 5.494837532355227,
+      "MAE_interior": 2.042810787730061
+    },
+    {
+      "model": "GAM",
+      "label": "demand_realized",
+      "n": 2705,
+      "MAE": 2.2828469444234516,
+      "RMSE": 3.3317561593474005,
+      "WAPE": 0.4156078196705772,
+      "Bias": 0.2763655353424726,
+      "R2": 0.7001129777461184,
+      "n_a04": 33,
+      "MAE_a04": 8.258658982481302,
+      "Bias_a04": 1.6511129825378719,
+      "n_boundary": 126,
+      "MAE_boundary": 5.7520127474343905,
+      "MAE_interior": 2.0579054688532112
+    },
+    {
+      "model": "LL",
+      "label": "demand_realized",
+      "n": 2705,
+      "MAE": 2.4920525633332797,
+      "RMSE": 3.7698075018333594,
+      "WAPE": 0.45369512611498997,
+      "Bias": 0.4292695727053308,
+      "R2": 0.6160721630981199,
+      "n_a04": 33,
+      "MAE_a04": 9.975918147712173,
+      "Bias_a04": -2.050126742010165,
+      "n_boundary": 126,
+      "MAE_boundary": 6.928250001039225,
+      "MAE_interior": 2.1720951678968135
+    },
+    {
+      "model": "NW",
+      "label": "demand_realized",
+      "n": 2705,
+      "MAE": 2.4989776645631046,
+      "RMSE": 3.799884235927903,
+      "WAPE": 0.4549558879151432,
+      "Bias": 0.28753883842078176,
+      "R2": 0.6099215257136441,
+      "n_a04": 33,
+      "MAE_a04": 10.306388176425644,
+      "Bias_a04": -4.726160615806102,
+      "n_boundary": 126,
+      "MAE_boundary": 6.641891610727339,
+      "MAE_interior": 2.197257356448975
+    },
+    {
+      "model": "OLS",
+      "label": "demand_realized",
+      "n": 2705,
+      "MAE": 2.5879245802828232,
+      "RMSE": 4.08636234949529,
+      "WAPE": 0.47114927915365706,
+      "Bias": 0.11730155155329573,
+      "R2": 0.5488873541760007,
+      "n_a04": 33,
+      "MAE_a04": 11.669911567234914,
+      "Bias_a04": -9.507252571884498,
+      "n_boundary": 126,
+      "MAE_boundary": 7.386778770711664,
+      "MAE_interior": 2.2478543018821506
+    }
+  ],
+  "B_metrics": [
+    {
+      "model": "GAM",
+      "label": "demand_realized",
+      "n": 2720,
+      "MAE": 2.331633023705307,
+      "RMSE": 3.4789109661993556,
+      "WAPE": 0.41916998178971815,
+      "Bias": 0.348158438167178,
+      "R2": 0.6905503946605447,
+      "n_a04": 33,
+      "MAE_a04": 11.091897453602968,
+      "Bias_a04": 1.586260828515038,
+      "n_boundary": 116,
+      "MAE_boundary": 6.3073323205713745,
+      "MAE_interior": 2.09282958274766
+    },
+    {
+      "model": "OLS",
+      "label": "demand_realized",
+      "n": 2720,
+      "MAE": 2.6158984998011023,
+      "RMSE": 4.200970053427809,
+      "WAPE": 0.4702738876046926,
+      "Bias": 0.22086933340846804,
+      "R2": 0.5487653140387732,
+      "n_a04": 33,
+      "MAE_a04": 13.714913736829713,
+      "Bias_a04": -10.887957281500011,
+      "n_boundary": 116,
+      "MAE_boundary": 7.922027346145626,
+      "MAE_interior": 2.2904637762117965
+    },
+    {
+      "model": "LightGBM",
+      "label": "demand_realized",
+      "n": 2720,
+      "MAE": 2.3042768800472477,
+      "RMSE": 3.6785351275901887,
+      "WAPE": 0.4142520233792805,
+      "Bias": -0.25691244873164637,
+      "R2": 0.654018306654067,
+      "n_a04": 33,
+      "MAE_a04": 11.990115764691483,
+      "Bias_a04": -5.6868549988982,
+      "n_boundary": 116,
+      "MAE_boundary": 6.394654013431585,
+      "MAE_interior": 2.0627887142037054
+    }
+  ],
+  "units_sold_metrics": [
+    {
+      "model": "GAM-Poisson",
+      "label": "units_sold",
+      "n": 2705,
+      "MAE": 2.073050776466044,
+      "RMSE": 2.897891685063537,
+      "WAPE": 0.40699683193066116,
+      "Bias": 0.14275815069629066,
+      "R2": 0.6812298829082586,
+      "n_a04": 33,
+      "MAE_a04": 4.959983052705111,
+      "Bias_a04": 0.8631282491971529,
+      "n_boundary": 126,
+      "MAE_boundary": 3.8533088935637294,
+      "MAE_interior": 1.9583851234338467
+    },
+    {
+      "model": "GAM-Poisson-uncensored",
+      "label": "units_sold",
+      "n": 2506,
+      "MAE": 2.04868342736642,
+      "RMSE": 2.845296551697647,
+      "WAPE": 0.41763610745792307,
+      "Bias": 0.15180131199541105,
+      "R2": 0.6393948798735777,
+      "n_a04": 17,
+      "MAE_a04": 4.614110615105238,
+      "Bias_a04": 0.16666125353361286,
+      "n_boundary": 79,
+      "MAE_boundary": 3.937676257590119,
+      "MAE_interior": 1.9659235606684917
+    }
+  ],
+  "bootstrap_note": "day-cluster pooled-row bootstrap; delta=MAE_GAM - MAE_baseline",
+  "config_sha256_before": "6ba576b28a91532d8f51ae0d34bee27933bc31e378b77143060b4046b2e3ca58",
+  "test_rows": 2705,
+  "test_a04_rows": 33,
+  "test_boundary_rows": 126,
+  "test_dates": 30,
+  "selected": {
+    "ols": {
+      "kind": "linear"
+    },
+    "nw": {
+      "kind": "NW",
+      "h": 0.6,
+      "kernel_cols": [
+        32,
+        33
+      ]
+    },
+    "ll": {
+      "kind": "LL",
+      "h": 0.8,
+      "kernel_cols": [
+        32,
+        33
+      ]
+    },
+    "gam": {
+      "kind": "gam",
+      "family": "poisson",
+      "lam": 100.0,
+      "interaction": false,
+      "n_splines": [
+        8,
+        10,
+        8,
+        10
+      ]
+    },
+    "lgbm": {
+      "kind": "lgbm",
+      "params": {
+        "n_estimators": 1200,
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "min_child_samples": 10,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1.0
+      },
+      "n_estimators": 201
+    }
+  }
+}

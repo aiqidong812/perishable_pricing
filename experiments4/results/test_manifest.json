@@ -1,0 +1,9 @@
+{
+  "evaluated_at": "2026-12-19T00:08:25+08:00",
+  "test_rows": 2705,
+  "test_a04_rows": 33,
+  "test_boundary_rows": 126,
+  "data_sha256": "bb8155cacf405b994b154467d1598622189bdfb7ffb45763ae0eadf31659f0b2",
+  "code_sha256": "570a07958ff0a6ad4c1fe2c9cba751a1bbeccf1e17b0785ee82a76dc8cb9c2af",
+  "note": "single test evaluation after validation-only freeze"
+}

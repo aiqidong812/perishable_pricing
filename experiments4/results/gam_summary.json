@@ -1,0 +1,74 @@
+{
+  "family": "poisson",
+  "lam": 100.0,
+  "interaction": false,
+  "n_splines": [
+    8,
+    10,
+    8,
+    10
+  ],
+  "edf_total": 31.68837120611546,
+  "aic": 53790.17063241619,
+  "aicc": 53790.37035797404,
+  "gcv": NaN,
+  "pseudo_r2": {
+    "explained_deviance": 0.6634879944710323,
+    "McFadden": 0.5955833011927893,
+    "McFadden_adj": 0.40371414191274935
+  },
+  "deviance": 18503.120888887785,
+  "fit_seconds": 1.2670557498931885,
+  "terms": [
+    {
+      "term": "spline_term",
+      "n_coefs": 8,
+      "edof": 5.310095499856377
+    },
+    {
+      "term": "spline_term",
+      "n_coefs": 10,
+      "edof": 4.002139660258211
+    },
+    {
+      "term": "spline_term",
+      "n_coefs": 8,
+      "edof": 4.939732895271282
+    },
+    {
+      "term": "spline_term",
+      "n_coefs": 10,
+      "edof": 3.6977939846927246
+    },
+    {
+      "term": "factor_term",
+      "n_coefs": 8,
+      "edof": 5.762356668001274
+    },
+    {
+      "term": "factor_term",
+      "n_coefs": 2,
+      "edof": 0.9808424636636724
+    },
+    {
+      "term": "factor_term",
+      "n_coefs": 7,
+      "edof": 4.036068741170187
+    },
+    {
+      "term": "factor_term",
+      "n_coefs": 2,
+      "edof": 0.9775178363702528
+    },
+    {
+      "term": "factor_term",
+      "n_coefs": 3,
+      "edof": 1.9818234568314779
+    },
+    {
+      "term": "intercept_term",
+      "n_coefs": 1,
+      "edof": 1.559653833793232e-20
+    }
+  ]
+}

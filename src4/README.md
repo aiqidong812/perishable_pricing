@@ -1,0 +1,52 @@
+# src4：A4 的 GAM 需求模型
+
+本目录只包含第四次作业新增的代码，不修改 A1--A3 的脚本、数据与冻结结果。目标是在同一份校准仿真日志上，比较线性模型、NW/LL 局部核、GAM 与 LightGBM，并把 GAM 的平滑项解释为条件需求曲线，而不是因果弹性。
+
+## 数据与标签
+
+- 主数据：`data/processed/bakery_pricing_log.csv`（A，SHA256 见 `experiments4/results/frozen_config.json`）。
+- 外部种子检查：`data/processed/bakery_pricing_log_seed20250601.csv`（B）。
+- 主标签：`demand_realized`；辅助标签：`units_sold`。
+- 连续特征：`discount_rate`、`inventory_start`、`shelf_life_remaining_h`、`demand_forecast`。
+- 类别特征：`sku_id`、`store_id`、`slot_id`、`is_weekend`、`weather`。
+- 禁止入模：`demand_mean_latent`、`daily_shock`、`demand_realized`、`units_sold` 等事后量；`data.py` 中有显式禁用集合。
+- 时间切分：前 120 天训练、随后 30 天验证、最后 30 天测试；训练/验证/测试分别为 11,061 / 2,725 / 2,705 行。
+
+## 代码结构
+
+| 文件 | 作用 |
+|---|---|
+| `data.py` | 读取、有效性过滤、时间切分、编码、设计矩阵、数据哈希 |
+| `models.py` | `GAMModel`（pyGAM Poisson/LinearGAM）、`LinearModel`、`LGBMModel`、`KernelModel` |
+| `protocol.py` | 输出目录、冻结配置、代码哈希、JSON 写出 |
+| `selection.py` | 只用验证集选参：GAM `lam`、NW/LL 带宽、LightGBM 两组参数；写 `frozen_config.json` |
+| `evaluation.py` | 冻结后一次性测试评价、按日 cluster bootstrap、B 种子外部检查、`units_sold` 辅助、偏效应 |
+| `make_figures.py` | 只读冻结 CSV 生成两张论文图，不重新拟合 |
+
+## 运行
+
+在仓库根目录执行：
+
+```powershell
+python -m src4.selection
+python -m src4.evaluation
+python -m src4.make_figures
+```
+
+`selection.py` 只读训练/验证集，测试集不参与选参。`evaluation.py` 在 `frozen_config.json` 的 `test_evaluated=true` 时会拒绝再次读取测试集；只有机械重跑才使用 `--force`，不得用它反复调参。当前配置已经完成一次测试评价，正常复现时应预期该保护触发。
+
+依赖见仓库根目录的 `requirements4.txt`（numpy、pandas、scipy、scikit-learn、lightgbm、pygam==0.12.0、matplotlib）。运行环境为 Python 3.12；pyGAM 0.12.0 需要 numpy>=2.0、scipy>=1.16 的版本组合，不要退回 0.9.x。
+
+## 输出
+
+所有结果写入 `experiments4/results/`。关键文件：
+
+- `frozen_config.json`：数据哈希、切分、选参网格、最终配置、代码哈希。
+- `selection_candidates.csv`：验证集全部候选与耗时。
+- `test_metrics.csv`、`test_by_discount.csv`、`test_predictions.csv`：一次性测试评价。
+- `bootstrap_deltas.csv`：GAM 相对各基准的按日 cluster bootstrap。
+- `external_B_metrics.csv`：A 训练、B 测试的外部种子检查。
+- `units_sold_metrics.csv`：辅助标签检查。
+- `partial_effects.csv`、`gam_summary.json`：GAM 平滑项、EDF、AIC 与偏效应。
+
+完整字段说明见 `experiments4/results/README.md`。
