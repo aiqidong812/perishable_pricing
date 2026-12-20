@@ -1,0 +1,6 @@
+﻿axes,x,y,non_dominated,gam_on_frontier
+MAE + |bias_0.4|,MAE,abs_bias_a04,LightGBM|GAM,True
+MAE + RMSE,MAE,RMSE,LightGBM|GAM,True
+MAE + MAE_0.4,MAE,MAE_a04,LightGBM|GAM,True
+MAE + MAE_boundary,MAE,MAE_boundary,LightGBM,False
+MAE + MAE_interior,MAE,MAE_interior,LightGBM,False

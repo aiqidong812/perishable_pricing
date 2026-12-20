@@ -1,8 +1,8 @@
-# 烘焙鲜品动态定价：三次作业的完整项目
+# 烘焙鲜品动态定价：四次作业的完整项目
 
-主题：从真实数据校准的需求与库存仿真，到局部化需求估计、核方法变形与动态定价决策评价
+主题：从真实数据校准的需求与库存仿真，到局部化需求估计、核方法变形、广义可加模型与动态定价决策评价
 
-本仓库包含三次课程作业的可复现材料：两个真实数据源、校准仿真定价日志（20,160 行 × 38 列）及其同生成器换种子的确认数据 B、十种子复核数据与版本 C 数据、三次作业各自的代码/实验/论文，以及数据字典与校验报告。当前分支 `assignment3` 的第三次作业论文为 `paper3/main.pdf`（15 页、单栏、XeLaTeX），按调整要求重写为「稀疏价格动作下的动态定价策略价值评估：基于核岭回归的 Fitted Q Evaluation」；上一轮 NW/LL 需求估计的冻结主判定仍为 `not_supported` 并在论文中保留；前两次作业成果保留不动。固定随机种子 20240301（A）/ 20250601（B）/ 20260701（C），OPE 探索率日志另用 20250601–20250610 与 90001–90200，重跑可逐列复现。
+本仓库包含四次课程作业的可复现材料：两个真实数据源、校准仿真定价日志（20,160 行 × 38 列）及其同生成器换种子的确认数据 B、十种子复核数据与版本 C 数据、四次作业各自的代码/实验/论文，以及数据字典与校验报告。当前分支 `assignment4` 的第四次作业论文为 `paper4/main.pdf`（14 页、单栏、XeLaTeX），主题为「可解释的局部化需求响应：广义可加模型在烘焙鲜品动态定价中的检验」；第三次作业论文 `paper3/main.pdf`（15 页）与前两次作业成果保留不动。固定随机种子 20240301（A）/ 20250601（B）/ 20260701（C），第四次作业的选参与 bootstrap 种子为 20261218，OPE 探索率日志另用 20250601–20250610 与 90001–90200，重跑可逐列复现。
 
 ## 1. 目录结构
 
@@ -54,6 +54,9 @@ perishable_pricing/
 │   └── results/                  # 冻结配置、逐点预测、bootstrap、判定、multiseed/、version_c/ 与 ope/（Kernel FQE 结果）
 ├── data/ope_experiments/         # 探索率受控日志（ε=0.15/0.30/0.50 × 10 种子）、清单与 CRN 检查
 ├── paper3/                       # 第三次作业论文（main.tex / main.pdf / 图）
+├── src4/                         # 第四次作业：GAM 需求模型、验证选参、一次性测试评价与多目标比较
+├── experiments4/results/         # 第四次作业的冻结结果与冻结后追加的事后分析
+├── paper4/                       # 第四次作业论文（main.tex / main.pdf / 三张图）
 ├── reports3/                     # 实验协议、偏差记录、分析与研究问题验证（reports3/ope/ 为 OPE 审计、协议与分析）
 ├── tests/                        # 核实现、无泄漏、bootstrap 与一致性测试
 └── README.md
@@ -138,15 +141,28 @@ xelatex main.tex                                       # 第二遍解析交叉�
 
 第三次作业的运行入口与依赖见 `experiments3/README.md`（Python 3.11+、numpy、pandas、scipy、scikit-learn、matplotlib；TeX Live 2025 XeLaTeX）。确认数据 B 由 `src3/simulate_replication.py` 以种子 20250601 生成，与 A 的生成器差异见 `reports3/replication_sim_diff.md`（UTF-16）；10 种子数据由 `src3/simulate_multiseed.py` 生成，版本 C 由 `src3/simulate_c.py` 生成，协议见 `reports3/multiseed_protocol.md` 与 `reports3/version_c_protocol.md`。测试用 `python -m unittest discover -s tests`。OPE（Kernel FQE）部分的数据、选参、估计与图表由 `scripts/ope_generate_data.py`、`scripts/ope_run_experiments.py`、`scripts/ope_analyze_results.py` 生成，说明见 `reports3/ope/protocol.md` 与 `reports3/ope/change_log.md`。
 
+第四次作业的运行入口与依赖见 `src4/README.md`（Python 3.12；numpy、pandas、scipy、scikit-learn、lightgbm、pygam==0.12.0、matplotlib；pyGAM 0.12.0 需要 numpy≥2.0、scipy≥1.16，不要退回 0.9.x）。在仓库根目录执行：
+
+```powershell
+python -m src4.selection       # 只读训练/验证集，冻结选参
+python -m src4.evaluation      # 一次性测试评价（已评价过会拒绝再次读取测试集）
+python -m src4.make_figures    # 论文图 1 与图 3
+python -m src4.make_pareto     # 论文图 2 与两张多目标/ESS 表
+python -m src4.replay_gam      # 冻结之后的 30 天定价回放（事后探索性分析）
+```
+
+`evaluation.py` 在 `frozen_config.json` 的 `test_evaluated=true` 时会拒绝再次读取测试集；只有机械重跑才使用 `--force`，不得用它反复调参。当前配置已经完成一次测试评价，正常复现时应预期该保护触发。结果写入 `experiments4/results/`，字段说明见 `experiments4/results/README.md`。
+
 ## 6. 论文
 
-三篇论文均为单栏 XeLaTeX 编译：
+四篇论文均为单栏 XeLaTeX 编译：
 
 | 论文 | 页数 | 主题 |
 |---|---|---|
 | `paper/main.pdf` | 9 页 | 真实数据清洗、有限期决策建模与仿真日志质量校验 |
 | `paper2/main.pdf` | 13 页 | 分割/核/KNN/LightGBM 对照与定价回放 |
 | `paper3/main.pdf` | 15 页 | 稀疏价格动作下的动态定价策略价值评估：基于核岭回归的 Fitted Q Evaluation |
+| `paper4/main.pdf` | 14 页 | 可解释的局部化需求响应：广义可加模型在烘焙鲜品动态定价中的检验 |
 
 第一次作业论文（`paper/main.pdf`）结构：
 
@@ -173,12 +189,14 @@ xelatex main.tex                                       # 第二遍解析交叉�
 5. 仿真未纳入竞品定价、消费者策略性等待、跨店库存调拨。
 6. 测试集需求均值 4.42 低于训练集 4.93（全部行的 `demand_realized` 均值），源于 8 月季节性回落，是有意的分布漂移。
 
-## 8. 第二次与第三次作业
+## 8. 第二、三、四次作业
 
 **第二次作业**（`src2/`、`experiments2/`、`paper2/`）：在同一测试集比较分割估计、NW 核、KNN 与 LightGBM，发现 LightGBM 点估计最低但按日 bootstrap 差值区间跨 0；定价回放说明预测更准不等于利润更高，逐时段单期最优规则不如晚市折扣护栏。P0 级的库存状态不一致、无库存时段被过滤、测试集选模型等问题已修复并留痕于 `experiments2/changes.md`。
 
 **第三次作业**（`src3/`、`experiments3/`、`paper3/`、`reports3/`）：围绕「寻找核方法的变形，以处理所提供数据」，在固定分块与同一高斯核下筛选五类变形，选定局部线性核；用同生成器换种子的确认数据 B、配置冻结后一次性评价，主判定 `not_supported`（4 折 MAE −5.04%，但整体与 5/6 折有代价、bootstrap 区间上界为正）。主判定冻结后的十种子固定带宽复核把 4 折效应界定在相对 $\pm3\%$ 并排除 8\% 门槛；补齐 8/8 SKU 覆盖、50 天测试期的版本 C 仍判 `not_supported`（4 折相对改善 3.30\%，内部与整体代价未过非劣）。同带宽与 A/B 双种子对照、变形试点、十种子复核、版本 C 协议、偏差记录、功效分析与经营规则见 `reports3/experiment_analysis.md` 第 13--15 节、`reports3/deviations.md` 及 `paper3/revision_notes.md`。
 
 **第三次作业（调整后）**：按 `adjustment_prompt.docx` 在 `assignment3` 上新增策略价值评估实验。修复行为策略 `daily_shock` 泄露并按探索率 $\varepsilon\in\{0.15,0.30,0.50\}$ 重新生成日志（`data/ope_experiments/`），实现有限期 Kernel FQE（乘积核 KRR + Nyström）并与 Linear FQE、IPS、SNIPS 在同一 Bellman 目标下比较，以 200 个蒙特卡洛种子的模拟器独立回放为真值。结果：Kernel FQE 在 9/9 个设置上 RMSE 低于 Linear FQE（低 6%–54%）与 IPS/SNIPS，平均偏差为真值的 −3.4% 至 +0.8%，覆盖率平均 0.97；但并非无偏、排序不如 Linear FQE、验证选参不一致且 $h_s=6.0$ 位于网格上界。审计、协议、结果与变更见 `reports3/ope/`；旧 NW/LL 需求估计的 `not_supported` 判定与冻结结果保留不动。
+
+**第四次作业**（`src4/`、`experiments4/`、`paper4/`）：围绕「把局部化方法从核邻域改造成可加平滑」，用 B 样条基、二阶差分惩罚与 Poisson 对数连接建立广义可加模型（GAM），在 120/30/30 天的时间切分上冻结选参（λ 网格 {0.1,1,10,100}，选中 100 且落在网格上界）、测试集只评价一次。测试集 2,705 行上 GAM 的 MAE 为 2.283、LightGBM 为 2.279，按营业日聚类的 bootstrap 差为 $+0.004$（95% 区间 $[-0.065,+0.068]$），不能宣称 GAM 总体更准；GAM 的 RMSE 3.332 与 $R^2$ 0.700 优于 LightGBM 的 3.562 与 0.657。4 折只有 33 行，GAM 的 MAE 8.259 低于 LightGBM 的 8.347，并把符号偏差从 $-4.97$ 收窄到 $+1.65$，但差值区间仍跨 0；边界（折扣 $\le0.5$）上 GAM 反而略差。第 4.4 节的多目标比较（`src4/make_pareto.py`）给出帕累托支配关系：在含 RMSE、4 折 MAE 或 4 折绝对偏差的目标组上 GAM 与 LightGBM 互不支配，共同构成二维前沿；只看总体与边界 MAE 时 GAM 被 LightGBM 支配。同节按折扣档列出 NW/LL 的有效样本量，4 折上 NW 平均 ESS 仅 8.4、LL 14.9，而全价行分别为 151.1 与 174.2，说明核方法在深折的方差来源是邻居不足而不是带宽选择。冻结之后追加的 30 天定价回放（`src4/replay_gam.py`）与气泡图、ESS 分档表同属事后探索性分析，不参与判定；回放中「晚市护栏 + GAM」利润 71,037.2 元，仍低于不依赖任何模型的阶梯规则 71,353.4 元。字段与复现守卫的已知限制见 `src4/README.md` 与 `experiments4/results/README.md`。
 
 Double DQN、Gymnasium 环境与多期 MPC 仍是规划，仓库中没有对应实现。
