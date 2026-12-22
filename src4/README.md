@@ -22,10 +22,12 @@
 | `selection.py` | 只用验证集选参：GAM `lam`、NW/LL 带宽、LightGBM 两组参数；写 `frozen_config.json` |
 | `evaluation.py` | 冻结后一次性测试评价、按日 cluster bootstrap、B 种子外部检查、`units_sold` 辅助、偏效应 |
 | `make_figures.py` | 只读冻结 CSV 生成图 1 与图 3，不重新拟合 |
-| `make_pareto.py` | 只读冻结 CSV 生成图 2、表 5、表 6（多目标前沿与 ESS 分档），不重新拟合 |
-| `replay_gam.py` | 30 天成本守恒定价回放（表 7）；冻结评价之后追加的事后分析，不参与判定 |
+| `make_pareto.py` | 只读冻结 CSV 生成图 2 与表 5、表 6、表 7（前沿、可读性判据、ESS 分档），不重新拟合 |
+| `replay_gam.py` | 30 天成本守恒定价回放（表 8）；冻结评价之后追加的事后分析，不参与判定 |
 
 `make_pareto.py` 与 `replay_gam.py` 都在冻结评价完成之后加入，只读冻结结果或按冻结配置重新拟合，不修改 `frozen_config.json` 与任何 `test_*.csv`。`replay_gam.py` 的模型参数为硬编码（`lam=100`、`n_estimators=201`、`num_leaves=31`），与 `frozen_config.json` 的 `selected` 字段一致，但没有从该文件读取；改动冻结配置后必须同步核对这段代码。
+
+`make_pareto.py` 里的四条可读性判据（`CRITERIA` / `SCORECARD`）是本文为这次比较自定的口径，不是经过验证的可解释性量表：按模型形式判定，每格都记录了支持它的文件或字段，可逐条核对。改动判据就等于改动结论口径，必须同步修改论文表 6 与图 2 面板 (c)。
 
 `code_sha256()` 只覆盖 `data.py` 与 `models.py`（见 `protocol.py` 的 `CODE_FILES`），且对工作区字节求哈希：在 `core.autocrlf=true` 的检出上会得到与冻结值不同的哈希，`evaluation.py` 会因此误报“代码已变”并拒绝运行。冻结值 `570a0795…` 等于把两个文件统一为 LF 后的哈希。若要在换行符设置不同的机器上复现，需先对 `code_sha256()` 做 `\r\n → \n` 归一化；本次提交没有改动该函数，以免影响已冻结的守卫行为。
 
@@ -55,7 +57,8 @@ python -m src4.make_pareto
 - `external_B_metrics.csv`：A 训练、B 测试的外部种子检查。
 - `units_sold_metrics.csv`：辅助标签检查。
 - `partial_effects.csv`、`gam_summary.json`：GAM 平滑项、EDF、AIC 与偏效应。
-- `pareto_metrics.csv`、`pareto_frontier.csv`：各模型自身指标的按日聚类区间、复杂度当量与五组目标下的非支配集（事后）。
+- `pareto_metrics.csv`、`pareto_frontier.csv`：各模型自身指标的按日聚类区间、复杂度当量、可读性记分与五组目标下的非支配集（事后）。
+- `interpretability_scorecard.csv`：四条可读性判据 × 五个模型的判定结果与依据（事后）。
 - `ess_by_discount.csv`：NW/LL 在测试集各折扣档的 ESS 与最大权重（事后）。
 - `gam_replay_results.csv`：30 天成本守恒定价回放（事后，不参与判定）。
 

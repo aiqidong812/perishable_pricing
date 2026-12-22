@@ -1,0 +1,21 @@
+﻿criterion,criterion_en,meaning,model,satisfied,evidence,model_score,score_max
+C1,C1 native per-variable effect,模型本身给出每个变量的效应（系数或平滑曲线），不依赖事后解释工具,OLS,1,27 个系数（4 数值 + 22 one-hot + 截距），可按变量归组；本次未单独导出系数表,4,4
+C1,C1 native per-variable effect,模型本身给出每个变量的效应（系数或平滑曲线），不依赖事后解释工具,NW,0,模型只输出预测值；kernel_diag_nw.csv 仅记录逐点 ESS 与最大权重,0,4
+C1,C1 native per-variable effect,模型本身给出每个变量的效应（系数或平滑曲线），不依赖事后解释工具,LL,0,模型只输出预测值；kernel_diag_ll.csv 仅记录逐点 ESS 与最大权重,0,4
+C1,C1 native per-variable effect,模型本身给出每个变量的效应（系数或平滑曲线），不依赖事后解释工具,GAM,1,partial_effects.csv 给出 4 条平滑曲线与 5 组因子水平,4,4
+C1,C1 native per-variable effect,模型本身给出每个变量的效应（系数或平滑曲线），不依赖事后解释工具,LightGBM,0,201 棵树、每棵至多 31 叶；本次结果未导出特征重要性或 SHAP,0,4
+C2,C2 interval for each effect,每个变量效应附带区间（标准误或 95% 逐点带）,OLS,1,最小二乘标准误可直接给出系数区间（本次未导出）,4,4
+C2,C2 interval for each effect,每个变量效应附带区间（标准误或 95% 逐点带）,NW,0,没有逐变量效应，也就没有效应区间,0,4
+C2,C2 interval for each effect,每个变量效应附带区间（标准误或 95% 逐点带）,LL,0,没有逐变量效应，也就没有效应区间,0,4
+C2,C2 interval for each effect,每个变量效应附带区间（标准误或 95% 逐点带）,GAM,1,partial_effects.csv 的 lo/hi（95% 逐点带，比值带口径见论文 2.3 节）,4,4
+C2,C2 interval for each effect,每个变量效应附带区间（标准误或 95% 逐点带）,LightGBM,0,没有逐变量效应区间,0,4
+C3,C3 per-variable decomposition,单个预测可按变量拆成可读成分之和,OLS,1,预测等于 27 项线性加和,4,4
+C3,C3 per-variable decomposition,单个预测可按变量拆成可读成分之和,NW,0,一个预测是约 133 个邻居的加权平均（kernel_diag_nw.csv 的 ESS 均值），成分是邻居而非变量,0,4
+C3,C3 per-variable decomposition,单个预测可按变量拆成可读成分之和,LL,0,一个预测是约 155 个邻居的加权平均（kernel_diag_ll.csv 的 ESS 均值），成分是邻居而非变量,0,4
+C3,C3 per-variable decomposition,单个预测可按变量拆成可读成分之和,GAM,1,预测是 9 个项的贡献之和（gam_summary.json 的 10 个 term 含截距）,4,4
+C3,C3 per-variable decomposition,单个预测可按变量拆成可读成分之和,LightGBM,0,一个预测是 201 棵树路径之和,0,4
+C4,C4 no interaction between effects,拟合函数中变量的最高交互阶数为 1,OLS,1,设计矩阵不含交互项,4,4
+C4,C4 no interaction between effects,拟合函数中变量的最高交互阶数为 1,NW,0,核权重在 9 个变量上联合计算距离，交互阶数不受限,0,4
+C4,C4 no interaction between effects,拟合函数中变量的最高交互阶数为 1,LL,0,核权重在 9 个变量上联合计算距离，交互阶数不受限,0,4
+C4,C4 no interaction between effects,拟合函数中变量的最高交互阶数为 1,GAM,1,gam_summary.json 记录 interaction=false,4,4
+C4,C4 no interaction between effects,拟合函数中变量的最高交互阶数为 1,LightGBM,0,树模型允许高阶交互（num_leaves=31）,0,4

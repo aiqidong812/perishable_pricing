@@ -30,16 +30,18 @@
 | `kernel_diag_nw.csv`、`kernel_diag_ll.csv` | NW/LL 的逐点 ESS 与最大权重 |
 | `test_manifest.json` | 测试评价的文件清单与哈希 |
 | `figure_geometry.json` | 两张图的版式测量结果 |
-| `pareto_metrics.csv` | 五个模型自身指标的按日聚类 95% 区间与有效自由度当量（事后，见下） |
+| `pareto_metrics.csv` | 五个模型自身指标的按日聚类 95% 区间、有效自由度当量与可读性记分（事后，见下） |
 | `pareto_frontier.csv` | 五组目标组合下的非支配集与 GAM 是否在前沿（事后） |
+| `interpretability_scorecard.csv` | 四条可读性判据 × 五个模型的判定结果与逐格依据（事后） |
 | `ess_by_discount.csv` | NW/LL 在测试集各折扣档的 ESS 均值、最小值、ESS<10 行数与最大权重（事后） |
 | `gam_replay_results.csv` | 30 天成本守恒定价回放的七种策略结果（事后，不参与判定） |
 
 ## 冻结之后追加的事后分析
 
-以下四组文件都在冻结测试评价（2026-12-19T00:08:25）之后生成，只读冻结结果或按冻结配置重新拟合，**不修改 `frozen_config.json` 与任何 `test_*.csv`，也不参与任何判定**：
+以下文件都在冻结测试评价（2026-12-19T00:08:25）之后生成，只读冻结结果或按冻结配置重新拟合，**不修改 `frozen_config.json` 与任何 `test_*.csv`，也不参与任何判定**：
 
-- `pareto_metrics.csv` / `pareto_frontier.csv` / `ess_by_discount.csv` 由 `src4/make_pareto.py` 生成，用于论文 4.4 节的多目标比较与 ESS 分档表。气泡图使用的“有效自由度当量”口径各不相同（OLS 27 个系数、GAM 总 EDF 31.7、NW/LL 逐点 ESS 均值 132.6 与 155.5、LightGBM 201×31 叶的上界 6,231），不能读成复杂度排序。
+- `pareto_metrics.csv` / `pareto_frontier.csv` / `interpretability_scorecard.csv` / `ess_by_discount.csv` 由 `src4/make_pareto.py` 生成，用于论文 4.4 节的泛化与可解释性联合比较以及 ESS 分档表。气泡图使用的“有效自由度当量”口径各不相同（OLS 27 个系数、GAM 总 EDF 31.7、NW/LL 逐点 ESS 均值 132.6 与 155.5、LightGBM 201×31 叶的上界 6,231），不能读成复杂度排序。
+- `interpretability_scorecard.csv` 的四条判据是本文自定口径，不是经过验证的可解释性量表：按模型形式判定，每格记录支持它的文件或字段。记分为 GAM 4/4、OLS 4/4、NW 0/4、LL 0/4、LightGBM 0/4；C1、C3、C4 对加性模型天然成立，树模型与核方法可用 SHAP/PDP 等事后工具得到近似效应，但这些工具不在冻结流程内。
 - `gam_replay_results.csv` 由 `src4/replay_gam.py` 生成，用于论文 4.7 节。该脚本的模型参数为硬编码，与 `frozen_config.json` 的 `selected` 一致但未从该文件读取；“晚市护栏”策略形式是在看到预测结果之后提出的，因此回放结论只能作为下一步预注册的候选。回放中作业二的分档规则（71,353.4 元）仍高于晚市护栏 + GAM（71,037.2 元）。
 
 ## 复现守卫的已知限制
