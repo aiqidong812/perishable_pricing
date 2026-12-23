@@ -1,3 +1,5 @@
+> **增量修订说明**：原始模型及冻结结果保持不变；新增复算脚本和输出均使用独立文件名，详见根目录 `README_本次修订与提交.md`。第四次论文图2当前引用 `fig_pareto_incremental.png`，下文原图/旧评分口径属于保留的历史实验说明。
+
 # experiments4/results：A4 冻结结果
 
 本目录保存第四次作业的全部冻结结果。测试集只在 `src4/evaluation.py` 中评价一次；`frozen_config.json` 的 `test_evaluated` 已为 `true`，正常复现会拒绝第二次读取。除机械性重跑外，不应使用 `--force`，更不能用测试集回调 `lam`、带宽或特征。
