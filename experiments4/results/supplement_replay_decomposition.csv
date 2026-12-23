@@ -1,0 +1,5 @@
+﻿base,comparison,label,quantity_effect,price_mix_effect,net_profit_difference
+myopic_gam,guardrail_gam,GAM: add guardrail,-16894.270704035975,27181.470704035994,10287.199999999997
+myopic_lgbm,guardrail_lgbm,LightGBM: add guardrail,-17121.96303002332,22076.963030023333,4955.0
+guardrail_lgbm,guardrail_gam,Guardrail: GAM vs LightGBM,5942.176398224529,-4073.676398224526,1868.5
+guardrail_gam,tiered_rule,Tiered rule vs guardrail GAM,737.4005225674099,-421.20052256741985,316.1999999999971
