@@ -1,0 +1,16 @@
+﻿boundary,item,visible_to_policy,evidence
+policy_visible,discount_rate,yes,current candidate action; set by policy
+policy_visible,inventory_start,yes,current on-hand inventory at slot start
+policy_visible,shelf_life_remaining_h,yes,"clock/age state, not a policy outcome"
+policy_visible,demand_forecast,yes,prior-day expanding mean of observed units_sold; initialized from pre-test history
+policy_visible,"sku_id, store_id, slot_id, is_weekend, weather",yes,observed context
+policy_visible,"list_price, unit_cost",yes,price list and cost
+policy_invisible,demand_mean_latent,no,environment conditional mean; used only by mu_for to generate demand
+policy_invisible,demand_realized,no,post-decision outcome; label only
+policy_invisible,units_sold (same day),no,post-decision censored sales; only prior days enter forecast
+policy_invisible,"lost_sales, ending_inventory, waste_units, profit",no,post-decision outcomes
+policy_invisible,"daily_shock, action_prob, heuristic_action",no,generator/behavior internals
+environment_only,demand_mean_latent,env,allowed for counterfactual demand generation; never a policy feature
+environment_only,daily_shock,env,generator shock; never a policy feature
+environment_only,NB random draw u,env,common random numbers; not visible to policy
+environment_only,day-store factor,env,fallback for action_valid=0 rows; not visible to policy

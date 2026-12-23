@@ -1,0 +1,6 @@
+{
+  "n_checks": 60,
+  "all_same": true,
+  "n_different": 0,
+  "note": "oracle/outcome fields perturbed by +9999; choose_action must not change"
+}

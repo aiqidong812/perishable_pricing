@@ -1,0 +1,58 @@
+{
+  "experiment": "B3/B4 state-consistent rolling-forecast replay",
+  "created_at": "2026-12-22T16:09:56.721028+08:00",
+  "tag": "seed7",
+  "seeds": [
+    7
+  ],
+  "policies": [
+    "tiered_rule",
+    "guardrail_gam",
+    "guardrail_lgbm",
+    "status_quo",
+    "logged",
+    "myopic_gam",
+    "myopic_lgbm"
+  ],
+  "data": {
+    "A_path": "C:\\Users\\texuser\\.codar\\sessions\\session_1797923212810_06ae5cc9\\workspace\\_push2\\data\\processed\\bakery_pricing_log.csv",
+    "A_sha256": "bb8155cacf405b994b154467d1598622189bdfb7ffb45763ae0eadf31659f0b2"
+  },
+  "model": {
+    "gam": {
+      "family": "poisson",
+      "lam": 100.0,
+      "interaction": false,
+      "n_splines": [
+        8,
+        10,
+        8,
+        10
+      ]
+    },
+    "lgbm": {
+      "n_estimators": 201,
+      "learning_rate": 0.03,
+      "num_leaves": 31,
+      "min_child_samples": 10,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "reg_lambda": 1.0,
+      "random_state": 20261218
+    }
+  },
+  "forecast": {
+    "method": "per-policy expanding mean of prior-day simulated units_sold",
+    "initialization": "all pre-test rows (train + validation), grouped by store/sku/slot",
+    "window": "expanding, min_periods=1",
+    "missing": "base_daily_demand * slot_share prior",
+    "same_day_sales": "appended only after the date is complete; not visible to same-day decisions",
+    "not_used": [
+      "demand_realized",
+      "demand_mean_latent"
+    ]
+  },
+  "crn": "one u per (date, store, sku, slot) per seed; identical across policies",
+  "command": "python -m src4.replay_v2 --seeds 7 --tag seed7",
+  "code_commit": "d3828e1fa6603eec584d8bd772839352c3f21de3"
+}

@@ -1,0 +1,19 @@
+{
+  "n_test_rows": 3360,
+  "feature_names": [
+    "discount_rate",
+    "inventory_start",
+    "shelf_life_remaining_h",
+    "demand_forecast",
+    "sku_id",
+    "store_id",
+    "slot_id",
+    "is_weekend",
+    "weather"
+  ],
+  "forbidden_features_present": [],
+  "design_unchanged_after_oracle_perturbation": true,
+  "forecast_source_check": true,
+  "data_A_sha256": "bb8155cacf405b994b154467d1598622189bdfb7ffb45763ae0eadf31659f0b2",
+  "note": "policy-visible design excludes FORBIDDEN; latent is used only in environment demand generation"
+}

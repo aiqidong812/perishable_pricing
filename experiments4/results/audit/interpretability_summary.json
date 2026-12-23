@@ -1,0 +1,24 @@
+{
+  "note": "structural_score is the original self-defined native-form checklist; it is not a validated interpretability scale",
+  "structural_score": {
+    "GAM": 4,
+    "LL": 0,
+    "LightGBM": 0,
+    "NW": 0,
+    "OLS": 4
+  },
+  "calibrated_interval_score": {
+    "GAM": 0,
+    "LL": 0,
+    "LightGBM": 0,
+    "NW": 0,
+    "OLS": 0
+  },
+  "C2_caveat": "GAM bands are fixed-baseline ratio bands and are not overdispersion-corrected; OLS intervals were not exported",
+  "zero_score_meaning": "LightGBM/NW/LL do not natively expose these artifacts; post-hoc SHAP/PDP was not run, so 0/4 is not 'uninterpretable'",
+  "three_layers": {
+    "model_structure": "what the fitted model itself exposes (terms, additive contributions, native intervals)",
+    "statistical_association": "conditional associations supported by the fitted model and its uncertainty; not causal elasticities",
+    "causal_business_decision": "price/profit/inventory decisions require identification and decision-value evidence beyond the conditional curve"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "n_rows": 23520,
+  "n_policies": 7,
+  "n_keys": 112,
+  "max_abs_error": 0.0,
+  "mean_abs_error": 0.0,
+  "first_date_max_abs_error": 0.0,
+  "passed": true,
+  "rule": "forecast at day t = (pre-test sum + own prior-day sales sum) / (pre-test count + own prior days)"
+}

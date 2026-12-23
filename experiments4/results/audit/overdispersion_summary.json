@@ -1,0 +1,160 @@
+{
+  "K_DISP": 12.0,
+  "alpha_generator": 0.08333333333333333,
+  "all_valid": {
+    "scope": "all_valid",
+    "n": 16491,
+    "mean": 5.878236613910618,
+    "var": 40.15181923109354,
+    "var_mean": 6.830589149146502,
+    "pearson_phi": 1.50632021071815,
+    "deviance": 25969.56971753913,
+    "deviance_df": 1.574867781536636,
+    "expected_nb12_phi": 1.4908388767610616,
+    "note": ""
+  },
+  "test_valid": {
+    "scope": "test_valid",
+    "n": 2705,
+    "mean": 5.492791127541589,
+    "var": 37.02962626737688,
+    "var_mean": 6.741495426925189,
+    "pearson_phi": 1.4451720703857582,
+    "deviance": 4099.353201636244,
+    "deviance_df": 1.5160329887708004,
+    "expected_nb12_phi": 1.457687707948244,
+    "note": ""
+  },
+  "by_discount": {
+    "discount_0.4": {
+      "scope": "discount_0.4",
+      "n": 180,
+      "mean": 28.105555555555554,
+      "var": 443.88265052762256,
+      "var_mean": 15.793413143896435,
+      "pearson_phi": 3.511402465634713,
+      "deviance": 646.2184583756139,
+      "deviance_df": 3.610158985338625,
+      "expected_nb12_phi": 3.330854166666667,
+      "note": ""
+    },
+    "discount_0.5": {
+      "scope": "discount_0.5",
+      "n": 527,
+      "mean": 15.639468690702087,
+      "var": 131.44771682743988,
+      "var_mean": 8.404870998308763,
+      "pearson_phi": 2.5987282451898506,
+      "deviance": 1388.0856114981757,
+      "deviance_df": 2.638946029464212,
+      "expected_nb12_phi": 2.3457628083491464,
+      "note": ""
+    },
+    "discount_0.6": {
+      "scope": "discount_0.6",
+      "n": 714,
+      "mean": 11.022408963585434,
+      "var": 68.7316149461187,
+      "var_mean": 6.235625549114199,
+      "pearson_phi": 2.0010504909680864,
+      "deviance": 1444.6612133500707,
+      "deviance_df": 2.026172809747645,
+      "expected_nb12_phi": 1.9151449579831934,
+      "note": ""
+    },
+    "discount_0.7": {
+      "scope": "discount_0.7",
+      "n": 920,
+      "mean": 6.495652173913044,
+      "var": 27.886814590528463,
+      "var_mean": 4.293150840576671,
+      "pearson_phi": 1.5913171939388524,
+      "deviance": 1516.264770794257,
+      "deviance_df": 1.649907258753272,
+      "expected_nb12_phi": 1.5463546195652174,
+      "note": ""
+    },
+    "discount_0.8": {
+      "scope": "discount_0.8",
+      "n": 1532,
+      "mean": 7.011749347258486,
+      "var": 31.71377433817723,
+      "var_mean": 4.522947522443448,
+      "pearson_phi": 1.5224352303567215,
+      "deviance": 2424.3870176354803,
+      "deviance_df": 1.5835316901603398,
+      "expected_nb12_phi": 1.5847918842471715,
+      "note": ""
+    },
+    "discount_0.9": {
+      "scope": "discount_0.9",
+      "n": 3975,
+      "mean": 3.7338364779874214,
+      "var": 14.327729993384672,
+      "var_mean": 3.8372676676798325,
+      "pearson_phi": 1.3496445574074718,
+      "deviance": 5740.888792698026,
+      "deviance_df": 1.4446121773271328,
+      "expected_nb12_phi": 1.3059578825995808,
+      "note": ""
+    },
+    "discount_1.0": {
+      "scope": "discount_1.0",
+      "n": 8643,
+      "mean": 5.114774962397315,
+      "var": 17.323321365112456,
+      "var_mean": 3.3869176048740464,
+      "pearson_phi": 1.4186811925850884,
+      "deviance": 12809.063853187505,
+      "deviance_df": 1.4821874396190124,
+      "expected_nb12_phi": 1.4278039646727603,
+      "note": ""
+    }
+  },
+  "gam_training": {
+    "deviance": 18503.120888887785,
+    "edf_total": 31.68837120611546,
+    "deviance_df": 1.677631525124583,
+    "aic_reported_but_not_used_for_cross_family": 53790.17063241619
+  },
+  "fitted_test_phi": {
+    "GAM": 1.4709143293970273,
+    "LightGBM": 1.7525222753503904
+  },
+  "nb_glm": {
+    "formula": "bs(discount_rate, df=8, degree=3) + bs(inventory_start, df=10, degree=3) + bs(shelf_life_remaining_h, df=8, degree=3) + bs(demand_forecast, df=10, degree=3) + C(sku_id) + C(store_id) + C(slot_id) + C(is_weekend) + C(weather)",
+    "alpha": 0.08333333333333333,
+    "alpha_note": "generator-consistent alpha=1/12; environment-truth sensitivity, not model selection",
+    "converged": true,
+    "rank_before": 49,
+    "rank_after": 49,
+    "dropped_columns": [
+      "bs(discount_rate, df=8, degree=3)[4]",
+      "bs(discount_rate, df=8, degree=3)[5]",
+      "bs(discount_rate, df=8, degree=3)[6]",
+      "bs(discount_rate, df=8, degree=3)[7]",
+      "bs(shelf_life_remaining_h, df=8, degree=3)[5]"
+    ],
+    "n_train": 11061,
+    "n_val": 2725,
+    "n_test": 2705,
+    "params": 49
+  },
+  "nb_glm_linear": {
+    "family": "NegativeBinomial(alpha=1/12)",
+    "features": [
+      "discount_rate",
+      "inventory_start",
+      "shelf_life_remaining_h",
+      "demand_forecast",
+      "sku_id",
+      "store_id",
+      "slot_id",
+      "is_weekend",
+      "weather"
+    ],
+    "converged": true,
+    "n_params": 10,
+    "note": "linear NB GLM; stable distributional sensitivity, not a GAM"
+  }
+}

@@ -1,0 +1,21 @@
+﻿criterion,criterion_en,model,native_form_support,interval_exported,interval_calibrated,post_hoc_explainability_available,structural_score_4,evidence,limitation
+C1,C1 native per-variable effect,OLS,1,0,0,0,1,27 个系数（4 数值 + 22 one-hot + 截距），可按变量归组；本次未单独导出系数表,
+C1,C1 native per-variable effect,NW,0,0,0,1,0,模型只输出预测值；kernel_diag_nw.csv 仅记录逐点 ESS 与最大权重,no native per-variable effect; local-neighbour explanation is not a per-variable decomposition
+C1,C1 native per-variable effect,LL,0,0,0,1,0,模型只输出预测值；kernel_diag_ll.csv 仅记录逐点 ESS 与最大权重,no native per-variable effect; local-neighbour explanation is not a per-variable decomposition
+C1,C1 native per-variable effect,GAM,1,0,0,0,1,partial_effects.csv 给出 4 条平滑曲线与 5 组因子水平,
+C1,C1 native per-variable effect,LightGBM,0,0,0,1,0,201 棵树、每棵至多 31 叶；本次结果未导出特征重要性或 SHAP,"native artifacts absent in the frozen pipeline; SHAP/PDP not run, not a claim of impossibility"
+C2,C2 interval for each effect,OLS,1,0,0,0,1,最小二乘标准误可直接给出系数区间（本次未导出）,standard errors available in principle but not exported in the frozen run
+C2,C2 interval for each effect,NW,0,0,0,1,0,没有逐变量效应，也就没有效应区间,no native per-variable effect; local-neighbour explanation is not a per-variable decomposition
+C2,C2 interval for each effect,LL,0,0,0,1,0,没有逐变量效应，也就没有效应区间,no native per-variable effect; local-neighbour explanation is not a per-variable decomposition
+C2,C2 interval for each effect,GAM,1,1,0,0,1,partial_effects.csv 的 lo/hi（95% 逐点带，比值带口径见论文 2.3 节）,"fixed-baseline ratio band, not overdispersion-corrected"
+C2,C2 interval for each effect,LightGBM,0,0,0,1,0,没有逐变量效应区间,"native artifacts absent in the frozen pipeline; SHAP/PDP not run, not a claim of impossibility"
+C3,C3 per-variable decomposition,OLS,1,0,0,0,1,预测等于 27 项线性加和,
+C3,C3 per-variable decomposition,NW,0,0,0,1,0,一个预测是约 133 个邻居的加权平均（kernel_diag_nw.csv 的 ESS 均值），成分是邻居而非变量,no native per-variable effect; local-neighbour explanation is not a per-variable decomposition
+C3,C3 per-variable decomposition,LL,0,0,0,1,0,一个预测是约 155 个邻居的加权平均（kernel_diag_ll.csv 的 ESS 均值），成分是邻居而非变量,no native per-variable effect; local-neighbour explanation is not a per-variable decomposition
+C3,C3 per-variable decomposition,GAM,1,0,0,0,1,预测是 9 个项的贡献之和（gam_summary.json 的 10 个 term 含截距）,
+C3,C3 per-variable decomposition,LightGBM,0,0,0,1,0,一个预测是 201 棵树路径之和,"native artifacts absent in the frozen pipeline; SHAP/PDP not run, not a claim of impossibility"
+C4,C4 no interaction between effects,OLS,1,0,0,0,1,设计矩阵不含交互项,
+C4,C4 no interaction between effects,NW,0,0,0,1,0,核权重在 9 个变量上联合计算距离，交互阶数不受限,no native per-variable effect; local-neighbour explanation is not a per-variable decomposition
+C4,C4 no interaction between effects,LL,0,0,0,1,0,核权重在 9 个变量上联合计算距离，交互阶数不受限,no native per-variable effect; local-neighbour explanation is not a per-variable decomposition
+C4,C4 no interaction between effects,GAM,1,0,0,0,1,gam_summary.json 记录 interaction=false,
+C4,C4 no interaction between effects,LightGBM,0,0,0,1,0,树模型允许高阶交互（num_leaves=31）,"native artifacts absent in the frozen pipeline; SHAP/PDP not run, not a claim of impossibility"
