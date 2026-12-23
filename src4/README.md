@@ -1,4 +1,4 @@
-> **增量修订说明**：原始模型及冻结结果保持不变；新增复算脚本和输出均使用独立文件名，详见根目录 `README_本次修订与提交.md`。第四次论文图2当前引用 `fig_pareto_incremental.png`，下文原图/旧评分口径属于保留的历史实验说明。
+> **最终整合说明**：原始模型及冻结结果保持不变；PR #3 的补充脚本与审计分支 `ea86816` 的脚本均保留，输出使用独立文件名。第四次论文图 2 当前引用 `fig_pareto_incremental.png`；策略回放当前引用 `replay_v2.py` 与 `experiments4/results/replay_v2/`，旧 `replay_gam.py` / `gam_replay_results.csv` 保留为历史对照。
 
 # src4：A4 的 GAM 需求模型
 
@@ -26,6 +26,14 @@
 | `make_figures.py` | 只读冻结 CSV 生成图 1 与图 3，不重新拟合 |
 | `make_pareto.py` | 只读冻结 CSV 生成图 2 与表 5、表 6、表 7（前沿、可读性判据、ESS 分档），不重新拟合 |
 | `replay_gam.py` | 30 天成本守恒定价回放（表 8）；冻结评价之后追加的事后分析，不参与判定 |
+| `replay_v2.py` | 修正版 30 天回放：每策略独立维护历史并滚动更新 `demand_forecast`，支持 50 种子 CRN 配对 |
+| `replay_v2_decomposition.py` | 从 `replay_v2_multiseed.csv` 推导 50 种子均值销量/成交收入分解（不重训、不回放） |
+| `audit_overdispersion.py` | Pearson φ / 偏差诊断、quasi-Poisson 带与 NB GLM 敏感性 |
+| `audit_lambda.py` | 仅验证集的扩展 λ 网格（0.1–10000）与偏效应敏感性 |
+| `audit_information.py`、`audit_choice_invariance.py` | 策略特征信息边界与 `choose_action` 对禁止字段不敏感测试 |
+| `audit_replay_state.py` | 独立重算滚动预测，核验 23,520 条决策记录状态一致性 |
+| `analyze_decisions.py` | 固定状态选择探针、回放预测误差与经营结果分解 |
+| `audit_interpretability.py` | 结构清单与校准区间口径审计 |
 
 `make_pareto.py` 与 `replay_gam.py` 都在冻结评价完成之后加入，只读冻结结果或按冻结配置重新拟合，不修改 `frozen_config.json` 与任何 `test_*.csv`。`replay_gam.py` 的模型参数为硬编码（`lam=100`、`n_estimators=201`、`num_leaves=31`），与 `frozen_config.json` 的 `selected` 字段一致，但没有从该文件读取；改动冻结配置后必须同步核对这段代码。
 
@@ -63,5 +71,7 @@ python -m src4.make_pareto
 - `interpretability_scorecard.csv`：四条可读性判据 × 五个模型的判定结果与依据（事后）。
 - `ess_by_discount.csv`：NW/LL 在测试集各折扣档的 ESS 与最大权重（事后）。
 - `gam_replay_results.csv`：30 天成本守恒定价回放（事后，不参与判定）。
+- `replay_v2/`：修正滚动预测后的 seed=7 对照与 50 种子配对回放；`replay_v2_summary.csv` 与 `replay_v2_pairwise.csv` 为论文表 8 及正文数字来源。
+- `audit/`：过度离散、NB GLM、λ 扩展网格、信息边界、误差—决策分析与记分卡审计输出。
 
 完整字段说明见 `experiments4/results/README.md`。

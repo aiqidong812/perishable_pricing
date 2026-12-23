@@ -1,4 +1,4 @@
-> **增量修订说明**：原始模型及冻结结果保持不变；新增复算脚本和输出均使用独立文件名，详见根目录 `README_本次修订与提交.md`。第四次论文图2当前引用 `fig_pareto_incremental.png`，下文原图/旧评分口径属于保留的历史实验说明。
+> **最终整合说明**：原始模型及冻结结果保持不变；PR #3 的补充结果与审计分支 `ea86816` 的独立输出均已保留。第四次论文图 2 引用 `fig_pareto_incremental.png`，最终策略回放引用 `replay_v2/` 与论文表 8；`gam_replay_results.csv` 与 `supplement_replay_*` 是单种子旧版/历史补充，不再作为论文当前结论。
 
 # experiments4/results：A4 冻结结果
 
@@ -36,7 +36,9 @@
 | `pareto_frontier.csv` | 五组目标组合下的非支配集与 GAM 是否在前沿（事后） |
 | `interpretability_scorecard.csv` | 四条可读性判据 × 五个模型的判定结果与逐格依据（事后） |
 | `ess_by_discount.csv` | NW/LL 在测试集各折扣档的 ESS 均值、最小值、ESS<10 行数与最大权重（事后） |
-| `gam_replay_results.csv` | 30 天成本守恒定价回放的七种策略结果（事后，不参与判定） |
+| `gam_replay_results.csv` | 旧版单种子 30 天回放结果（历史；已被 `replay_v2/` 修正版取代，不参与判定） |
+| `replay_v2/` | 修正滚动预测后的 seed=7 对照与 50 种子 CRN 配对回放（`replay_v2_summary.csv` / `replay_v2_pairwise.csv` 等） |
+| `audit/` | 过度离散、quasi-Poisson、NB GLM 敏感性、扩展 λ 网格、信息边界、误差—决策分析与记分卡审计 |
 
 ## 冻结之后追加的事后分析
 
@@ -44,7 +46,7 @@
 
 - `pareto_metrics.csv` / `pareto_frontier.csv` / `interpretability_scorecard.csv` / `ess_by_discount.csv` 由 `src4/make_pareto.py` 生成，用于论文 4.4 节的泛化与可解释性联合比较以及 ESS 分档表。气泡图使用的“有效自由度当量”口径各不相同（OLS 27 个系数、GAM 总 EDF 31.7、NW/LL 逐点 ESS 均值 132.6 与 155.5、LightGBM 201×31 叶的上界 6,231），不能读成复杂度排序。
 - `interpretability_scorecard.csv` 的四条判据是本文自定口径，不是经过验证的可解释性量表：按模型形式判定，每格记录支持它的文件或字段。记分为 GAM 4/4、OLS 4/4、NW 0/4、LL 0/4、LightGBM 0/4；C1、C3、C4 对加性模型天然成立，树模型与核方法可用 SHAP/PDP 等事后工具得到近似效应，但这些工具不在冻结流程内。
-- `gam_replay_results.csv` 由 `src4/replay_gam.py` 生成，用于论文 4.7 节。该脚本的模型参数为硬编码，与 `frozen_config.json` 的 `selected` 一致但未从该文件读取；“晚市护栏”策略形式是在看到预测结果之后提出的，因此回放结论只能作为下一步预注册的候选。回放中作业二的分档规则（71,353.4 元）仍高于晚市护栏 + GAM（71,037.2 元）。
+- 旧版 `gam_replay_results.csv` 由 `src4/replay_gam.py` 生成，存在候选策略改变销量和库存后仍沿用日志 `demand_forecast` 的缺陷；该文件保留作历史对照，不再作为论文当前回放结论。`src4/replay_v2.py` 已修正为每个策略独立维护前日销量历史并滚动更新预测，状态核验 23,520 条决策记录最大重算误差 0.0。50 种子结果中 `tiered_rule` 平均仿真利润最高（70,866.2 元）、护栏 GAM 第二（70,467.8 元）；护栏 GAM − 护栏 LightGBM = +1,797.5 元（95% CI [1,753.6, 1,841.4]）。利润为扣除固定制作成本 57,434.4 元后的仿真利润，不是完整净利润；50 种子只覆盖固定仿真器、模型和策略形式下的需求随机性。
 
 ## 复现守卫的已知限制
 

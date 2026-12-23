@@ -12,4 +12,5 @@ Key rule: each policy maintains its own prior-day `units_sold` history; `demand_
 - `replay_v2_summary.csv`: profit mean/SD/95% CI, operating metrics, rank counts.
 - `replay_v2_pairwise.csv`: paired differences with common random numbers.
 - `rank_stability.csv`, `extreme_seeds.csv`, `daily_v2_multiseed.csv`.
+- `replay_v2_decomposition.csv`: 50-seed mean quantity / realized-unit-revenue decomposition derived from `replay_v2_multiseed.csv` by `src4/replay_v2_decomposition.py`.
 - `replay_config_seed7.json`, `replay_config_multiseed50.json`: seeds, data hash, model parameters, forecast rule, command.

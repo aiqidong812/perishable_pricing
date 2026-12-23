@@ -7,7 +7,7 @@
 - 未修改 `paper4/main.tex`，未修改原始数据，未覆盖任何冻结结果。
 - 新增输出：`experiments4/results/audit/` 与 `experiments4/results/replay_v2/`。
 - 独立环境：工作区 `.venv-audit`（`--system-site-packages`），`statsmodels 0.15.0`；版本见 `experiments4/results/audit/environment.txt`。
-- 分支尚未合并到 `assignment4`。
+- 阶段 C 完成时分支尚未合并；最终整合已于 2026-12-23 并入 `assignment4`（见最终提交与 `paper4/main.tex`）。
 
 ## 1. 复现命令
 
@@ -251,7 +251,7 @@ seed=7 对照：
 4. B8 一步前瞻库存价值只设计未实施；当前策略仍不是动态最优。
 5. 回放是固定模型、固定策略形式、单一仿真器；50 种子只量化需求随机性，不覆盖模型/仿真器结构不确定性。
 6. 回放收益差主要来自收入/销量/报废路径，未做真实门店验证或因果识别。
-7. 分支 `assignment4-audit` 尚未合并到 `assignment4`；等待确认。
+7. 阶段 C 完成时分支 `assignment4-audit` 尚未合并；最终整合提交已将成果并入 `assignment4`，阶段 C 原文保留作审计记录。
 
 ## 13. 结论摘要
 

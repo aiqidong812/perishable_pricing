@@ -1,6 +1,6 @@
 # 烘焙鲜品动态定价：四次作业的完整项目
 
-> **原文保留式修订版（第四次作业）**：最新论文源文件为 `paper4/main.tex`，请先阅读 [本次修订与提交说明](README_本次修订与提交.md)。正式提交稿为 `paper4/main.pdf`（14 页），旧稿见 Git 历史。
+> **最终整合版（第四次作业）**：最新论文源文件为 `paper4/main.tex`，请先阅读 [本次修订与提交说明](README_本次修订与提交.md)。正式提交稿为 `paper4/main.pdf`（15 页，含审计整合），旧稿见 Git 历史。
 
 主题：从真实数据校准的需求与库存仿真，到局部化需求估计、核方法变形、广义可加模型与动态定价决策评价
 
@@ -164,7 +164,7 @@ python -m src4.replay_gam      # 冻结之后的 30 天定价回放（事后探�
 | `paper/main.pdf` | 9 页 | 真实数据清洗、有限期决策建模与仿真日志质量校验 |
 | `paper2/main.pdf` | 13 页 | 分割/核/KNN/LightGBM 对照与定价回放 |
 | `paper3/main.pdf` | 15 页 | 稀疏价格动作下的动态定价策略价值评估：基于核岭回归的 Fitted Q Evaluation |
-| `paper4/main.tex` | 待编译核对 ≤15 页 | 可解释的局部化需求响应：广义可加模型在烘焙鲜品动态定价中的检验 |
+| `paper4/main.tex` / `paper4/main.pdf` | 15 页 | 可解释的局部化需求响应：广义可加模型在烘焙鲜品动态定价中的检验 |
 
 第一次作业论文（`paper/main.pdf`）结构：
 
@@ -199,9 +199,9 @@ python -m src4.replay_gam      # 冻结之后的 30 天定价回放（事后探�
 
 **第三次作业（调整后）**：按 `adjustment_prompt.docx` 在 `assignment3` 上新增策略价值评估实验。修复行为策略 `daily_shock` 泄露并按探索率 $\varepsilon\in\{0.15,0.30,0.50\}$ 重新生成日志（`data/ope_experiments/`），实现有限期 Kernel FQE（乘积核 KRR + Nyström）并与 Linear FQE、IPS、SNIPS 在同一 Bellman 目标下比较，以 200 个蒙特卡洛种子的模拟器独立回放为真值。结果：Kernel FQE 在 9/9 个设置上 RMSE 低于 Linear FQE（低 6%–54%）与 IPS/SNIPS，平均偏差为真值的 −3.4% 至 +0.8%，覆盖率平均 0.97；但并非无偏、排序不如 Linear FQE、验证选参不一致且 $h_s=6.0$ 位于网格上界。审计、协议、结果与变更见 `reports3/ope/`；旧 NW/LL 需求估计的 `not_supported` 判定与冻结结果保留不动。
 
-**第四次作业**（`src4/`、`experiments4/`、`paper4/`）：围绕「把局部化方法从核邻域改造成可加平滑」，用 B 样条基、二阶差分惩罚与 Poisson 对数连接建立广义可加模型（GAM），在 120/30/30 天的时间切分上冻结选参（λ 网格 {0.1,1,10,100}，选中 100 且落在网格上界）、测试集只评价一次。测试集 2,705 行上 GAM 的 MAE 为 2.283、LightGBM 为 2.279，按营业日聚类的 bootstrap 差为 $+0.004$（95% 区间 $[-0.065,+0.068]$），不能宣称 GAM 总体更准；GAM 的 RMSE 3.332 与 $R^2$ 0.700 优于 LightGBM 的 3.562 与 0.657。4 折只有 33 行，GAM 的 MAE 8.259 低于 LightGBM 的 8.347，并把符号偏差从 $-4.97$ 收窄到 $+1.65$，但差值区间仍跨 0；边界（折扣 $\le0.5$）上 GAM 反而略差。第 4.4 节把泛化能力与原生效应及可加结构放在一起比较（`src4/make_pareto_incremental.py`）：泛化一侧给出帕累托支配关系，在含 RMSE、4 折 MAE 或 4 折绝对偏差的目标组上 GAM 与 LightGBM 互不支配，共同构成二维前沿；只看总体与边界 MAE 时 GAM 被 LightGBM 支配。原生效应及可加结构一侧按自定的四条特征计数（原生逐变量效应、效应带区间、单点按变量分解、效应之间无交互），GAM 与 OLS 同为 4/4，NW、LL 与 LightGBM 为 0/4；判据按模型形式判定而非按本次是否导出该产物，且属自定口径，不是经过验证的通用可解释性量表。同节按折扣档列出 NW/LL 的有效样本量，4 折上 NW 平均 ESS 仅 8.4、LL 14.9，而全价行分别为 151.1 与 174.2，提示深折邻域样本支持有限；不同带宽和LL原始核权重口径限制直接归因。冻结之后追加的 30 天定价回放（`src4/replay_gam.py`）与图 2、表 5--8 同属事后探索性分析，不参与判定；回放中「晚市护栏 + GAM」利润 71,037.2 元，仍低于不依赖任何模型的阶梯规则 71,353.4 元。字段与复现守卫的已知限制见 `src4/README.md` 与 `experiments4/results/README.md`。
+**第四次作业**（`src4/`、`experiments4/`、`paper4/`）：围绕「把局部化方法从核邻域改造成可加平滑」，用 B 样条基、二阶差分惩罚与 Poisson 对数连接建立广义可加模型（GAM），在 120/30/30 天的时间切分上冻结选参、测试集只评价一次。原选参网格 λ 为 {0.1,1,10,100}，冻结 λ=100；验证集扩展网格显示 λ=300 的 MAE 最低（2.4262）、λ=1000 的 EDF 更低（24.4）且 4 折 MAE 更低（8.8491），λ=100 不是扩展网格的内部最优，但主模型仍保留 λ=100，不用测试集重选。测试集 2,705 行上 GAM 的 MAE 为 2.283、LightGBM 为 2.279，按营业日聚类的 bootstrap 差为 $+0.004$（95% 区间 $[-0.065,+0.068]$），不能宣称 GAM 总体更准；GAM 的 RMSE 3.332 与 $R^2$ 0.700 优于 LightGBM 的 3.562 与 0.657。4 折只有 33 行，GAM 的 MAE 8.259 低于 LightGBM 的 8.347，并把符号偏差从 $-4.97$ 收窄到 $+1.65$，但差值区间仍跨 0；边界（折扣 $\le0.5$）上 GAM 反而略差。全样本 Pearson $\varphi=1.506$、4 折 3.511，quasi-Poisson 校正后 4 折带约扩大 1.87 倍、其他变量约 1.23 倍；NB GLM 敏感性（2.517/2.386）未优于冻结 Poisson GAM（2.283），故只降级区间解释、不更换主模型。第 4.4 节把泛化能力与原生效应及可加结构放在一起比较（`src4/make_pareto_incremental.py`）：泛化一侧在含 RMSE、4 折 MAE 或 4 折绝对偏差的目标组上 GAM 与 LightGBM 互不支配，只看总体与边界 MAE 时 GAM 被 LightGBM 支配。原生结构清单 GAM 与 OLS 同为 4/4，NW、LL 与 LightGBM 为 0/4；这是自定清单而非通用量表，若按校准区间口径五个模型均为 0。策略回放已用 `src4/replay_v2.py` 修正为每策略独立维护历史并滚动更新 `demand_forecast`（23,520 条决策记录状态核验最大误差 0.0），采用 50 种子共同随机数配对：`tiered_rule` 平均仿真利润最高（70,866.2 元），护栏 GAM 第二（70,467.8 元）；护栏 GAM − 护栏 LightGBM = +1,797.5 元（95% CI [1,753.6, 1,841.4]，50/50 种子为正），但回放预测 MAE 为 GAM 1.921 对 LightGBM 1.707，同状态折扣选择分歧率 85.1%，利润差来自折扣动作及销量—报废—缺货路径而非预测更准。利润均为扣除固定制作成本 57,434.4 元后的仿真利润；50 种子只反映固定仿真器、模型和策略形式下的需求随机性，不代表结构不确定性、真实门店因果效果或动态最优。字段与复现守卫的已知限制见 `src4/README.md` 与 `experiments4/results/README.md`。
 
 Double DQN、Gymnasium 环境与多期 MPC 仍是规划，仓库中没有对应实现。
 
 
-第四次作业正式稿为 `paper4/main.pdf`（14 页）。增量修订的新增分析及图2重绘见 `src4/revision_analysis.py`、`src4/make_pareto_incremental.py`，不修改原冻结文件。
+第四次作业正式稿为 `paper4/main.pdf`（15 页）。增量修订与审计整合的新增分析见 `src4/revision_analysis.py`、`src4/make_pareto_incremental.py`、`src4/replay_v2.py` 及 `src4/audit_*.py`，不修改原冻结文件；`experiments4/results/audit/` 与 `experiments4/results/replay_v2/` 为独立输出，`reports4/stage_c_results.md` 记录审计口径与复现命令。
